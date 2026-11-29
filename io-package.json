@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.3": {
+        "en": "The visualization pictures, including the png and gif folders, are part of the adapter and are copied onto a new system.",
+        "de": "Die Bilder der Ansicht, einschließlich der png- und gif-Ordner, gehören zum Adapter und werden auf einem neuen System angelegt."
+      },
       "0.2.2": {
         "en": "Help with the watering sequence, thresholds, maintenance and the ready tile. The visualization shows the functions as pictures.",
         "de": "Hilfe mit Ablauf, Schwellen, Wartung und der Bereit-Kachel. Die Visualisierung zeigt die Funktionen als Bilder."
