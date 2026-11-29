@@ -4,130 +4,219 @@
     <meta charset="utf-8">
     <title>Visualisierung</title>
     <style>
-        body {
+        html, body {
             margin: 0;
-            background: #f4f7f4;
-            color: #1b4332;
+            height: 100%;
+            background: #000;
+            color: #f2f2f2;
             font: 14px/1.3 system-ui, sans-serif;
         }
-        h2 {
-            margin: 0 0 8px;
-            font-size: 15px;
+        .rahmen {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
         }
-        .ueber {
-            display: block;
+        .buehne {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 8px 4px;
+            box-sizing: border-box;
+        }
+        .ganz {
             width: 100%;
-            max-height: 280px;
+            height: 100%;
             object-fit: contain;
-            object-position: left center;
+            object-position: center center;
+            background: #000;
+        }
+        .text {
+            flex: 0 0 auto;
+            margin: 0;
+            padding: 8px 16px 10px;
             background: #111;
-            border-radius: 8px;
-            cursor: pointer;
+            color: #f4f4f4;
+            font-size: 15px;
+            line-height: 1.4;
+            border-top: 1px solid #2a2a2a;
         }
         .raster {
+            width: 100%;
+            max-height: 100%;
+            overflow: auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 12px;
+            gap: 16px 22px;
+            justify-content: center;
+            align-content: center;
+            box-sizing: border-box;
         }
-        button.kachel {
-            width: 108px;
-            padding: 8px;
-            border: 1px solid #c9e4d4;
-            border-radius: 8px;
-            background: #fff;
-            cursor: pointer;
+        .raster figure {
+            margin: 0;
+            width: 132px;
             text-align: center;
         }
-        button.kachel img {
-            width: 72px;
-            height: 72px;
+        .raster img {
+            width: 112px;
+            height: 112px;
             object-fit: contain;
             background: #111;
-            border-radius: 6px;
+            border-radius: 8px;
         }
-        button.kachel.hell img {
-            background: #f7f7f7;
-        }
-        button.kachel span {
-            display: block;
+        .raster figcaption {
             margin-top: 6px;
+            color: #cfcfcf;
             font-size: 12px;
         }
-        dialog {
-            border: none;
-            padding: 12px;
+        .leiste {
+            flex: 0 0 auto;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 10px 10px;
+            background: #0a0a0a;
+            border-top: 1px solid #2a2a2a;
+        }
+        .fenster {
+            flex: 0 0 168px;
+            margin: 0;
+            padding: 4px;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
             background: #111;
-            border-radius: 10px;
-            max-width: 92vw;
+            color: #e8e8e8;
+            cursor: pointer;
         }
-        dialog img {
-            max-width: 86vw;
-            max-height: 78vh;
+        .fenster.aktiv {
+            border-color: #40916c;
+        }
+        .fenster img {
             display: block;
+            width: 100%;
+            height: 78px;
+            object-fit: contain;
+            background: #000;
+            border-radius: 4px;
         }
-        dialog::backdrop {
-            background: rgba(0, 0, 0, 0.55);
+        .fenster span {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            text-align: center;
+        }
+        .gruppe {
+            flex: 0 0 auto;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            margin: 0 2px;
+            padding: 6px 3px;
+            color: #9dcaa8;
+            font-size: 12px;
+            letter-spacing: 0.03em;
         }
     </style>
 </head>
 <body>
-    <h2>Erste Visualisierung</h2>
-    <img class="ueber" src="./vis-bilder/erste-ansicht.png" alt="Erste Ansicht" data-gross="1">
-    <div class="raster" id="raster"></div>
-    <dialog id="gross">
-        <img alt="">
-    </dialog>
+    <div class="rahmen">
+        <div class="buehne" id="buehne"></div>
+        <p class="text" id="text"></p>
+        <div class="leiste" id="leiste"></div>
+    </div>
     <script>
-        var bilder = [
-            ['sprinkler-weiss.gif', 'Sprinkler'],
-            ['sprinkler-aus.png', 'Sprinkler aus'],
-            ['pumpe.png', 'Pumpe'],
-            ['pumpe-aus.png', 'Pumpe aus'],
-            ['brunnenpumpe.png', 'Brunnenpumpe'],
-            ['schalter-ein.png', 'Ein'],
-            ['schalter-aus.png', 'Aus'],
-            ['kreuz.png', 'Gesperrt'],
-            ['regen.png', 'Regen', 'hell'],
-            ['sonnenaufgang.png', 'Sonnenaufgang', 'hell'],
-            ['sonnenuntergang.png', 'Sonnenuntergang', 'hell'],
-            ['temperatur.png', 'Temperatur', 'hell'],
-            ['feuchtigkeit.png', 'Feuchtigkeit', 'hell'],
-            ['kies.png', 'Tankfüllung']
+        var gruppen = [
+            {
+                name: 'Visualisierung',
+                seiten: [
+                    { titel: 'Übersicht', bild: 'seite-uebersicht.png', text: 'Die Startseite der Vis. Sie zeigt Sperren, Wetter, Füllstand, die Leitung und den Zustand jedes Ventils.' },
+                    { titel: 'Schnell ändern', bild: 'seite-schnell.png', text: 'Hier änderst du Dauer und Wiederholungen für ein Ventil. Mit dem Haken Alle gelten die Werte für jedes Ventil.' },
+                    { titel: 'Schaltzeiten', bild: 'seite-zeiten.png', text: 'Die geplanten Zeiten. Ein Punkt markiert die nächste Schaltung.' },
+                    { titel: 'Schwellen', bild: 'seite-schwellen.png', text: 'Die Wetterschwellen. Liegt Feuchte, Temperatur oder Regen darüber, startet die Bewässerung nicht.' },
+                    { titel: 'Schwellen Ventile', bild: 'seite-schwellen-ventil.png', text: 'Regen heute und morgen sowie die Feuchteschwelle des gewählten Ventils.' },
+                    { titel: 'Bewässerung', bild: 'seite-betrieb.png', text: 'Der Kurzstatus. Er zeigt, ob Handbetrieb, Wetter, Zeitraum oder eine Sperre die Bewässerung anhält.' },
+                    { titel: 'Historie', bild: 'seite-historie.png', text: 'Die letzten Bewässerungsläufe mit Ventil und Zeit.' },
+                    { titel: 'Restzeit', bild: 'beispiel-kreis.gif', text: 'Der Kreis zeigt die restliche Zeit des laufenden Ventils. Daneben siehst du Reparatur und den Schalter.' },
+                    { titel: 'Wartung', bild: 'beispiel-wartung.gif', text: 'Wartung schaltet das Ventil dauerhaft ein. So stellst du den Wasserstrahl und den Winkel des Regners ein.' },
+                    { titel: 'Leitung', bild: 'beispiel-leitung.gif', text: 'Die Leitung mit den Regnern. Daran erkennst du, welches Ventil Wasser gibt und welches gesperrt ist.' },
+                    { titel: 'Bereit', bild: 'seite-bereit.png', text: 'Die normale Kachel, wenn das Ventil bereit ist. Der Knopf unten startet von Hand. Die zwei kleinen Fenster oben schalten Reparatur und Wartung ein.' },
+                    { titel: 'Regner gesperrt', bild: 'regner1.gif', text: 'Der Regner mit rotem Kopf. So wird ein gesperrtes Ventil gezeichnet, meist unter dem roten Kreuz.' },
+                    { titel: 'Reparatur', bild: 'seite-element-reparatur.png', text: 'Die Kachel Reparatur. Das Häkchen ist gesetzt, der Schalter steht auf Aus, das Ventil bewässert nicht.' },
+                    { titel: 'Adapter', bild: 'seite-element-adapter.png', text: 'Die Kachel des Adapters. Sie zeigt den Namen Beregnungswerk, die installierte Instanz und die Version.' }
+                ]
+            },
+            {
+                name: 'Einstellungen',
+                seiten: [
+                    { titel: 'Ventilauswahl', bild: 'seite-einstellung-ventile.jpg', text: 'Tab 1. Hier legst du die Ventile an, stellst Dauer und Wiederholungen ein und setzt die Schwellen für Pegel, Feuchte und Temperatur.' },
+                    { titel: 'Zeiteinstellung', bild: 'seite-einstellung-zeiten.jpg', text: 'Tab 2. Hier schaltest du die automatische Bewässerung und legst die Schaltzeiten mit Wochentagen und Astrozeit fest.' },
+                    { titel: 'Pumpensteuerung', bild: 'seite-einstellung-pumpen.jpg', text: 'Tab 3. Hier stellst du Pumpenart, Schwellen, Schalter, Durchfluss und den Not-Aus-Timer ein.' },
+                    { titel: 'Nachrichten', bild: 'seite-einstellung-nachrichten.jpg', text: 'Tab 4. Hier wählst du WhatsApp, Telegram, E-Mail oder Pushover. Die Meldung nennt den Start, das Ventil und Störungen.' }
+                ]
+            }
         ];
-        var raster = document.getElementById('raster');
-        var dialog = document.getElementById('gross');
-        var dialogBild = dialog.querySelector('img');
-        var offenSeit = 0;
-        function zeige(src, name) {
-            dialogBild.src = src;
-            dialogBild.alt = name;
-            offenSeit = Date.now();
-            dialog.showModal();
+        var seiten = [];
+        gruppen.forEach(function (gruppe) {
+            gruppe.seiten.forEach(function (seite) {
+                seite.gruppe = gruppe.name;
+                seiten.push(seite);
+            });
+        });
+        var aktiv = 0;
+        var buehne = document.getElementById('buehne');
+        var leiste = document.getElementById('leiste');
+        var text = document.getElementById('text');
+
+        function pfad(name) {
+            return './vis-bilder/' + name;
         }
-        bilder.forEach(function (eintrag) {
+
+        function zeige(index) {
+            aktiv = index;
+            var seite = seiten[index];
+            buehne.innerHTML = '';
+            var bildGanz = document.createElement('img');
+            bildGanz.className = 'ganz';
+            bildGanz.src = pfad(seite.bild);
+            bildGanz.alt = seite.titel;
+            buehne.appendChild(bildGanz);
+            text.textContent = seite.text;
+            var knoepfe = leiste.querySelectorAll('.fenster');
+            for (var i = 0; i < knoepfe.length; i += 1) {
+                knoepfe[i].classList.toggle('aktiv', i === index);
+            }
+        }
+
+        var letzteGruppe = '';
+        seiten.forEach(function (seite, index) {
+            if (seite.gruppe !== letzteGruppe) {
+                letzteGruppe = seite.gruppe;
+                var name = document.createElement('div');
+                name.className = 'gruppe';
+                name.textContent = seite.gruppe;
+                leiste.appendChild(name);
+            }
             var knopf = document.createElement('button');
             knopf.type = 'button';
-            knopf.className = 'kachel' + (eintrag[2] ? ' ' + eintrag[2] : '');
+            knopf.className = 'fenster';
             var bild = document.createElement('img');
-            bild.src = './vis-bilder/' + eintrag[0];
-            bild.alt = eintrag[1];
+            bild.src = pfad(seite.bild);
+            bild.alt = '';
             var text = document.createElement('span');
-            text.textContent = eintrag[1];
+            text.textContent = seite.titel;
             knopf.appendChild(bild);
             knopf.appendChild(text);
             knopf.addEventListener('click', function () {
-                zeige(bild.src, eintrag[1]);
+                zeige(index);
             });
-            raster.appendChild(knopf);
+            leiste.appendChild(knopf);
         });
-        document.querySelector('.ueber').addEventListener('click', function (e) {
-            zeige(e.currentTarget.src, 'Erste Ansicht');
-        });
-        dialog.addEventListener('click', function () {
-            if (Date.now() - offenSeit < 300) return;
-            dialog.close();
-        });
+        zeige(0);
     </script>
 </body>
 </html>

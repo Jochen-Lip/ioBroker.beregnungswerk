@@ -1,0 +1,96 @@
+<style>
+    .bw-tank {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    .bw-tank img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        pointer-events: none;
+    }
+</style>
+<script type="text/javascript">
+if (vis.editMode) {
+    $.extend(true, systemDictionary, {
+        'Wassertank': { en: 'Water tank', de: 'Wassertank' },
+        'level_min': { en: 'Minimum', de: 'Wert min' },
+        'level_max': { en: 'Maximum', de: 'Wert max' }
+    });
+}
+
+vis.binds.beregnungswerk = vis.binds.beregnungswerk || {};
+vis.binds.beregnungswerk.tank = function (el, data) {
+    var box = el.querySelector('.bw-tank');
+    if (!box) return;
+    var leer = box.querySelector('.bw-tank-leer');
+    var voll = box.querySelector('.bw-tank-voll');
+    var basis = 'widgets/beregnungswerk/img/';
+    leer.src = basis + 'tank-leer.png';
+    voll.src = basis + 'tank-voll.png';
+    /* Wasserkörper im Bild, ohne Deckel und Fuß. Gleiche Maße bei leer, halb und voll: 440×620. */
+    var kammerOben = 0.1371;
+    var kammerUnten = 0.8968;
+
+    function zahl(wert, ersatz) {
+        var n = parseFloat(String(wert == null ? '' : wert).replace(',', '.'));
+        return isFinite(n) ? n : ersatz;
+    }
+
+    function setzen(roh) {
+        var min = zahl(data.level_min, 0);
+        var max = zahl(data.level_max, 100);
+        var ist = zahl(roh, min);
+        var spanne = max - min;
+        var anteil = spanne === 0 ? 0 : (ist - min) / spanne;
+        if (anteil < 0) anteil = 0;
+        if (anteil > 1) anteil = 1;
+        var schnitt = (kammerUnten - anteil * (kammerUnten - kammerOben)) * 100;
+        voll.style.clipPath = 'inset(' + schnitt.toFixed(2) + '% 0 0 0)';
+    }
+
+    function aktuell() {
+        if (!data.oid || !vis.states) return data.level_min;
+        return vis.states[data.oid + '.val'];
+    }
+
+    var schluessel = data.oid ? data.oid + '.val' : '';
+    var altSchluessel = box.getAttribute('data-bw-key');
+    var altFn = box.bwTankFn;
+    if (altSchluessel && altFn && vis.states && vis.states.unbind) {
+        vis.states.unbind(altSchluessel, altFn);
+    }
+    function beiAenderung(e, neu) {
+        setzen(neu);
+    }
+    if (schluessel && vis.states && vis.states.bind) {
+        vis.states.bind(schluessel, beiAenderung);
+        box.setAttribute('data-bw-key', schluessel);
+        box.bwTankFn = beiAenderung;
+    }
+    setzen(aktuell());
+};
+</script>
+
+<script id="tplBwTank"
+        type="text/ejs"
+        class="vis-tpl"
+        data-vis-prev='<img src="widgets/beregnungswerk/img/tank-halb.png" style="width:88px;height:124px">'
+        data-vis-set="beregnungswerk"
+        data-vis-type="static"
+        data-vis-name="Wassertank"
+        data-vis-attrs="oid[beregnungswerk.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige];level_min[0];level_max[100]">
+    <div class="vis-widget <%== this.data.attr('class') %>" id="<%= this.data.attr('wid') %>" style="width: 150px; height: 211px;">
+        <div class="vis-widget-body" <%= (el) -> vis.binds.beregnungswerk.tank(el, data) %>>
+            <div class="bw-tank">
+                <img class="bw-tank-leer" alt="">
+                <img class="bw-tank-voll" alt="">
+            </div>
+        </div>
+    </div>
+</script>

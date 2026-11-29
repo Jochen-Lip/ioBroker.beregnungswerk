@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Bedienungsanleitung</title>
+    <style>
+        html, body {
+            margin: 0;
+            background: #f4f7f4;
+            color: #1d2a22;
+            font: 17px/1.45 "Segoe UI", system-ui, sans-serif;
+        }
+        .seite {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 18px 36px;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 28px;
+            color: #1b4332;
+        }
+        h2 {
+            margin: 28px 0 8px;
+            font-size: 22px;
+            color: #1b4332;
+        }
+        p { margin: 0 0 10px; }
+        .lead { font-size: 18px; }
+        .karte, .schritt, .suche {
+            background: #fff;
+            border: 1px solid #d7e3d8;
+            border-radius: 12px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        .suche {
+            padding: 12px 14px;
+            margin: 12px 0 16px;
+        }
+        .suche ol { margin: 6px 0 0; padding-left: 22px; }
+        .suche li { margin: 4px 0; }
+        .raster {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        .karte {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px;
+        }
+        .karte img, .buchstabe {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #eef4ef;
+        }
+        .buchstabe {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1b4332;
+            background: #d8f3dc;
+        }
+        .karte h3 { margin: 0 0 2px; font-size: 16px; }
+        .karte p { margin: 0; font-size: 14px; color: #334038; }
+        code {
+            font-family: ui-monospace, monospace;
+            font-size: 13px;
+            background: #e9f5ee;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+        .pflicht { color: #1b4332; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+        .schritt {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .schritt img {
+            width: 210px;
+            height: 132px;
+            object-fit: contain;
+            background: #111;
+            border-radius: 8px;
+        }
+        .schritt h3 { margin: 0 0 4px; font-size: 18px; }
+        .nummer {
+            display: inline-block;
+            min-width: 1.4em;
+            margin-right: 6px;
+            color: #2d6a4f;
+        }
+        @media (max-width: 720px) {
+            .schritt { grid-template-columns: 1fr; }
+            .schritt img { width: 100%; height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="seite">
+        <h1>So gießt der Garten</h1>
+        <p class="lead">Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit und die Pumpe ein. Jeder Schritt hat ein kleines Bild.</p>
+
+        <h2>Zuerst diese Zusatzprogramme</h2>
+        <p>Das Bewässerungswerk selbst hast du schon. Die Programme hier kommen extra dazu. Sie liegen nicht in deinem Ordner. Ohne sie bleibt das Gartenbild leer oder die Uhr kennt die Feiertage nicht.</p>
+        <div class="suche">
+            <strong>So setzt du ein Programm dazu</strong>
+            <ol>
+                <li>Links auf <strong>Adapter</strong> tippen.</li>
+                <li>Den Namen aus der Liste ins Suchfeld schreiben.</li>
+                <li>Auf das Plus tippen und die Instanz starten.</li>
+                <li>Der Punkt neben dem Namen muss grün sein.</li>
+            </ol>
+        </div>
+
+        <p class="pflicht">DIESE MÜSSEN DRAUF SEIN</p>
+        <div class="raster">
+            <article class="karte">
+                <img src="./hilfe-bilder/web.png" alt="">
+                <div>
+                    <h3>Web-Server</h3>
+                    <p>Zeigt die Seiten im Browser. Oft ist er schon da. Suchname <code>web</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/vis-2.png" alt="">
+                <div>
+                    <h3>Vis 2</h3>
+                    <p>Das große Bild vom Garten. Suchname <code>vis-2</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/messanzeigen.svg" alt="">
+                <div>
+                    <h3>Messanzeigen für vis-2</h3>
+                    <p>Der runde Kreis mit der Restzeit. Suchname <code>vis-2-widgets-gauges</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/inventwo.png" alt="">
+                <div>
+                    <h3>inventwo Design</h3>
+                    <p>Die Karten für Regner, Pumpe und Schalter. Suchname <code>vis-inventwo</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/zeit-wetter.png" alt="">
+                <div>
+                    <h3>Zeit und Wetter</h3>
+                    <p>Uhrzeit und Datum im Bild. Suchname <code>vis-timeandweather</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/icontwo.png" alt="">
+                <div>
+                    <h3>inventwo Bilder</h3>
+                    <p>Die kleinen Zeichen für Regen, Temperatur und Uhr. Suchname <code>vis-icontwo</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/javascript.png" alt="">
+                <div>
+                    <h3>Skriptausführung</h3>
+                    <p>Macht die Ventile zur richtigen Zeit auf. Kommt mit dem Bewässerungswerk mit. Der Punkt muss grün sein. Suchname <code>javascript</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/feiertage.png" alt="">
+                <div>
+                    <h3>Feiertage</h3>
+                    <p>Damit an Feiertagen nicht gegossen wird. Gilt für Deutschland, Österreich, die Schweiz und Italien. Suchname <code>feiertage</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <h2>Damit Temperatur und Regen eine Zahl zeigen</h2>
+        <p>Ein Wetterdienst reicht. Die einfache Wahl ist <code>open-meteo-weather</code>. Dafür brauchst du kein Konto. Hast du schon <code>daswetter</code> oder <code>weatherunderground</code>, nimmst du den.</p>
+        <div class="raster">
+            <article class="karte">
+                <div class="buchstabe">W</div>
+                <div>
+                    <h3>Open-Meteo Wetter</h3>
+                    <p>Temperatur, Feuchte und Regen. Suchname <code>open-meteo-weather</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <h2>Nur wenn du eine Nachricht aufs Handy willst</h2>
+        <p>Sonst lässt du den Reiter Nachrichten aus. Einen Dienst genügt.</p>
+        <div class="raster">
+            <article class="karte">
+                <div class="buchstabe">Wa</div>
+                <div>
+                    <h3>WhatsApp</h3>
+                    <p>Suchname <code>whatsapp-cmb</code>. Der ältere Name ist <code>whatsapp</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <div class="buchstabe">Tg</div>
+                <div>
+                    <h3>Telegram</h3>
+                    <p>Suchname <code>telegram</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <div class="buchstabe">@</div>
+                <div>
+                    <h3>E-Mail</h3>
+                    <p>Suchname <code>email</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <div class="buchstabe">Po</div>
+                <div>
+                    <h3>Pushover</h3>
+                    <p>Suchname <code>pushover</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <h2>Wenn dein Land bei Feiertage nicht dabei ist</h2>
+        <div class="raster">
+            <article class="karte">
+                <div class="buchstabe">FT</div>
+                <div>
+                    <h3>Feiertage international</h3>
+                    <p>Nimmst du statt Feiertage. Suchname <code>public-holidays</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <p>Wenn die Punkte grün sind, startest du das Bewässerungswerk einmal neu. Das Gartenbild legt sich dann von selbst an.</p>
+
+        <h2>So läuft die Bewässerung</h2>
+        <p>Zur eingestellten Uhrzeit geht es los. Die Ventile kommen der Reihe nach, zuerst die kleine Nummer. Ohne Parallelbetrieb läuft dabei ein Ventil, die anderen warten. Mit Parallelbetrieb laufen die angehakten Ventile zur gleichen Zeit. Der Rest der Reihe wartet, bis diese Gruppe fertig ist.</p>
+        <p>Jedes Ventil bleibt so viele Minuten auf, wie bei Dauer steht. In einer Runde bekommt jedes Ventil diese eine Dauer. Steht bei Wiederholungen mehr als 1, kommt dasselbe Ventil in der nächsten Runde noch einmal dran. Zwischen zwei Ventilen liegt eine kurze Pause. Am Ende sind alle Runden durch, dann ist Ruhe.</p>
+        <p>Die Gesamtzeit eines Ventils ist Dauer mal Wiederholungen. Der Kreis zeigt, was davon noch übrig ist.</p>
+
+        <article class="schritt">
+            <img src="./vis-bilder/beispiel-kreis.gif" alt="Restzeit">
+            <div>
+                <h3>Pause durch eine Schwelle</h3>
+                <p>Feuchte, Temperatur oder der Wasserstand können mitten im Lauf Pause sagen. Dann geht das Ventil zu. Die Restzeit bleibt stehen. Sie läuft erst weiter, wenn die Schwelle wieder frei ist.</p>
+                <p>Bei niedrigem Pegel füllt die Pumpe nach, bis die Schwelle frei ist. Danach macht dasselbe Ventil an derselben Stelle weiter. Die übrigen Ventile warten und kommen danach an die Reihe.</p>
+                <p>Liegt die Schwelle schon vor dem Start darüber, zum Beispiel zu viel Regen, bleibt die ganze Runde aus. Ein einzelnes Ventil mit gesperrter Schwelle wird übersprungen. Die anderen laufen weiter.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-uebersicht.png" alt="Reihe der Ventile">
+            <div>
+                <h3>Was ein Ventil auslässt</h3>
+                <p>Reparatur: dieses Ventil bleibt zu und kommt nicht dran. Wartung: das Ventil geht auf Dauer auf, damit du den Wasserstrahl und den Winkel einstellen kannst. Das Zeitprogramm lässt es dabei aus. Nachtruhe und der Zeitraum „Bewässerung beenden“ halten den Start an.</p>
+                <p>Beim Parallelbetrieb laufen die angehakten Ventile zusammen. Der Rest der Reihe wartet, bis diese Gruppe fertig ist.</p>
+            </div>
+        </article>
+
+        <h2>So stellst du es ein</h2>
+        <p>Unten links immer auf <strong>Speichern</strong> tippen. Sonst ist beim nächsten Öffnen alles wieder wie vorher.</p>
+
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-ventile.jpg" alt="Ventilauswahl">
+            <div>
+                <h3><span class="nummer">1</span>Die Regner</h3>
+                <p>Reiter <strong>Ventilauswahl</strong>. Für jeden Regner eine Zeile. Dauer ist die Zahl der Minuten in einer Runde. Wiederholungen ist, in wie vielen Runden dieses Ventil dran kommt. Die Schwellen sind Grenzen: zu nass, zu kalt oder der Tank leer, dann bleibt dieses Ventil zu.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-zeiten.jpg" alt="Zeiteinstellung">
+            <div>
+                <h3><span class="nummer">2</span>Die Uhrzeit</h3>
+                <p>Reiter <strong>Zeiteinstellung</strong>. Den Schalter Zeitsteuerung anlassen, sonst gießt nichts von allein. Die blauen Kästen sind die Wochentage. FT ist der Feiertag. Astro heißt: mit dem Sonnenaufgang oder dem Sonnenuntergang.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-pumpen.jpg" alt="Pumpensteuerung">
+            <div>
+                <h3><span class="nummer">3</span>Die Pumpe</h3>
+                <p>Reiter <strong>Pumpensteuerung</strong>. Hier sagst du, welche Pumpe das Wasser bringt. Die obere Zahl schaltet sie aus, die untere schaltet sie ein. Der Timer ist die Notbremse, falls der Druckschalter hängen bleibt.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-nachrichten.jpg" alt="Nachrichten">
+            <div>
+                <h3><span class="nummer">4</span>Die Nachricht</h3>
+                <p>Reiter <strong>Nachrichten</strong>. Alles aus lassen, wenn du keine Nachricht willst. Sonst einen Schalter anmachen und auf <strong>Test</strong> tippen. Kommt die Nachricht an, ist es richtig. Sie nennt den Start, das Ventil und eine Störung.</p>
+            </div>
+        </article>
+
+        <h2>So liest du das Gartenbild</h2>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-uebersicht.png" alt="Übersicht">
+            <div>
+                <h3><span class="nummer">5</span>Die Übersicht</h3>
+                <p>Das ist das Bild für jeden Tag. Die Kacheln oben sind die Ventile. Daneben stehen Wetter, Füllstand und die Leitung.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-schnell.png" alt="Schnell ändern">
+            <div>
+                <h3><span class="nummer">6</span>Schnell ändern</h3>
+                <p>Hier änderst du Minuten und Wiederholungen. Wählst du ein anderes Ventil, bleiben die alten Zahlen bei dem vorigen. Der Haken Alle schreibt dieselbe Zahl in jedes Ventil.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/beispiel-kreis.gif" alt="Restzeit">
+            <div>
+                <h3><span class="nummer">7</span>Die Restzeit</h3>
+                <p>Der Kreis zählt die Minuten herunter, die dieses Ventil noch läuft.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-element-reparatur.png" alt="Reparatur">
+            <div>
+                <h3><span class="nummer">8</span>Reparatur und Wartung</h3>
+                <p>Reparatur: der Regner ist kaputt. Das Ventil bleibt zu, es kommt kein Wasser. Wartung: das Ventil wird auf Dauer aufgeschaltet. So stellst du den Wasserstrahl und den Winkel des Regners ein. In der Reihe kommt es währenddessen nicht dran.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-bereit.png" alt="Bereit">
+            <div>
+                <h3><span class="nummer">9</span>Bereit</h3>
+                <p>So sieht die normale Kachel aus, wenn das Ventil bereit ist. Du hast drei Schalter. Der große Knopf unten startet dieses Ventil von Hand. Die zwei kleinen Fenster oben schalten Reparatur und Wartung ein.</p>
+            </div>
+        </article>
+
+        <h2>Wenn etwas leer bleibt</h2>
+        <p>Temperatur oder Regen zeigt keine Zahl: der Wetterdienst fehlt oder der Punkt ist nicht grün.</p>
+        <p>Der Kreis fehlt: Messanzeigen für vis-2 fehlt.</p>
+        <p>Uhr oder Datum fehlt: Zeit und Wetter fehlt.</p>
+        <p>Ein Feiertag wird übergangen: Feiertage fehlt, oder der Punkt ist nicht grün.</p>
+        <p>Die Karten der Regner fehlen: inventwo Design fehlt.</p>
+    </div>
+</body>
+</html>

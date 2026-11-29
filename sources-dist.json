@@ -1,0 +1,59 @@
+{
+  "beregnungswerk": {
+    "name": "beregnungswerk",
+    "version": "0.2.2",
+    "title": "Beregnungswerk",
+    "titleLang": {
+      "en": "Beregnungswerk",
+      "de": "Beregnungswerk"
+    },
+    "desc": {
+      "en": "Automatic irrigation for up to 4 valves: loop mode, weather data, cistern pump, notifications.",
+      "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
+    },
+    "news": {
+      "0.2.2": {
+        "en": "Help with the watering sequence, thresholds, maintenance and the ready tile. The visualization shows the functions as pictures.",
+        "de": "Hilfe mit Ablauf, Schwellen, Wartung und der Bereit-Kachel. Die Visualisierung zeigt die Funktionen als Bilder."
+      },
+      "0.2.1": {
+        "en": "Update without reinstall. Pump types tank, well and domestic waterworks with thresholds, switch, flow meter and timer. Maintenance and repair stay separate.",
+        "de": "Update ohne Neuinstallation. Pumpenarten Tank, Brunnen und Hauswasserwerk mit Schwellen, Schalter, Durchfluss und Timer. Wartung und Reparatur bleiben getrennt."
+      },
+      "0.2.0": {
+        "en": "Installable from GitHub. Messages can include pause, valve settings, astro, schedules, maintenance and a user-defined section.",
+        "de": "Direkt von GitHub installierbar. Nachrichten können Pause, Ventil-Einstellungen, Astro, Schaltzeiten, Wartung und eine eigene Anzeige enthalten."
+      },
+      "0.1.0": {
+        "en": "Fresh project: local dev-server, all data points under beregnungswerk.0, test hardware under beregnungswerk.0.Test",
+        "de": "Neues Projekt: lokaler Dev-Server, alle Datenpunkte unter beregnungswerk.0, Test-Hardware unter beregnungswerk.0.Test"
+      }
+    },
+    "authors": [
+      "Jochen Lip <jochen.lip@gmail.com>"
+    ],
+    "keywords": [
+      "Bewässerung",
+      "Beregnung",
+      "Garten",
+      "Sprinkler",
+      "Ventil"
+    ],
+    "license": "MIT",
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "beregnungswerk.png",
+    "extIcon": "https://raw.githubusercontent.com/Jochen-Lip/beregnungswerk/main/admin/beregnungswerk.png",
+    "readme": "https://github.com/Jochen-Lip/beregnungswerk/blob/main/README.md",
+    "type": "garden",
+    "mode": "daemon",
+    "compact": false,
+    "connectionType": "local",
+    "dataSource": "push",
+    "tier": 3,
+    "meta": "https://raw.githubusercontent.com/Jochen-Lip/Beregnungswerk/main/io-package.json"
+  }
+}

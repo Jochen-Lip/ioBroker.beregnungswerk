@@ -658,6 +658,13 @@
             '.bw-ventil-inline-panel .bw-pump-szenario [data-bw-pump-status="1"]{margin-right:auto!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario [data-bw-pump-for][hidden]{display:none!important}',
             '.bw-ventil-inline-panel .bw-vip-mode-points{display:flex!important;flex-wrap:wrap!important;gap:18px!important;align-items:center!important}',
+            '.bw-ventil-inline-panel .bw-wetter-punkt{margin:10px 0 0!important}',
+            '.bw-ventil-inline-panel .bw-wetter-block{display:none!important;margin-top:8px!important}',
+            '.bw-ventil-inline-panel .bw-wetter-block[data-bw-open="1"]{display:block!important}',
+            '.bw-ventil-inline-panel .bw-alle-felder{display:flex!important;flex-wrap:wrap!important;gap:16px!important;margin-top:8px!important}',
+            '.bw-ventil-inline-panel .bw-alle-felder .bw-vip-input{box-sizing:border-box!important;width:140px!important;height:' + BTN_SIZE + 'px!important;min-height:' + BTN_SIZE + 'px!important;padding:0 8px!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:' + BW_INLINE_BTN_BG + '!important;color:#1b4332!important;font-size:' + BW_TAB1_INPUT_FS + '!important;font-weight:700!important}',
+            '.bw-ventil-inline-panel .bw-wetter-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}',
+            '.bw-ventil-inline-panel .bw-wetter-card .bw-vip-input{box-sizing:border-box!important;width:100%!important;max-width:220px!important;height:' + BTN_SIZE + 'px!important;min-height:' + BTN_SIZE + 'px!important;padding:0 8px!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:' + BW_INLINE_BTN_BG + '!important;color:#1b4332!important;font-size:' + BW_TAB1_INPUT_FS + '!important;font-weight:700!important}',
             '.bw-ventil-inline-panel .bw-vip-parallel-pick{display:none!important;margin:0 0 12px!important;padding:8px 10px!important;border:1px solid #90caf9!important;border-radius:8px!important;background:#e3f2fd!important;}',
             '.bw-ventil-inline-panel .bw-vip-parallel-pick[data-bw-open="1"]{display:block!important;}',
             '.bw-ventil-inline-panel .bw-vip-parallel-pick-title{font-size:13px!important;font-weight:700!important;color:#0d47a1!important;margin:0 0 6px!important;}',
@@ -855,6 +862,8 @@
             '.bw-ventil-inline-panel .bw-vip-stack-water .bw-vip-field{flex:0 0 auto!important}',
             '.bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack{flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:6px 10px!important}',
             '.bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"] > .bw-vip-field:not(.bw-vip-field-pair),.bw-ventil-inline-panel [data-bw-vip-group="obj-temp"] > .bw-vip-field:not(.bw-vip-field-pair),.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"] > .bw-vip-field:not(.bw-vip-field-pair){flex:1 1 100%!important}',
+            '.bw-ventil-inline-panel .bw-vip-field-vergleich{align-self:stretch!important;padding-left:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-field-vergleich .bw-vip-compare-box{width:100%!important;background:#eef7f0!important;border:1px solid rgba(64,145,108,.35)!important;border-radius:8px!important;padding:8px 10px!important}',
             '.bw-ventil-inline-panel .bw-vip-field-pair{flex:1 1 42%!important;min-width:96px!important;max-width:50%!important}',
             '.bw-ventil-inline-panel .bw-vip-stack-water{margin-top:0!important}',
             '.bw-ventil-inline-panel .bw-vip-stack-water .bw-vip-field:not(:first-child)>.bw-vip-col-head{min-height:auto!important;display:block!important;margin:0 0 2px!important}',
@@ -886,7 +895,7 @@
             '.bw-ventil-inline-panel .bw-vip-obj-card{padding:0 12px 0 0!important;border-bottom:none!important}',
             '.bw-ventil-inline-panel .bw-vip-obj-card+.bw-vip-obj-card{padding:0 0 0 16px!important;border-left:1px solid rgba(45,106,79,.2)!important}',
             '.bw-ventil-inline-panel .bw-vip-group-water,.bw-ventil-inline-panel .bw-vip-group-vergleich,.bw-ventil-inline-panel .bw-vip-group-objects,.bw-ventil-inline-panel .bw-vip-group-feucht,.bw-ventil-inline-panel .bw-vip-group-temp,.bw-ventil-inline-panel .bw-vip-group-wasser{border-left:none!important;border-top:none!important}',
-            '.bw-ventil-inline-panel .bw-vip-compare-box{background:rgba(255,255,255,.5)!important;border:1px solid rgba(45,106,79,.18)!important}',
+            '.bw-ventil-inline-panel .bw-vip-compare-box{background:#eef7f0!important;border:1px solid rgba(64,145,108,.35)!important;border-radius:8px!important;padding:8px 10px!important}',
             '.bw-ventil-inline-panel .bw-vip-vergleich-row{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px 8px!important;width:100%!important}',
             '.bw-ventil-inline-panel .bw-vip-vergleich-host{flex:1 1 auto!important;min-width:0!important}',
             '.bw-ventil-inline-panel .bw-vip-vergleich-row .bw-vip-field{margin-bottom:0!important}',
@@ -924,7 +933,9 @@
             '.bw-ventil-inline-panel .bw-vip-bew-row{margin:0!important}',
             '.bw-ventil-inline-panel .bw-vip-sensor-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}',
             '.bw-ventil-inline-panel .bw-vip-card{min-width:0!important;border:1px solid rgba(45,106,79,.22)!important;border-radius:8px!important;padding:8px 10px!important;background:rgba(255,255,255,.35)!important}',
-            '.bw-ventil-inline-panel .bw-vip-card-bew{border:none!important;background:transparent!important;padding:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-card-bew{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:18px!important;flex-wrap:wrap!important;border:2px solid #1b4332!important;background:#fff8e1!important;background-color:#fff8e1!important;border-radius:10px!important;padding:10px 14px 12px!important;box-shadow:0 2px 0 rgba(27,67,50,.18)!important}',
+            '.bw-ventil-inline-panel .bw-vip-alle-punkt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;margin:0!important;cursor:pointer!important}',
+            '.bw-ventil-inline-panel .bw-vip-alle-punkt input{width:22px!important;height:22px!important;margin:0 0 9px 2px!important;cursor:pointer!important}',
             '.bw-ventil-inline-panel .bw-vip-card-title{margin:0 0 6px!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;white-space:normal!important;color:#1b4332!important}',
             '.bw-ventil-inline-panel .bw-vip-card-note{margin:0 0 6px!important;font-size:12px!important;line-height:1.35!important;color:#546e7a!important}',
             '.bw-ventil-inline-panel .bw-vip-field[hidden]{display:none!important}',
@@ -8328,10 +8339,12 @@
         { path: 'Konfig.FeuchtigkeitSensor', label: '', type: 'oid', group: 'obj-feucht' },
         { path: 'Schwelle.FeuchtigkeitUnten', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
         { path: 'Schwelle.FeuchtigkeitWert', label: 'Obere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
+        { path: 'Schwelle.FeuchtigkeitVergleich', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-feucht', def: true, hideLabel: true },
         { path: 'Schwelle.TemperaturAktiv', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-temp', hideLabel: true },
         { path: 'Konfig.Temperatursensor', label: '', type: 'oid', group: 'obj-temp' },
         { path: 'Schwelle.TemperaturUnten', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
         { path: 'Schwelle.TemperaturWert', label: 'Obere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
+        { path: 'Schwelle.TemperaturVergleich', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-temp', def: true, hideLabel: true },
         { path: 'Schwelle.WasserAktiv', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
         { path: 'Konfig.WasserArt', label: 'Quelle', type: 'wahl', group: 'obj-wasser', def: 'tank', options: [
             { value: 'tank', label: 'Digital' },
@@ -8340,6 +8353,7 @@
         { path: 'Konfig.WasserSensor', label: 'Füllstand', type: 'oid', group: 'obj-wasser' },
         { path: 'Schwelle.WasserUnten', label: 'Untere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
         { path: 'Schwelle.WasserOben', label: 'Obere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
+        { path: 'Schwelle.WasserVergleich', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-wasser', nur: 'tank', def: true, hideLabel: true },
         { path: 'Schwelle.WasserVerzoegerung', label: 'Verzögerung Ein', labelMeta: 'Sek.', type: 'number', min: 0, step: 1, group: 'obj-wasser', nur: 'analog', pair: true },
         { path: 'Schwelle.WasserVerzoegerungAus', label: 'Verzögerung Aus', labelMeta: 'Sek.', type: 'number', min: 0, step: 1, group: 'obj-wasser', nur: 'analog', pair: true },
         { path: 'Konfig.PumpeSteuern', label: 'Pumpe steuern', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
@@ -8359,7 +8373,15 @@
         { key: 'gesamtzeit', label: 'Gesamtzeit', meta: '', type: 'gesamt' },
         { key: 'reparatur', label: 'Reparatur', meta: '', type: 'hinweis' },
         { key: 'pruefung', label: 'Wartung', meta: '', type: 'hinweis' },
-        { key: 'parallel', label: 'Parallelbetrieb', meta: '', type: 'hinweis' }
+        { key: 'parallel', label: 'Parallelbetrieb', meta: '', type: 'hinweis' },
+        { key: 'wetter-Feuchte', label: 'Wetter Feuchte', meta: '', type: 'wetter', mess: 'Steuerung.Wetterdaten.Messwerte.Luftfeuchtigkeit', unit: '%' },
+        { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'Schwelle', type: 'wetter-lage' },
+        { key: 'wetter-Temperatur', label: 'Wetter Temperatur', meta: '', type: 'wetter', mess: 'Steuerung.Wetterdaten.Messwerte.Temperatur', unit: '\u00B0C' },
+        { key: 'wetter-Temperatur-lage', label: 'Wetter Temperatur', meta: 'Schwelle', type: 'wetter-lage' },
+        { key: 'wetter-Regen heute', label: 'Wetter Regen heute', meta: '', type: 'wetter', mess: 'Steuerung.Wetterdaten.Messwerte.Niederschlag_Heute', unit: 'mm' },
+        { key: 'wetter-Regen heute-lage', label: 'Wetter Regen heute', meta: 'Schwelle', type: 'wetter-lage' },
+        { key: 'wetter-Regen morgen', label: 'Wetter Regen morgen', meta: '', type: 'wetter', mess: 'Steuerung.Wetterdaten.Messwerte.Niederschlag_Morgen', unit: 'mm' },
+        { key: 'wetter-Regen morgen-lage', label: 'Wetter Regen morgen', meta: 'Schwelle', type: 'wetter-lage' }
     ];
 
     function bwVipLiveRowHtml(row) {
@@ -8421,6 +8443,204 @@
         wrap.appendChild(head);
     }
 
+    var BW_WETTER_ZEILEN = [
+        { titel: 'Feuchte %', live: 'Feuchte', mess: 'Steuerung.Wetterdaten.Messwerte.Luftfeuchtigkeit', unit: '%', aktiv: 'Steuerung.Wetterdaten.Schwelle.FeuchtigkeitAktiv', wert: 'Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert', vergleich: 'Steuerung.Wetterdaten.Schwelle.FeuchtigkeitVergleich', quell: 'Steuerung.Wetterdaten.Konfig.Quellpfad_Luftfeuchtigkeit', nativeAktiv: 'wetterSchwelleFeuchtAktiv', nativeWert: 'wetterSchwelleFeuchtWert', nativeVergleich: 'wetterSchwelleFeuchtVergleich', min: 0, max: 100, step: '0.1' },
+        { titel: 'Temperatur °C', live: 'Temperatur', mess: 'Steuerung.Wetterdaten.Messwerte.Temperatur', unit: '\u00B0C', aktiv: 'Steuerung.Wetterdaten.Schwelle.TemperaturAktiv', wert: 'Steuerung.Wetterdaten.Schwelle.TemperaturWert', vergleich: 'Steuerung.Wetterdaten.Schwelle.TemperaturVergleich', quell: 'Steuerung.Wetterdaten.Konfig.Quellpfad_Temperatur', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
+        { titel: 'Regen heute mm', live: 'Regen heute', mess: 'Steuerung.Wetterdaten.Messwerte.Niederschlag_Heute', unit: 'mm', aktiv: 'Steuerung.Wetterdaten.Schwelle.NiederschlagHeuteAktiv', wert: 'Steuerung.Wetterdaten.Schwelle.NiederschlagHeuteWert', vergleich: 'Steuerung.Wetterdaten.Schwelle.NiederschlagHeuteVergleich', quell: 'Steuerung.Wetterdaten.Konfig.Quellpfad_Niederschlag_Heute', nativeAktiv: 'wetterSchwelleRegenHeuteAktiv', nativeWert: 'wetterSchwelleRegenHeuteWert', nativeVergleich: 'wetterSchwelleRegenHeuteVergleich', min: 0, max: 200, step: '0.1' },
+        { titel: 'Regen morgen mm', live: 'Regen morgen', mess: 'Steuerung.Wetterdaten.Messwerte.Niederschlag_Morgen', unit: 'mm', aktiv: 'Steuerung.Wetterdaten.Schwelle.NiederschlagMorgenAktiv', wert: 'Steuerung.Wetterdaten.Schwelle.NiederschlagMorgenWert', vergleich: 'Steuerung.Wetterdaten.Schwelle.NiederschlagMorgenVergleich', quell: 'Steuerung.Wetterdaten.Konfig.Quellpfad_Niederschlag_Morgen', nativeAktiv: 'wetterSchwelleRegenMorgenAktiv', nativeWert: 'wetterSchwelleRegenMorgenWert', nativeVergleich: 'wetterSchwelleRegenMorgenVergleich', min: 0, max: 200, step: '0.1' }
+    ];
+
+    function bwWetterSchwelleHtml() {
+        return '<div class="bw-wetter-punkt">' +
+            '<label class="bw-vip-wartung-point">' +
+            '<input type="checkbox" data-bw-wetter-toggle="1">' +
+            '<span>Wetter Schwelle</span>' +
+            '</label>' +
+            '</div>' +
+            '<div class="bw-wetter-block" data-bw-wetter-block="1">' +
+            '<p class="bw-vip-card-note">Aus ist frei. Die Bewässerung läuft auch ohne diese Punkte. Eingeschaltet gilt die Grenze.</p>' +
+            '<div class="bw-wetter-grid" data-bw-wetter-grid="1"></div>' +
+            '</div>';
+    }
+
+    function bwWetterNativeInput(doc, key) {
+        if (!doc || !key) {
+            return null;
+        }
+        return doc.querySelector('#' + key + ', [name="' + key + '"], [id$="' + key + '"]');
+    }
+
+    function bwWetterSchreibeNative(doc, zeile, feld, wert) {
+        var input = bwWetterNativeInput(doc, zeile[feld]);
+        if (!input) {
+            return;
+        }
+        if (input.type === 'checkbox') {
+            if (input.checked !== !!wert) {
+                input.click();
+            }
+            return;
+        }
+        var text = wert === true ? 'oben' : (wert === false ? 'unten' : String(wert));
+        if (feld === 'nativeVergleich') {
+            text = wert ? 'oben' : 'unten';
+        }
+        setReactInputValue(input, text);
+    }
+
+    function bwWetterKarte(doc, zeile) {
+        var card = doc.createElement('section');
+        card.className = 'bw-vip-card bw-wetter-card';
+        card.setAttribute('data-bw-wetter-key', zeile.live);
+        card.innerHTML =
+            '<h4 class="bw-vip-card-title">' + escapeHtml(zeile.titel) + '</h4>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-wetter="aktiv"><span>Schwellen nutzen</span></label>' +
+            '<div class="bw-vip-field bw-vip-field-oid"><div class="bw-vip-oid-wrap"><input class="bw-vip-input bw-vip-oid" type="text" data-bw-wetter="quell" placeholder="Objekt-ID wählen" readonly><button type="button" class="bw-vip-picker" data-bw-wetter-pick="1" title="Objekt-ID wählen">…</button></div></div>' +
+            '<label class="bw-vip-field"><span class="bw-vip-col-head">Grenze</span><input class="bw-vip-input" type="number" data-bw-wetter="wert" min="' + zeile.min + '" max="' + zeile.max + '" step="' + zeile.step + '"></label>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-wetter="invert"><span>Schwelle invertieren</span></label>';
+        return card;
+    }
+
+    function bindWetterSchwellePanel(panel, doc, socket) {
+        if (!panel || panel.getAttribute('data-bw-wetter-ready') === '1') {
+            return;
+        }
+        var grid = panel.querySelector('[data-bw-wetter-grid="1"]');
+        var block = panel.querySelector('[data-bw-wetter-block="1"]');
+        var toggle = panel.querySelector('[data-bw-wetter-toggle="1"]');
+        if (!grid || !block || !toggle) {
+            return;
+        }
+        panel.setAttribute('data-bw-wetter-ready', '1');
+        var uiDoc = panel.ownerDocument || doc;
+        var karten = [];
+        BW_WETTER_ZEILEN.forEach(function (zeile) {
+            var card = bwWetterKarte(uiDoc, zeile);
+            card._bwZeile = zeile;
+            grid.appendChild(card);
+            karten.push(card);
+        });
+        toggle.addEventListener('change', function () {
+            if (toggle.checked) {
+                block.setAttribute('data-bw-open', '1');
+            } else {
+                block.removeAttribute('data-bw-open');
+            }
+        });
+        function schreibe(zeile, rel, wert) {
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.' + zeile[rel], wert, function () {});
+            if (rel === 'aktiv') {
+                bwWetterSchreibeNative(doc, zeile, 'nativeAktiv', !!wert);
+            } else if (rel === 'wert') {
+                bwWetterSchreibeNative(doc, zeile, 'nativeWert', wert);
+            } else if (rel === 'vergleich') {
+                bwWetterSchreibeNative(doc, zeile, 'nativeVergleich', !!wert);
+            }
+        }
+        karten.forEach(function (card) {
+            var zeile = card._bwZeile;
+            var aktiv = card.querySelector('[data-bw-wetter="aktiv"]');
+            var quell = card.querySelector('[data-bw-wetter="quell"]');
+            var pick = card.querySelector('[data-bw-wetter-pick="1"]');
+            var wert = card.querySelector('[data-bw-wetter="wert"]');
+            var invert = card.querySelector('[data-bw-wetter="invert"]');
+            [['aktiv', aktiv], ['quell', quell], ['wert', wert], ['vergleich', invert]].forEach(function (pair) {
+                getStateViaAdmin(socket, BW_ADAPTER_NS + '.' + zeile[pair[0]], function (err, state) {
+                    if (!pair[1] || !state || !Object.prototype.hasOwnProperty.call(state, 'val')) {
+                        return;
+                    }
+                    if (pair[0] === 'aktiv') {
+                        pair[1].checked = state.val === true || state.val === 'true';
+                    } else if (pair[0] === 'vergleich') {
+                        pair[1].checked = !parseVergleichOben(state.val, true);
+                    } else if (pair[0] === 'wert') {
+                        pair[1].value = state.val;
+                    } else {
+                        var text = state.val == null ? '' : String(state.val);
+                        pair[1].value = text === 'Keine Daten' ? '' : text;
+                    }
+                    aktualisiereLiveLagen(panel);
+                });
+            });
+            function lageNeu() {
+                aktualisiereLiveLagen(panel);
+            }
+            aktiv.addEventListener('change', function () { schreibe(zeile, 'aktiv', aktiv.checked); lageNeu(); });
+            invert.addEventListener('change', function () { schreibe(zeile, 'vergleich', !invert.checked); lageNeu(); });
+            wert.addEventListener('change', function () { schreibe(zeile, 'wert', parseFloat(wert.value)); lageNeu(); });
+            function schreibeQuell(id) {
+                quell.value = id || '';
+                setStateViaAdmin(socket, BW_ADAPTER_NS + '.' + zeile.quell, String(quell.value || '').trim(), function () {});
+            }
+            function oeffneQuell() {
+                var panelZeile = panel.closest('tr[data-bw-inline-panel="1"]');
+                var datenZeile = panelZeile && panelZeile.previousElementSibling;
+                var tabelle = datenZeile && datenZeile.closest('.MuiTable-root, table');
+                if (datenZeile && tabelle && openNativeRowObjectIdPicker(datenZeile, tabelle, quell.value.trim(), schreibeQuell)) {
+                    return;
+                }
+                getAdminSocketAsync(doc, function (err, sock) {
+                    showObjectIdPickerModal(doc, sock || socket, quell.value.trim(), zeile.titel, schreibeQuell);
+                });
+            }
+            if (pick) {
+                pick.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    oeffneQuell();
+                });
+            }
+            quell.addEventListener('click', function (e) {
+                e.preventDefault();
+                oeffneQuell();
+            });
+        });
+    }
+
+    function hideWetterFormBlock(doc) {
+        if (!doc) {
+            return;
+        }
+        var nodes = doc.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,div');
+        var i;
+        for (i = 0; i < nodes.length; i += 1) {
+            var el = nodes[i];
+            if ((el.textContent || '').trim() !== 'Wetter-Schwellen') {
+                continue;
+            }
+            if (el.closest && el.closest('.bw-ventil-inline-panel, .bw-wetter-block')) {
+                continue;
+            }
+            var item = el;
+            var depth = 0;
+            while (item && depth < 8) {
+                var cls = item.className ? String(item.className) : '';
+                if (cls.indexOf('MuiGrid-item') >= 0 || cls.indexOf('MuiGrid-grid') >= 0) {
+                    break;
+                }
+                item = item.parentElement;
+                depth += 1;
+            }
+            if (!item || !item.parentElement) {
+                continue;
+            }
+            var sib = item;
+            var guard = 0;
+            while (sib && guard < 16) {
+                var next = sib.nextElementSibling;
+                sib.style.setProperty('display', 'none', 'important');
+                sib.setAttribute('data-bw-wetter-form', '1');
+                var txt = sib.textContent || '';
+                sib = next;
+                guard += 1;
+                if (txt.indexOf('Regen morgen') >= 0 && txt.indexOf('Grenze') >= 0) {
+                    break;
+                }
+            }
+            break;
+        }
+    }
+
     function ventilPanelShellHtml(nr, withActions) {
         var html = '';
         if (withActions) {
@@ -8462,27 +8682,32 @@
                 '<div class="bw-vip-main-grid">' +
                 '<section class="bw-vip-card bw-vip-card-pegel">' +
                 '<h4 class="bw-vip-card-title">Pegelsteuerung</h4>' +
-                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Unter der unteren Schwelle pausiert die Schleife, der Timer bleibt stehen, die Pumpe geht ein. Weiter bei der oberen Schwelle.</p>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Unter der oberen Schwelle pausiert die Schleife, die Pumpe füllt bis zur oberen Schwelle.</p>' +
                 '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '<div class="bw-vip-main-rest">' +
                 '<div class="bw-vip-bew-row">' +
                 '<div class="bw-vip-card bw-vip-card-bew">' +
+                '<label class="bw-vip-alle-punkt">' +
+                '<span class="bw-vip-col-head">Alle Ventile</span>' +
+                '<input type="checkbox" data-bw-vip-alle="1">' +
+                '</label>' +
                 '<div data-bw-vip-group="water" class="bw-vip-stack-water"></div>' +
                 '</div>' +
                 '</div>' +
                 '<div class="bw-vip-sensor-grid">' +
                 '<section class="bw-vip-card">' +
                 '<h4 class="bw-vip-card-title">Feuchtigkeitsmesspunkt %</h4>' +
-                '<p class="bw-vip-card-note">Zwischen den Schwellen frei, sonst gesperrt. 0–100</p>' +
+                '<p class="bw-vip-card-note" data-bw-grenze-note="feucht">Oben: Wert darüber sperrt. 0–100</p>' +
                 '<div data-bw-vip-group="obj-feucht" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '<section class="bw-vip-card">' +
                 '<h4 class="bw-vip-card-title">Temperaturmesspunkt °C</h4>' +
-                '<p class="bw-vip-card-note">Zwischen den Schwellen frei, sonst gesperrt. 0–100</p>' +
+                '<p class="bw-vip-card-note" data-bw-grenze-note="temp">Oben: Wert darüber sperrt. 0–100</p>' +
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '</div>' +
+                bwWetterSchwelleHtml() +
                 '</div>' +
                 '</div>' +
                 '</div>' +
@@ -8511,7 +8736,7 @@
                 '</div>' +
                 '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-wasser">' +
                 '<h5 class="bw-vip-subgroup-title">Pegelsteuerung</h5>' +
-                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Unter der unteren Schwelle pausiert die Schleife, der Timer bleibt stehen, die Pumpe geht ein. Weiter bei der oberen Schwelle.</p>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Unter der oberen Schwelle pausiert die Schleife, die Pumpe füllt bis zur oberen Schwelle.</p>' +
                 '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '</div>' +
@@ -13367,7 +13592,10 @@
     }
 
     function ventilFieldDefault(field) {
-        if (field.type === 'checkbox' || field.type === 'vergleich') {
+        if (field.type === 'vergleich') {
+            return field.def !== false;
+        }
+        if (field.type === 'checkbox') {
             return false;
         }
         if (field.type === 'wahl') {
@@ -13490,8 +13718,12 @@
         wrap.className = 'bw-vip-field' +
             (field.type === 'oid' ? ' bw-vip-field-oid' : '') +
             (field.type === 'checkbox' ? ' bw-vip-field-check' : '') +
+            (field.type === 'vergleich' ? ' bw-vip-field-check' : '') +
             (field.pair ? ' bw-vip-field-pair' : '') +
-            (field.group === 'obj-feucht' || field.group === 'obj-temp' || field.group === 'obj-wasser' ? ' bw-vip-field-threshold' : '');
+            (field.type !== 'vergleich' && (field.group === 'obj-feucht' || field.group === 'obj-temp' || field.group === 'obj-wasser') ? ' bw-vip-field-threshold' : '');
+        if (field.wenn) {
+            wrap.setAttribute('data-bw-wenn', field.wenn);
+        }
         if (field.label && !field.hideLabel) {
             appendVipFieldHead(uiDoc, wrap, field);
         }
@@ -13510,6 +13742,7 @@
                     zeigeWasserQuelle(panel);
                 }
                 if (panel) {
+                    zeigeSchwellenVergleich(panel);
                     aktualisiereLiveLagen(panel);
                 }
                 setStateViaAdmin(socket, sid, cb.checked, function (err) {
@@ -13582,52 +13815,32 @@
             oidWrap.appendChild(pick);
             wrap.appendChild(oidWrap);
         } else if (field.type === 'vergleich') {
-            var box = uiDoc.createElement('div');
-            box.className = 'bw-vip-compare-box';
-            var radios = uiDoc.createElement('div');
-            radios.className = 'bw-vip-compare-radios';
-            var radioName = 'bw-vip-vergleich-' + nr + '-' + String(Math.random()).slice(2);
-            [
-                { val: '0', title: 'Darunter frei', meta: '', hint: 'Wert unter der Schwelle', oben: false },
-                { val: '1', title: 'Darüber gesperrt', meta: '', hint: 'Wert über der Schwelle', oben: true }
-            ].forEach(function (opt) {
-                var rl = uiDoc.createElement('label');
-                rl.className = 'bw-vip-radio';
-                var rb = uiDoc.createElement('input');
-                rb.type = 'radio';
-                rb.name = radioName;
-                rb.value = opt.val;
-                rb.checked = parseVergleichOben(val, false) === opt.oben;
-                rb.addEventListener('change', function () {
-                    var panel = wrap.closest('.bw-ventil-inline-panel') || wrap.closest('.bw-vip-panel');
-                    if (panel) {
-                        panel.querySelectorAll('[data-bw-vip-path="Schwelle.Vergleich"] input[type=radio]').forEach(function (andere) {
-                            andere.checked = andere.value === rb.value;
-                        });
+            var invertWrap = uiDoc.createElement('label');
+            invertWrap.className = 'bw-vip-check bw-vip-check-inline-head';
+            var invertCb = uiDoc.createElement('input');
+            invertCb.type = 'checkbox';
+            invertCb.checked = !parseVergleichOben(val, field.def !== false);
+            invertCb.addEventListener('change', function () {
+                var panel = wrap.closest('.bw-ventil-inline-panel') || wrap.closest('.bw-vip-panel');
+                if (panel) {
+                    zeigeSchwellenVergleich(panel);
+                    zeigeWasserQuelle(panel);
+                    aktualisiereLiveLagen(panel);
+                }
+                setStateViaAdmin(socket, sid, !invertCb.checked, function (err) {
+                    if (err) {
+                        alertVentilErr(hostDoc, err);
+                        return;
                     }
-                    setStateViaAdmin(socket, sid, rb.value === '1', function (err) {
-                        if (err) {
-                            alertVentilErr(hostDoc, err);
-                            return;
-                        }
-                        if (panel) {
-                            aktualisiereLiveLagen(panel);
-                        }
-                        refreshLiveIfSchwelle();
-                    });
+                    refreshLiveIfSchwelle();
                 });
-                rl.appendChild(rb);
-                var textWrap = uiDoc.createElement('span');
-                textWrap.className = 'bw-vip-radio-text';
-                textWrap.innerHTML =
-                    escapeHtml(opt.title) +
-                    (opt.meta ? ' <span class="bw-vip-subgroup-meta">(' + escapeHtml(opt.meta) + ')</span>' : '') +
-                    '<br><span class="bw-vip-subgroup-meta">' + escapeHtml(opt.hint) + '</span>';
-                rl.appendChild(textWrap);
-                radios.appendChild(rl);
             });
-            box.appendChild(radios);
-            wrap.appendChild(box);
+            invertWrap.appendChild(invertCb);
+            var invertTxt = uiDoc.createElement('span');
+            invertTxt.className = 'bw-vip-check-text';
+            invertTxt.textContent = field.label || 'Schwelle invertieren';
+            invertWrap.appendChild(invertTxt);
+            wrap.appendChild(invertWrap);
         } else if (field.type === 'wahl') {
             var sel = uiDoc.createElement('select');
             sel.className = 'bw-vip-input bw-vip-wahl';
@@ -13685,6 +13898,25 @@
                 if (isNaN(parsed)) {
                     return;
                 }
+                var panelAlle = wrap.closest('.bw-ventil-inline-panel') || wrap.closest('.bw-vip-panel');
+                var alleBox = panelAlle && panelAlle.querySelector('[data-bw-vip-alle="1"]');
+                if (alleBox && alleBox.checked && (field.path === 'Konfig.Bewaesserungsdauer' || field.path === 'Konfig.Wiederholungen')) {
+                    var vorgabeRel = field.path === 'Konfig.Bewaesserungsdauer'
+                        ? 'Steuerung.Vorgabe.Bewaesserungsdauer'
+                        : 'Steuerung.Vorgabe.Wiederholungen';
+                    var spiegel = panelAlle.querySelector(field.path === 'Konfig.Bewaesserungsdauer' ? '[data-bw-alle="dauer"]' : '[data-bw-alle="wdh"]');
+                    if (spiegel) {
+                        spiegel.value = String(parsed);
+                    }
+                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.' + vorgabeRel, parsed, function (err) {
+                        if (err) {
+                            alertVentilErr(hostDoc, err);
+                            return;
+                        }
+                        refreshLiveIfSchwelle();
+                    });
+                    return;
+                }
                 setStateViaAdmin(socket, sid, parsed, function (err) {
                     if (err) {
                         alertVentilErr(hostDoc, err);
@@ -13718,7 +13950,29 @@
             }
         });
         zeigeWasserQuelle(panelRoot);
+        zeigeSchwellenVergleich(panelRoot);
         zeigeAktuellNachAktiv(panelRoot);
+    }
+
+    function zeigeSchwellenVergleich(panel) {
+        if (!panel) {
+            return;
+        }
+        panel.querySelectorAll('[data-bw-wenn]').forEach(function (el) {
+            el.hidden = !lesePanelCheck(panel, el.getAttribute('data-bw-wenn'));
+        });
+        [
+            { note: 'feucht', path: 'Schwelle.FeuchtigkeitVergleich' },
+            { note: 'temp', path: 'Schwelle.TemperaturVergleich' }
+        ].forEach(function (item) {
+            var ziel = panel.querySelector('[data-bw-grenze-note="' + item.note + '"]');
+            if (!ziel) {
+                return;
+            }
+            ziel.textContent = leseVergleichObenAusPanel(panel, item.path)
+                ? 'Oben: Wert darüber sperrt. 0–100'
+                : 'Unten: Wert darunter erlaubt den Start. 0–100';
+        });
     }
 
     function zeigeWasserQuelle(panel) {
@@ -13734,9 +13988,13 @@
         });
         var note = panel.querySelector('[data-bw-wasser-note]');
         if (note) {
-            note.textContent = art === 'analog'
-                ? 'Ein gibt frei, Aus sperrt. Verzögerung Ein und Aus stehen nebeneinander, in Sekunden.'
-                : 'Unter der unteren Schwelle pausiert die Schleife, der Timer bleibt stehen, die Pumpe geht ein. Weiter bei der oberen Schwelle.';
+            if (art === 'analog') {
+                note.textContent = 'Ein gibt frei, Aus sperrt. Verzögerung Ein und Aus stehen nebeneinander, in Sekunden.';
+            } else if (leseVergleichObenAusPanel(panel, 'Schwelle.WasserVergleich')) {
+                note.textContent = 'Unter der oberen Schwelle pausiert die Schleife, die Pumpe füllt bis zur oberen Schwelle.';
+            } else {
+                note.textContent = 'Unter der unteren Schwelle pausiert die Schleife, die Pumpe füllt bis zur unteren Schwelle.';
+            }
         }
         var checkTxt = panel.querySelector('[data-bw-vip-path="Schwelle.WasserAktiv"] .bw-vip-check-text');
         if (checkTxt) {
@@ -13812,6 +14070,18 @@
         if (row.type === 'indicator') {
             return val ? 'Ja' : 'Nein';
         }
+        if (row.type === 'wetter') {
+            var roh = val == null ? '' : String(val).trim();
+            if (!roh || roh === 'Keine Daten' || roh === '–' || roh === '-') {
+                return 'kein Messwert';
+            }
+            var wn = Number(roh);
+            if (!Number.isNaN(wn)) {
+                var wt = row.unit === '\u00B0C' ? wn.toFixed(1) : String(Math.round(wn * 10) / 10);
+                return row.unit ? wt + ' ' + row.unit : wt;
+            }
+            return roh;
+        }
         if (row.type === 'sensor') {
             if (val === null || val === undefined || val === '') {
                 return '';
@@ -13882,7 +14152,19 @@
             });
             return;
         }
-        if (row.type === 'lage' || row.type === 'gesamt' || row.type === 'hinweis') {
+        if (row.type === 'wetter' && row.mess) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.' + row.mess, function (err, state) {
+                if (valEl.isConnected && !isTimeoutError(err)) {
+                    var sv = state && Object.prototype.hasOwnProperty.call(state, 'val') ? state.val : null;
+                    updateVentilLiveValEl(valEl, row, sv);
+                }
+                if (typeof done === 'function') {
+                    done();
+                }
+            });
+            return;
+        }
+        if (row.type === 'lage' || row.type === 'wetter-lage' || row.type === 'gesamt' || row.type === 'hinweis') {
             if (typeof done === 'function') {
                 done();
             }
@@ -14014,12 +14296,12 @@
         return !!(cb && cb.checked);
     }
 
-    function leseVergleichObenAusPanel(panel) {
-        var rb = panel.querySelector('[data-bw-vip-path="Schwelle.Vergleich"] input[type=radio]:checked');
-        if (!rb) {
+    function leseVergleichObenAusPanel(panel, path) {
+        var cb = panel.querySelector('[data-bw-vip-path="' + (path || 'Schwelle.Vergleich') + '"] input[type=checkbox]');
+        if (!cb) {
             return true;
         }
-        return rb.value === '1';
+        return !cb.checked;
     }
 
     function leseLiveZahl(panel, key) {
@@ -14075,6 +14357,11 @@
             { keys: ['pruefung'], an: !!(pruefung && pruefung.checked) },
             { keys: ['parallel'], an: !!(parallel && parallel.checked) }
         ];
+        panel.querySelectorAll('[data-bw-wetter-key]').forEach(function (card) {
+            var name = card.getAttribute('data-bw-wetter-key');
+            var an = !!((card.querySelector('[data-bw-wetter="aktiv"]') || {}).checked);
+            gruppen.push({ keys: ['wetter-' + name, 'wetter-' + name + '-lage'], an: an });
+        });
         gruppen.forEach(function (gruppe) {
             gruppe.keys.forEach(function (key) {
                 var row = panel.querySelector('[data-bw-live-key="' + key + '"]');
@@ -14170,28 +14457,37 @@
                 el.classList.add('bw-live-on');
             }
         }
-        function bandLage(aktiv, wert, unten, oben) {
+        function richtungsLage(aktiv, wert, unten, oben, vergleichOben) {
             if (!aktiv) {
                 return 'aus';
             }
-            if (wert == null || unten == null || oben == null) {
+            if (wert == null) {
                 return '—';
             }
-            var lo = Math.min(unten, oben);
-            var hi = Math.max(unten, oben);
-            return textSchwelleLage(wert < lo || wert > hi);
+            if (vergleichOben) {
+                if (oben == null) {
+                    return '—';
+                }
+                return textSchwelleLage(wert > oben);
+            }
+            if (unten == null) {
+                return '—';
+            }
+            return textSchwelleLage(wert >= unten);
         }
-        setze('feucht-lage', bandLage(
+        setze('feucht-lage', richtungsLage(
             lesePanelCheck(panel, 'Schwelle.FeuchtigkeitAktiv'),
             leseLiveZahl(panel, 'feucht-sensor'),
             lesePanelZahl(panel, 'Schwelle.FeuchtigkeitUnten'),
-            lesePanelZahl(panel, 'Schwelle.FeuchtigkeitWert')
+            lesePanelZahl(panel, 'Schwelle.FeuchtigkeitWert'),
+            leseVergleichObenAusPanel(panel, 'Schwelle.FeuchtigkeitVergleich')
         ));
-        setze('temp-lage', bandLage(
+        setze('temp-lage', richtungsLage(
             lesePanelCheck(panel, 'Schwelle.TemperaturAktiv'),
             leseLiveZahl(panel, 'temp-sensor'),
             lesePanelZahl(panel, 'Schwelle.TemperaturUnten'),
-            lesePanelZahl(panel, 'Schwelle.TemperaturWert')
+            lesePanelZahl(panel, 'Schwelle.TemperaturWert'),
+            leseVergleichObenAusPanel(panel, 'Schwelle.TemperaturVergleich')
         ));
         var wasserAktiv = lesePanelCheck(panel, 'Schwelle.WasserAktiv');
         var wasserSel = panel.querySelector('[data-bw-vip-path="Konfig.WasserArt"] select');
@@ -14205,18 +14501,28 @@
             var pegelWert = leseLiveZahl(panel, 'wasser-sensor');
             var pegelUnten = lesePanelZahl(panel, 'Schwelle.WasserUnten');
             var pegelOben = lesePanelZahl(panel, 'Schwelle.WasserOben');
-            if (pegelWert != null && pegelUnten != null && pegelOben != null) {
-                var pegelLo = Math.min(pegelUnten, pegelOben);
-                var pegelHi = Math.max(pegelUnten, pegelOben);
-                if (pegelWert < pegelLo) panel._bwPegelGesperrt = true;
-                else if (pegelWert >= pegelHi) panel._bwPegelGesperrt = false;
-                else if (panel._bwPegelGesperrt == null && String(panel._bwWasserLageDp || '').indexOf('Gesperrt') >= 0) {
-                    panel._bwPegelGesperrt = true;
+            var pegelObenAktiv = leseVergleichObenAusPanel(panel, 'Schwelle.WasserVergleich');
+            var pegelGrenze = pegelObenAktiv ? pegelOben : pegelUnten;
+            wasserText = pegelWert == null || pegelGrenze == null ? '—' : textSchwelleLage(pegelWert < pegelGrenze);
+        }
+        panel.querySelectorAll('[data-bw-wetter-key]').forEach(function (card) {
+            var name = card.getAttribute('data-bw-wetter-key');
+            var an = !!((card.querySelector('[data-bw-wetter="aktiv"]') || {}).checked);
+            var grenze = parseFloat(String((card.querySelector('[data-bw-wetter="wert"]') || {}).value || '').replace(',', '.'));
+            var invert = !!((card.querySelector('[data-bw-wetter="invert"]') || {}).checked);
+            var live = leseLiveZahl(panel, 'wetter-' + name);
+            var text = 'aus';
+            if (an) {
+                if (live == null || Number.isNaN(grenze)) {
+                    text = 'Gesperrt';
+                } else if (invert) {
+                    text = textSchwelleLage(live < grenze);
+                } else {
+                    text = textSchwelleLage(live > grenze);
                 }
             }
-            var pegelGehalten = panel._bwPegelGesperrt ? 'Gesperrt' : (panel._bwPegelGesperrt == null ? panel._bwWasserLageDp : '');
-            wasserText = pegelLageText(true, pegelWert, pegelUnten, pegelOben, pegelGehalten);
-        }
+            setze('wetter-' + name + '-lage', text);
+        });
         setze('wasser-lage', wasserText);
         setze('gesamtzeit', gesamtzeitText(panel));
         setze('reparatur', (panel.querySelector('[data-bw-vip-wartung="1"]') || {}).checked ? 'Ein' : '');
@@ -14296,6 +14602,43 @@
         }, 2500);
     }
 
+    function bindAlleVentile(panel, socket, nr) {
+        var box = panel && panel.querySelector('[data-bw-vip-alle="1"]');
+        if (!box || !socket || box.getAttribute('data-bw-alle-wired') === '1') {
+            return;
+        }
+        box.setAttribute('data-bw-alle-wired', '1');
+        var basis = BW_ADAPTER_NS + '.Steuerung.Vorgabe.';
+        function sichereVorgabe(rel, pfad) {
+            getStateViaAdmin(socket, basis + rel, function (err, st) {
+                var n = !err && st ? parseInt(st.val, 10) : 0;
+                if (n >= 1) {
+                    return;
+                }
+                var lokal = lesePanelZahl(panel, pfad);
+                if (lokal == null || lokal < 1) {
+                    return;
+                }
+                setStateViaAdmin(socket, basis + rel, lokal, function () {});
+            });
+        }
+        getStateViaAdmin(socket, basis + 'AlleAktiv', function (err, st) {
+            if (!box.isConnected) {
+                return;
+            }
+            box.checked = !err && st && (st.val === true || st.val === 'true');
+        });
+        box.addEventListener('change', function () {
+            var ein = !!box.checked;
+            setStateViaAdmin(socket, basis + 'AlleAktiv', ein, function () {});
+            if (!ein) {
+                return;
+            }
+            sichereVorgabe('Bewaesserungsdauer', 'Konfig.Bewaesserungsdauer');
+            sichereVorgabe('Wiederholungen', 'Konfig.Wiederholungen');
+        });
+    }
+
     function populateInlineVentilPanel(panel, hostDoc, socket, nr, row, table) {
         var statusEl = panel.querySelector('.bw-vip-apply-status');
         clearVentilPanelHosts(panel, true);
@@ -14312,6 +14655,7 @@
             renderVentilFieldsInto(panel.ownerDocument, hostDoc, socket, nr, values, panel, row, table);
             bindWartungControl(panel, hostDoc, socket, nr, row, table);
             bindParallelControl(panel, hostDoc, socket, nr, row, table);
+            bindAlleVentile(panel, socket, nr);
             wireVentilLivePanel(panel, socket, nr);
             panel.querySelectorAll('.bw-vip-apply, .bw-vip-picker').forEach(function (btn) {
                 ensurePressable3D(btn);
@@ -14374,11 +14718,12 @@
             renderVentilFieldsInto(modalDoc, hostDoc, socket, nr, values, panel);
             bindWartungControl(panel, hostDoc, socket, nr, null, null);
             bindParallelControl(panel, hostDoc, socket, nr, null, null);
+            bindAlleVentile(panel, socket, nr);
         });
     }
 
     var PUMP_SZENARIO_KEYS = [
-        'Art', 'TankAktiv', 'TankSensor', 'TankSchwelleUnten', 'TankSchwelleOben',
+        'Art', 'TankAktiv', 'TankVergleich', 'TankSensor', 'TankSchwelleUnten', 'TankSchwelleOben',
         'SchalterAktiv', 'SchalterSensor', 'FlussAktiv', 'FlussSensor', 'FlussMindest',
         'TimerAktiv', 'TimerMinuten', 'TimerSekunden',
         'TankPauseSchleife', 'BeiSchleife', 'BeiWartung', 'ErholSekunden',
@@ -14386,6 +14731,11 @@
         'Reparatur', 'Wartung',
         'Parallel', 'ParallelPumpen'
     ];
+
+    function pumpVergleichOben(val) {
+        var s = String(val == null ? 'oben' : val).trim().toLowerCase();
+        return !(s === 'unter' || s === 'unten' || s === 'untere' || s === '0' || s === 'false');
+    }
 
     function pumpFeldId(nr, key) {
         return BW_ADAPTER_NS + '.Pumpen.Pumpe' + nr + '.Konfig.' + key;
@@ -14627,14 +14977,15 @@
             '<option value="brunnen">Brunnenpumpe</option>' +
             '<option value="hauswasser">Hauswasserwerk</option>' +
             '</select>' +
-            '<span class="bw-vip-card-note" data-bw-pump-umfang="1">Untere Schwelle schaltet ein, obere Schwelle schaltet aus.</span>' +
+            '<span class="bw-vip-card-note" data-bw-pump-umfang="1">Obere Schwelle schaltet ein und aus.</span>' +
             '</div></div></div>' +
             '<div class="bw-pump-paar">' +
             '<section class="bw-vip-card bw-pump-spalte">' +
             '<h4 class="bw-vip-card-title">Schwellen</h4>' +
-            '<p class="bw-vip-card-note">Untere Schwelle schaltet ein, obere Schwelle schaltet aus.</p>' +
+            '<p class="bw-vip-card-note" data-bw-pump-schwelle-note="1">Obere Schwelle schaltet ein und aus. Schwelle invertieren nutzt die untere Schwelle.</p>' +
             '<div class="bw-vip-checks">' +
             '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="TankAktiv"><span>Schwellen nutzen</span></label>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="TankVergleich"><span>Schwelle invertieren</span></label>' +
             '</div>' +
             '<div class="bw-vip-fields">' +
             '<div class="bw-vip-field"><span class="bw-vip-col-head">Sensor</span>' +
@@ -14924,11 +15275,18 @@
         panel.querySelectorAll('[data-bw-pump-for]').forEach(function (el) {
             el.hidden = el.getAttribute('data-bw-pump-for').split(/\s+/).indexOf(art) < 0;
         });
+        var schwelleNote = panel.querySelector('[data-bw-pump-schwelle-note="1"]');
+        var invert = panel.querySelector('[data-bw-pump="TankVergleich"]');
+        var untere = !!(invert && invert.checked);
+        var grenzeSatz = untere
+            ? 'Untere Schwelle schaltet ein und aus.'
+            : 'Obere Schwelle schaltet ein und aus.';
+        if (schwelleNote) schwelleNote.textContent = grenzeSatz + ' Schwelle invertieren nutzt die untere Schwelle.';
         var umfang = panel.querySelector('[data-bw-pump-umfang="1"]');
         if (umfang) {
-            if (art === 'brunnen') umfang.textContent = 'Untere Schwelle schaltet ein, obere Schwelle schaltet aus. Die Erholpause gilt nur für die Pumpe.';
+            if (art === 'brunnen') umfang.textContent = grenzeSatz + ' Die Erholpause gilt nur für die Pumpe.';
             else if (art === 'hauswasser') umfang.textContent = 'Freigabe für den Druckschalter, solange ein Ventil, die Schleife oder Wartung Wasser braucht.';
-            else umfang.textContent = 'Untere Schwelle schaltet ein, obere Schwelle schaltet aus. Die Schleife wartet, solange gefüllt wird.';
+            else umfang.textContent = grenzeSatz + ' Die Schleife wartet, solange gefüllt wird.';
         }
         var hint = panel.querySelector('[data-bw-pump-timer-hint="1"]');
         if (hint) {
@@ -14949,6 +15307,10 @@
         PUMP_SZENARIO_KEYS.forEach(function (key) {
             var el = panel.querySelector('[data-bw-pump="' + key + '"]');
             if (!el || werte[key] == null) return;
+            if (key === 'TankVergleich') {
+                el.checked = !pumpVergleichOben(werte[key]);
+                return;
+            }
             if (el.type === 'checkbox') el.checked = werte[key] === true || werte[key] === 'true';
             else el.value = String(werte[key]);
         });
@@ -14999,7 +15361,15 @@
                 });
             });
             panel.addEventListener('input', function () { aktualisierePumpAktuell(panel); });
-            panel.addEventListener('change', function () { aktualisierePumpAktuell(panel); });
+            panel.addEventListener('change', function (ev) {
+                zeigePumpArt(panel);
+                var ziel = ev && ev.target;
+                if (!ziel || ziel.getAttribute('data-bw-pump') !== 'TankVergleich' || !panel._bwPumpSocket) return;
+                setStateViaAdmin(panel._bwPumpSocket, pumpFeldId(nr, 'TankVergleich'), ziel.checked ? 'unter' : 'oben', function (schreibErr) {
+                    var status = panel.querySelector('[data-bw-pump-status="1"]');
+                    if (status && schreibErr) status.textContent = String(schreibErr);
+                });
+            });
             zeigePumpArt(panel);
         td.appendChild(panel);
         tr.appendChild(td);
@@ -15140,7 +15510,8 @@
                 PUMP_SZENARIO_KEYS.forEach(function (key) {
                     var el = panel.querySelector('[data-bw-pump="' + key + '"]');
                     if (!el) return;
-                    if (el.type === 'checkbox') werte[key] = !!el.checked;
+                    if (key === 'TankVergleich') werte[key] = el.checked ? 'unter' : 'oben';
+                    else if (el.type === 'checkbox') werte[key] = !!el.checked;
                     else if (el.type === 'number') werte[key] = el.value === '' ? 0 : Number(el.value);
                     else werte[key] = el.value;
                 });
@@ -15237,6 +15608,7 @@
                 closeInlinePanelRow(tr, row);
             });
             populateInlineVentilPanel(panel, doc, socket, nr, row, table);
+            bindWetterSchwellePanel(panel, doc, socket);
             try {
                 tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } catch (eScroll) {
@@ -21034,6 +21406,7 @@ function dedupeSprinkleNames(table) {
             ensureStyleLink(doc);
             injectCss(doc);
             colorTab1SchwelleHint(doc);
+            hideWetterFormBlock(doc);
             ensureTooltipDelegation(doc);
             ensureTab2ZeitClockGlobalClick(doc);
             ensureTab2AstroSummaryResize(doc);

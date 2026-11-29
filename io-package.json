@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.2": {
+        "en": "Help with the watering sequence, thresholds, maintenance and the ready tile. The visualization shows the functions as pictures.",
+        "de": "Hilfe mit Ablauf, Schwellen, Wartung und der Bereit-Kachel. Die Visualisierung zeigt die Funktionen als Bilder."
+      },
       "0.2.1": {
         "en": "Update without reinstall. Pump types tank, well and domestic waterworks with thresholds, switch, flow meter and timer. Maintenance and repair stay separate.",
         "de": "Update ohne Neuinstallation. Pumpenarten Tank, Brunnen und Hauswasserwerk mit Schwellen, Schalter, Durchfluss und Timer. Wartung und Reparatur bleiben getrennt."
@@ -69,7 +73,7 @@
     },
     "localLinks": {
       "_default": {
-        "link": "%web_protocol%://%ip%:%web_port%/vis-2/edit.html?beregnungswerk#Uebersicht",
+        "link": "%web_protocol%://%ip%:%web_port%/vis-2/edit.html?beregnungswerk#Bewässerung_fertig",
         "name": {
           "en": "VIS-2 editor",
           "de": "Vis-2 Editor"
@@ -105,12 +109,16 @@
     "wetterOpenMeteoOrt": "Neu_Wulmstorf",
     "wetterSchwelleFeuchtAktiv": false,
     "wetterSchwelleFeuchtWert": 40,
+    "wetterSchwelleFeuchtVergleich": "oben",
     "wetterSchwelleTempAktiv": false,
     "wetterSchwelleTempWert": 25,
+    "wetterSchwelleTempVergleich": "oben",
     "wetterSchwelleRegenHeuteAktiv": false,
     "wetterSchwelleRegenHeuteWert": 5,
+    "wetterSchwelleRegenHeuteVergleich": "oben",
     "wetterSchwelleRegenMorgenAktiv": false,
     "wetterSchwelleRegenMorgenWert": 5,
+    "wetterSchwelleRegenMorgenVergleich": "oben",
     "wetterQuellpfadTemperatur": "",
     "wetterQuellpfadLuftfeuchtigkeit": "",
     "wetterQuellpfadNiederschlagHeute": "",
@@ -132,7 +140,7 @@
     "nachrichtenEmailAdresse": "",
     "gartenNachtruheVon": "22:00 Uhr",
     "gartenNachtruheBis": "07:00 Uhr",
-    "gartenNachtruheAktiv": true,
+    "gartenNachtruheAktiv": false,
     "gartenPumpeAusgang": "beregnungswerk.0.Test.Gartenpumpe",
     "ventile": [
       {
