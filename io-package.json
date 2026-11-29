@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.5",
+    "version": "0.2.6",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.6": {
+        "en": "The progress ring and the switches are drawn by the view itself, so a new system no longer needs the gauges widget set.",
+        "de": "Der Restzeit-Kreis und die Schalter zeichnet die Ansicht selbst. Ein neues System braucht dafür kein Messanzeigen-Widget mehr."
+      },
       "0.2.5": {
         "en": "The view uses the adapter's own values and draws the cards without the inventwo widget set.",
         "de": "Die Ansicht nutzt die eigenen Werte des Adapters und zeichnet die Karten ohne das inventwo-Widget-Set."
