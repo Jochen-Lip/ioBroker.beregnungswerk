@@ -30,7 +30,7 @@ vis.binds.beregnungswerk.tank = function (el, data) {
     if (!box) return;
     var leer = box.querySelector('.bw-tank-leer');
     var voll = box.querySelector('.bw-tank-voll');
-    var basis = 'widgets/beregnungswerk/img/';
+    var basis = '/vis-2.0/beregnungswerk/vis-bilder/';
     leer.src = basis + 'tank-leer.png';
     voll.src = basis + 'tank-voll.png';
     /* Wasserkörper im Bild, ohne Deckel und Fuß. Gleiche Maße bei leer, halb und voll: 440×620. */
@@ -80,7 +80,7 @@ vis.binds.beregnungswerk.tank = function (el, data) {
 <script id="tplBwTank"
         type="text/ejs"
         class="vis-tpl"
-        data-vis-prev='<img src="widgets/beregnungswerk/img/tank-halb.png" style="width:88px;height:124px">'
+        data-vis-prev='<img src="/vis-2.0/beregnungswerk/vis-bilder/tank-halb.png" style="width:88px;height:124px">'
         data-vis-set="beregnungswerk"
         data-vis-type="static"
         data-vis-name="Wassertank"

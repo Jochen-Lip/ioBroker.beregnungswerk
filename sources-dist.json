@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
     },
     "news": {
+      "0.2.4": {
+        "en": "The tank and the other pictures are loaded from the adapter picture folder, so they appear on a new system.",
+        "de": "Der Tank und die übrigen Bilder kommen aus dem Bildordner des Adapters und erscheinen damit auf einem neuen System."
+      },
       "0.2.3": {
         "en": "The visualization pictures, including the png and gif folders, are part of the adapter and are copied onto a new system.",
         "de": "Die Bilder der Ansicht, einschließlich der png- und gif-Ordner, gehören zum Adapter und werden auf einem neuen System angelegt."
