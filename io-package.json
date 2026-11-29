@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.9",
+    "version": "0.2.10",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.10": {
+        "en": "The tested view's cards are part of the adapter, so the page draws them without the separate vis-inventwo adapter.",
+        "de": "Die Karten der getesteten Ansicht gehören zum Adapter. Die Seite zeichnet sie ohne den separaten Adapter vis-inventwo."
+      },
       "0.2.9": {
         "en": "The adapter starts again without the gauge widget set. vis-inventwo and vis-2-widgets-gauges stay separate programs for the garden picture.",
         "de": "Der Adapter startet wieder ohne das Messanzeigen-Widget. vis-inventwo und vis-2-widgets-gauges bleiben eigene Programme für das Gartenbild."
