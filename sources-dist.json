@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.4",
+    "version": "0.2.5",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
     },
     "news": {
+      "0.2.5": {
+        "en": "The view uses the adapter's own values and draws the cards without the inventwo widget set.",
+        "de": "Die Ansicht nutzt die eigenen Werte des Adapters und zeichnet die Karten ohne das inventwo-Widget-Set."
+      },
       "0.2.4": {
         "en": "The tank and the other pictures are loaded from the adapter picture folder, so they appear on a new system.",
         "de": "Der Tank und die übrigen Bilder kommen aus dem Bildordner des Adapters und erscheinen damit auf einem neuen System."
