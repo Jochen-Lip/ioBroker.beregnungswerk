@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.8",
+    "version": "0.2.9",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.9": {
+        "en": "The adapter starts again without the gauge widget set. vis-inventwo and vis-2-widgets-gauges stay separate programs for the garden picture.",
+        "de": "Der Adapter startet wieder ohne das Messanzeigen-Widget. vis-inventwo und vis-2-widgets-gauges bleiben eigene Programme für das Gartenbild."
+      },
       "0.2.8": {
         "en": "The view is the tested garden page again, including cards, remaining-time ring, schedules, thresholds and the tank. vis-inventwo and vis-2-widgets-gauges are required.",
         "de": "Die Ansicht ist wieder die getestete Gartenseite mit Karten, Restzeit-Kreis, Zeiten, Schwellen und Tank. Dafür werden vis-inventwo und vis-2-widgets-gauges gebraucht."
@@ -85,12 +89,6 @@
       },
       {
         "javascript": ">=5.0.0"
-      },
-      {
-        "vis-inventwo": ">=4.0.0"
-      },
-      {
-        "vis-2-widgets-gauges": ">=3.0.0"
       }
     ],
     "globalDependencies": [
