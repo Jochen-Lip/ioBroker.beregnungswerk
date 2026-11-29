@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.12",
+    "version": "0.2.13",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
     },
     "news": {
+      "0.2.13": {
+        "en": "The old vis-1 cards i-vis-universal are now normal vis-2 HTML widgets. The page no longer needs vis-inventwo.",
+        "de": "Die alten Vis-1-Karten i-vis-universal sind jetzt normale Vis-2-HTML-Widgets. Die Seite braucht dafür kein vis-inventwo mehr."
+      },
       "0.2.12": {
         "en": "The tested cards are drawn by the adapter itself, so the page matches the local view without the separate vis-inventwo adapter. The tank uses the adapter's own level.",
         "de": "Die Karten der Testansicht zeichnet der Adapter selbst. Die Seite entspricht damit der lokalen Ansicht, auch ohne den Adapter vis-inventwo. Der Tank zeigt den eigenen Füllstand."
