@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.11",
+    "version": "0.2.12",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
     },
     "news": {
+      "0.2.12": {
+        "en": "The tested cards are drawn by the adapter itself, so the page matches the local view without the separate vis-inventwo adapter. The tank uses the adapter's own level.",
+        "de": "Die Karten der Testansicht zeichnet der Adapter selbst. Die Seite entspricht damit der lokalen Ansicht, auch ohne den Adapter vis-inventwo. Der Tank zeigt den eigenen Füllstand."
+      },
       "0.2.11": {
         "en": "On installation the whole picture folder is created and every picture is copied to vis-2.0/beregnungswerk/vis-bilder. Missing pictures are copied again on a later start.",
         "de": "Bei der Installation wird der ganze Bildordner angelegt und jedes Bild nach vis-2.0/beregnungswerk/vis-bilder kopiert. Fehlende Bilder werden bei einem späteren Start nachgezogen."
