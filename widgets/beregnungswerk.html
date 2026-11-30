@@ -19,6 +19,7 @@
 if (vis.editMode) {
     $.extend(true, systemDictionary, {
         'Wassertank': { en: 'Water tank', de: 'Wassertank' },
+        'tank': { en: 'Tank number', de: 'Tank-Nummer' },
         'level_min': { en: 'Minimum', de: 'Wert min' },
         'level_max': { en: 'Maximum', de: 'Wert max' }
     });
@@ -31,27 +32,16 @@ vis.binds.beregnungswerk.tank = function (el, data) {
     var leer = box.querySelector('.bw-tank-leer');
     var voll = box.querySelector('.bw-tank-voll');
     var basis = '/vis-2.0/beregnungswerk/vis-bilder/';
-    leer.src = basis + 'tank-leer.png';
-    voll.src = basis + 'tank-voll.png';
     /* Wasserkörper im Bild, ohne Deckel und Fuß. Gleiche Maße bei leer, halb und voll: 440×620. */
     var kammerOben = 0.1371;
     var kammerUnten = 0.8968;
+    var nr = parseInt(data.tank, 10);
+    if (!isFinite(nr) || nr < 1) nr = 1;
+    var anzeigen = 'beregnungswerk.0.WassertankSteuerung.Tank' + nr + '.Anzeigen.';
 
     function zahl(wert, ersatz) {
         var n = parseFloat(String(wert == null ? '' : wert).replace(',', '.'));
         return isFinite(n) ? n : ersatz;
-    }
-
-    function setzen(roh) {
-        var min = zahl(data.level_min, 0);
-        var max = zahl(data.level_max, 100);
-        var ist = zahl(roh, min);
-        var spanne = max - min;
-        var anteil = spanne === 0 ? 0 : (ist - min) / spanne;
-        if (anteil < 0) anteil = 0;
-        if (anteil > 1) anteil = 1;
-        var schnitt = (kammerUnten - anteil * (kammerUnten - kammerOben)) * 100;
-        voll.style.clipPath = 'inset(' + schnitt.toFixed(2) + '% 0 0 0)';
     }
 
     function aktuell() {
@@ -59,21 +49,57 @@ vis.binds.beregnungswerk.tank = function (el, data) {
         return vis.states[data.oid + '.val'];
     }
 
-    var schluessel = data.oid ? data.oid + '.val' : '';
+    function schnittAusOid() {
+        var min = zahl(data.level_min, 0);
+        var max = zahl(data.level_max, 100);
+        var ist = zahl(aktuell(), min);
+        var spanne = max - min;
+        var anteil = spanne === 0 ? 0 : (ist - min) / spanne;
+        if (anteil < 0) anteil = 0;
+        if (anteil > 1) anteil = 1;
+        return (kammerUnten - anteil * (kammerUnten - kammerOben)) * 100;
+    }
+
+    function wendeAn() {
+        var leerPfad = vis.states && vis.states[anzeigen + 'BildLeer.val'];
+        var vollPfad = vis.states && vis.states[anzeigen + 'BildVoll.val'];
+        var schnitt = vis.states && vis.states[anzeigen + 'BildSchnitt.val'];
+        if (!leerPfad) {
+            leer.src = basis + 'tank-leer.png';
+            voll.src = basis + 'tank-voll.png';
+            voll.style.clipPath = 'inset(' + schnittAusOid().toFixed(2) + '% 0 0 0)';
+            return;
+        }
+        leer.src = String(leerPfad);
+        voll.src = String(vollPfad || leerPfad);
+        var s = parseFloat(schnitt);
+        voll.style.clipPath = 'inset(' + (isFinite(s) ? s : schnittAusOid()).toFixed(2) + '% 0 0 0)';
+    }
+
+    var schluessel = [
+        anzeigen + 'BildLeer.val',
+        anzeigen + 'BildVoll.val',
+        anzeigen + 'BildSchnitt.val',
+        data.oid ? data.oid + '.val' : ''
+    ].filter(function (key) { return !!key; });
     var altSchluessel = box.getAttribute('data-bw-key');
     var altFn = box.bwTankFn;
     if (altSchluessel && altFn && vis.states && vis.states.unbind) {
-        vis.states.unbind(altSchluessel, altFn);
+        altSchluessel.split('|').forEach(function (key) {
+            if (key) vis.states.unbind(key, altFn);
+        });
     }
-    function beiAenderung(e, neu) {
-        setzen(neu);
+    function beiAenderung() {
+        wendeAn();
     }
-    if (schluessel && vis.states && vis.states.bind) {
-        vis.states.bind(schluessel, beiAenderung);
-        box.setAttribute('data-bw-key', schluessel);
+    if (vis.states && vis.states.bind) {
+        schluessel.forEach(function (key) {
+            vis.states.bind(key, beiAenderung);
+        });
+        box.setAttribute('data-bw-key', schluessel.join('|'));
         box.bwTankFn = beiAenderung;
     }
-    setzen(aktuell());
+    wendeAn();
 };
 </script>
 
@@ -84,7 +110,7 @@ vis.binds.beregnungswerk.tank = function (el, data) {
         data-vis-set="beregnungswerk"
         data-vis-type="static"
         data-vis-name="Wassertank"
-        data-vis-attrs="oid[beregnungswerk.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige];level_min[0];level_max[100]">
+        data-vis-attrs="tank[1];oid[beregnungswerk.0.WassertankSteuerung.Tank1.Anzeigen.Fuellstand];level_min[0];level_max[100]">
     <div class="vis-widget <%== this.data.attr('class') %>" id="<%= this.data.attr('wid') %>" style="width: 150px; height: 211px;">
         <div class="vis-widget-body" <%= (el) -> vis.binds.beregnungswerk.tank(el, data) %>>
             <div class="bw-tank">

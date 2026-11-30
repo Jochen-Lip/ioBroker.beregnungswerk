@@ -7,6 +7,7 @@
 (function () {
     var STYLE_ID = 'beregnungswerk-admin-css';
     var BW_CSS_VER = '1493';
+    var BW_LAYOUT_VER = 1637;
     var TAB2_ANALOG_CLOCK_URL = '/adapter/beregnungswerk/tab2-analog-clock.html?v=' + BW_CSS_VER;
     var TAB2_ASTRO_SETTINGS_URL = '/adapter/beregnungswerk/tab2-astro-settings.html?v=1495';
     var TAB2_ZEIT_HINT = 'HH:MM';
@@ -205,7 +206,20 @@
         'Aktionen': 'Kopieren, Sortieren, Schaltzeit anlegen oder löschen'
     };
 
+    var TANK_ROLE_TIPS = {
+        edit: 'Pegelsteuerung dieses Tanks',
+        clone: 'Diese Zeile kopieren',
+        up: 'Eine Position nach oben verschieben',
+        down: 'Eine Position nach unten verschieben',
+        del: 'Diese Zeile löschen',
+        delFirst: 'Zeile 1 bleibt',
+        add: 'Neuen Tank hinzufügen',
+    };
+
     function roleTipsForTable(table) {
+        if (isTankTable(table)) {
+            return TANK_ROLE_TIPS;
+        }
         if (isPumpTable(table)) {
             return PUMP_ROLE_TIPS;
         }
@@ -586,6 +600,9 @@
     }
 
     function parentWin(doc) {
+        if (!doc) {
+            return window.parent || window;
+        }
         return doc.defaultView || window.parent;
     }
 
@@ -657,6 +674,20 @@
             '.bw-ventil-inline-panel .bw-pump-szenario .bw-vip-actions{display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;margin-top:12px!important;padding:0!important;border:none!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario [data-bw-pump-status="1"]{margin-right:auto!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario [data-bw-pump-for][hidden]{display:none!important}',
+            '.bw-ventil-inline-panel [data-bw-tank-for][hidden]{display:none!important}',
+            '.bw-ventil-inline-panel .bw-tank-felder{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:8px 16px!important}',
+            '.bw-ventil-inline-panel .bw-tank-felder>.bw-vip-field{flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important}',
+            '.bw-ventil-inline-panel .bw-tank-quelle{width:132px!important}',
+            '.bw-ventil-inline-panel .bw-tank-quelle select.bw-vip-input{box-sizing:border-box!important;width:132px!important;max-width:100%!important;height:' + BTN_SIZE + 'px!important;min-height:' + BTN_SIZE + 'px!important;padding:0 8px!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:' + BW_INLINE_BTN_BG + '!important;color:#1b4332!important;font-size:' + BW_TAB1_INPUT_FS + '!important;font-weight:700!important}',
+            '.bw-ventil-inline-panel .bw-tank-oid{flex:1 1 240px!important;min-width:200px!important;max-width:420px!important}',
+            '.bw-ventil-inline-panel .bw-tank-oid .bw-vip-oid-wrap{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important}',
+            '.bw-ventil-inline-panel .bw-tank-bild{width:168px!important;max-width:100%!important}',
+            '.bw-ventil-inline-panel .bw-tank-bild select.bw-vip-input{box-sizing:border-box!important;width:168px!important;max-width:100%!important;height:' + BTN_SIZE + 'px!important;min-height:' + BTN_SIZE + 'px!important;padding:0 8px!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:' + BW_INLINE_BTN_BG + '!important;color:#1b4332!important;font-size:' + BW_TAB1_INPUT_FS + '!important;font-weight:700!important}',
+            '.bw-ventil-inline-panel .bw-tank-bild-datei{flex:1 1 280px!important;min-width:220px!important;max-width:420px!important}',
+            'tr[data-bw-tank-panel] .bw-vip-checks{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 16px!important;margin:0 0 8px!important}',
+            'tr[data-bw-tank-panel] .bw-vip-checks .bw-vip-wartung-point{margin:0!important}',
+            '.bw-ventil-inline-panel .bw-tank-group-title{margin:8px 0 2px!important;font-size:12px!important;font-weight:700!important;line-height:1.3!important;color:#1b4332!important}',
+            '.bw-ventil-inline-panel [data-bw-tank-live-group][hidden]{display:none!important}',
             '.bw-ventil-inline-panel .bw-vip-mode-points{display:flex!important;flex-wrap:wrap!important;gap:18px!important;align-items:center!important}',
             '.bw-ventil-inline-panel .bw-wetter-punkt{margin:10px 0 0!important}',
             '.bw-ventil-inline-panel .bw-wetter-block{display:none!important;margin-top:8px!important}',
@@ -741,6 +772,14 @@
             '[data-bw-tab2-zeit-row="1"][data-bw-zeit-on="0"] .MuiFormControlLabel-label{color:' + ZEIT_MASTER_TEXT_OFF + '!important}',
             '[data-bw-zeit-dim="1"]{filter:grayscale(1)!important;opacity:.68!important}',
             '[data-bw-zeit-dim="1"],[data-bw-zeit-dim="1"] *{pointer-events:auto!important}',
+            '[data-bw-pump-mode-row="1"]{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;margin:8px 0 16px!important;overflow:visible!important}',
+            '[data-bw-pump-mode-row="1"] .MuiFormControlLabel-root{display:inline-flex!important;align-items:center!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:12px!important;margin:0!important}',
+            '[data-bw-pump-mode-host="1"]{display:inline-flex!important;align-items:center!important;order:1!important;position:relative!important;z-index:2!important}',
+            '[data-bw-pump-mode-row="1"] .MuiFormControlLabel-label{font-size:16px!important;font-weight:700!important;line-height:1.35!important;color:' + ZEIT_MASTER_TEXT_OFF + '!important;order:2!important;margin:0!important}',
+            '[data-bw-pump-mode-row="1"][data-bw-pump-on="1"] .MuiFormControlLabel-label{color:' + ZEIT_MASTER_TEXT_ON + '!important}',
+            '[data-bw-pump-mode-row="1"][data-bw-pump-on="0"] .MuiFormControlLabel-label{color:' + ZEIT_MASTER_TEXT_OFF + '!important}',
+            '[data-bw-pump-dim="1"]{filter:grayscale(1)!important;opacity:.68!important}',
+            '[data-bw-pump-dim="1"],[data-bw-pump-dim="1"] *{pointer-events:none!important}',
             '.adapter-beregnungswerk [data-bw-tab2-zeit-row="1"] .MuiCheckbox-root[data-bw-hidden-native="1"],.m.adapter-beregnungswerk [data-bw-tab2-zeit-row="1"] .MuiCheckbox-root[data-bw-hidden-native="1"],.adapter-beregnungswerk [data-bw-tab2-zeit-row="1"] .MuiSwitch-root[data-bw-hidden-native="1"],.m.adapter-beregnungswerk [data-bw-tab2-zeit-row="1"] .MuiSwitch-root[data-bw-hidden-native="1"]{display:none!important;position:absolute!important;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important}',
             '.adapter-beregnungswerk [data-bw-active-toggle="1"] .bw-active-mark,.m.adapter-beregnungswerk [data-bw-active-toggle="1"] .bw-active-mark{display:none!important}',
             '.adapter-beregnungswerk [data-bw-clear-eraser="1"],.m.adapter-beregnungswerk [data-bw-clear-eraser="1"]{font-size:0!important;line-height:0!important;color:transparent!important;width:' + ERASER_BTN_SIZE + 'px!important;height:' + ERASER_BTN_SIZE + 'px!important;min-width:' + ERASER_BTN_SIZE + 'px!important;max-width:' + ERASER_BTN_SIZE + 'px!important;min-height:' + ERASER_BTN_SIZE + 'px!important;margin:0 0 0 4px!important;padding:0!important;border:none!important;border-radius:4px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;transition:opacity .12s ease!important}',
@@ -1450,6 +1489,17 @@
         return '';
     }
 
+    function isTankTable(table) {
+        if (!table) {
+            return false;
+        }
+        if (table.getAttribute('data-bw-tank-table') === '1') {
+            return true;
+        }
+        var title = nearestSectionTitle(table);
+        return title === 'Wassertank' || title === 'Water tank';
+    }
+
     function isPumpTable(table) {
         if (!table) {
             return false;
@@ -1461,8 +1511,12 @@
         return title === 'Pumpensteuerung' || title === 'Pump control';
     }
 
+    function isPurePumpTable(table) {
+        return !!(table && isPumpTable(table) && !isTankTable(table));
+    }
+
     function isTab1VentilTable(table) {
-        return !!(table && table.getAttribute('data-bw-events-table') === '1' && !isTab2VentilTable(table) && !isPumpTable(table));
+        return !!(table && table.getAttribute('data-bw-events-table') === '1' && !isTab2VentilTable(table) && !isPumpTable(table) && !isTankTable(table));
     }
 
     function isVentilLikeTable(table) {
@@ -1490,6 +1544,13 @@
         table.removeAttribute('data-bw-tab2-events-table');
         table.removeAttribute('data-bw-services-table');
         table.removeAttribute('data-bw-pump-table');
+        table.removeAttribute('data-bw-tank-table');
+        if (isTankTable(table)) {
+            table.setAttribute('data-bw-tank-table', '1');
+            table.setAttribute('data-bw-pump-table', '1');
+            table.setAttribute('data-bw-events-table', '1');
+            return;
+        }
         if (isPumpTable(table)) {
             table.setAttribute('data-bw-pump-table', '1');
             table.setAttribute('data-bw-events-table', '1');
@@ -1554,7 +1615,7 @@
     }
 
     function isVentilTable(table) {
-        if (!table || isPumpTable(table)) {
+        if (!table || isPumpTable(table) || isTankTable(table)) {
             return false;
         }
         var head = table.querySelector('.MuiTableHead-root');
@@ -4190,7 +4251,9 @@
         if (ventilTable && ventilTable.getAttribute('data-bw-events-table') === '1' && row) {
             if (isTab2VentilTable(ventilTable)) {
                 pushTimeActiveStates(row, ventilTable, checked);
-            } else {
+            } else if (isPurePumpTable(ventilTable)) {
+                pushPumpActiveState(row, ventilTable, checked);
+            } else if (!isTankTable(ventilTable)) {
                 pushVentilActiveStates(row, ventilTable, checked);
             }
         }
@@ -4993,7 +5056,9 @@
                 if (ventilTable && ventilTable.getAttribute('data-bw-events-table') === '1') {
                     if (isTab2VentilTable(ventilTable)) {
                         pushTimeActiveStates(row, ventilTable, checked);
-                    } else {
+                    } else if (isPurePumpTable(ventilTable)) {
+                        pushPumpActiveState(row, ventilTable, checked);
+                    } else if (!isTankTable(ventilTable)) {
                         pushVentilActiveStates(row, ventilTable, checked);
                     }
                 }
@@ -5891,13 +5956,33 @@
         }
     }
 
+    function isPumpMasterLabel(text) {
+        var label = String(text || '').replace(/\s+/g, ' ').trim();
+        return label === 'Pumpensteuerung' || label === 'Pump control' || label === 'Manual/Auto';
+    }
+
     function findPumpModeInput(doc) {
         var root = getAdapterRoot(doc);
         if (!root) {
             return null;
         }
-        var inputs = root.querySelectorAll('input[type="checkbox"]');
+        var labels = root.querySelectorAll('.MuiFormControlLabel-root');
         var i;
+        for (i = 0; i < labels.length; i += 1) {
+            if (labels[i].closest('.MuiTable-root')) {
+                continue;
+            }
+            var labelNode = labels[i].querySelector('.MuiFormControlLabel-label, .MuiTypography-root');
+            var labelText = labelNode ? labelNode.textContent : labels[i].textContent;
+            if (!isPumpMasterLabel(labelText)) {
+                continue;
+            }
+            var fromLabel = labels[i].querySelector('input[type="checkbox"]');
+            if (fromLabel) {
+                return fromLabel;
+            }
+        }
+        var inputs = root.querySelectorAll('input[type="checkbox"]');
         for (i = 0; i < inputs.length; i += 1) {
             var inp = inputs[i];
             if (inp.closest('.MuiTable-root')) {
@@ -5907,13 +5992,72 @@
             if (key.indexOf('pumpmodus') >= 0) {
                 return inp;
             }
-            var labelWrap = inp.closest('.MuiFormControlLabel-root, .MuiFormControl-root, .MuiGrid-item, .MuiGrid2-root');
-            var labelText = labelWrap ? (labelWrap.textContent || '').replace(/\s+/g, ' ').trim() : '';
-            if (labelText === 'Manual/Auto') {
-                return inp;
-            }
         }
         return null;
+    }
+
+    function syncPumpMasterDim(doc, on) {
+        var root = getAdapterRoot(doc);
+        if (!root) {
+            return;
+        }
+        root.querySelectorAll('[data-bw-pump-dim="1"]').forEach(function (el) {
+            el.removeAttribute('data-bw-pump-dim');
+            el.style.removeProperty('filter');
+            el.style.removeProperty('opacity');
+        });
+        if (on) {
+            return;
+        }
+        var row = root.querySelector('[data-bw-pump-mode-row="1"]');
+        var table = null;
+        var tables = root.querySelectorAll('.MuiTable-root[data-bw-pump-table="1"]');
+        var ti;
+        for (ti = 0; ti < tables.length; ti += 1) {
+            if (isPurePumpTable(tables[ti])) {
+                table = tables[ti];
+                break;
+            }
+        }
+        if (!row || !table || row.contains(table)) {
+            return;
+        }
+        var node = row;
+        while (node && node.parentElement && node !== root) {
+            var parent = node.parentElement;
+            var past = false;
+            var targets = [];
+            var i;
+            for (i = 0; i < parent.children.length; i += 1) {
+                var child = parent.children[i];
+                if (child === node || child.contains(row)) {
+                    past = true;
+                    continue;
+                }
+                if (past) {
+                    targets.push(child);
+                }
+            }
+            var hitsTable = false;
+            for (i = 0; i < targets.length; i += 1) {
+                if (targets[i] === table || targets[i].contains(table)) {
+                    hitsTable = true;
+                    break;
+                }
+            }
+            if (hitsTable) {
+                targets.forEach(function (el) {
+                    if (el.contains(row)) {
+                        return;
+                    }
+                    el.setAttribute('data-bw-pump-dim', '1');
+                    el.style.setProperty('filter', 'grayscale(1)', 'important');
+                    el.style.setProperty('opacity', '0.68', 'important');
+                });
+                return;
+            }
+            node = parent;
+        }
     }
 
     function syncPumpModeToggle(btn, checked) {
@@ -5924,20 +6068,65 @@
         btn.setAttribute('aria-pressed', checked ? 'true' : 'false');
         btn.setAttribute('aria-checked', checked ? 'true' : 'false');
         btn.setAttribute('role', 'switch');
-        setTooltip(btn, checked ? 'Auto ist aktiv – klicken für Manual' : 'Manual ist aktiv – klicken für Auto');
+        setTooltip(btn, checked
+            ? 'Pumpensteuerung ist an – alle Pumpen ein'
+            : 'Pumpensteuerung ist aus – alle Pumpen aus, nur Ventile ohne Pumpe');
         syncActiveKnobPosition(btn, checked);
         syncPressableVisual(btn);
         var row = btn.closest('[data-bw-pump-mode-row="1"]');
         if (row) {
+            row.setAttribute('data-bw-pump-on', checked ? '1' : '0');
             var label = row.querySelector('.MuiFormControlLabel-label');
             if (label) {
                 label.style.setProperty('color', checked ? ZEIT_MASTER_TEXT_ON : ZEIT_MASTER_TEXT_OFF, 'important');
                 label.style.setProperty('font-weight', '700', 'important');
             }
         }
+        syncPumpMasterDim(btn.ownerDocument, checked);
+        if (tipAnchor === btn) {
+            var tipText = btn.getAttribute('data-bw-tooltip');
+            if (tipText) {
+                showTipLayer(btn.ownerDocument, btn, tipText);
+            }
+        }
     }
 
-    function togglePumpModeSwitch(input, nativeRoot, btn) {
+    function schalteAllePumpen(doc, an) {
+        var root = getAdapterRoot(doc);
+        if (!root) {
+            return;
+        }
+        var tables = root.querySelectorAll('.MuiTable-root[data-bw-pump-table="1"]');
+        var i;
+        var r;
+        for (i = 0; i < tables.length; i += 1) {
+            var table = tables[i];
+            if (!isPurePumpTable(table)) {
+                continue;
+            }
+            var rows = getVentilDataRows(table);
+            for (r = 0; r < rows.length; r += 1) {
+                var row = rows[r];
+                var cell = getActiveCell(row);
+                if (!cell) {
+                    continue;
+                }
+                var input = cell.querySelector('input[type="checkbox"]');
+                var jetzt = readActiveChecked(cell);
+                if (input && jetzt !== !!an) {
+                    input.click();
+                } else {
+                    pushPumpActiveState(row, table, !!an);
+                    var toggle = cell.querySelector('[data-bw-active-toggle="1"]');
+                    if (toggle) {
+                        syncActiveToggle(toggle, !!an);
+                    }
+                }
+            }
+        }
+    }
+
+    function togglePumpModeSwitch(doc, input, nativeRoot, btn) {
         if (!input || !btn) {
             return;
         }
@@ -5946,7 +6135,9 @@
         var target = nativeRoot || input;
         target.click();
         window.setTimeout(function () {
-            syncPumpModeToggle(btn, readTab2ZeitChecked(input, nativeRoot));
+            var ist = readTab2ZeitChecked(input, nativeRoot);
+            syncPumpModeToggle(btn, ist);
+            schalteAllePumpen(doc, ist);
         }, 40);
     }
 
@@ -5997,10 +6188,15 @@
         }
         switchHost.style.setProperty('order', '1', 'important');
         var btn = switchHost.querySelector('[data-bw-pump-mode-toggle="1"]');
+        if (btn && btn.getAttribute('data-bw-pump-bind') !== String(BW_LAYOUT_VER)) {
+            btn.remove();
+            btn = null;
+        }
         if (!btn) {
             btn = doc.createElement('button');
             btn.type = 'button';
             btn.setAttribute('data-bw-pump-mode-toggle', '1');
+            btn.setAttribute('data-bw-pump-bind', String(BW_LAYOUT_VER));
             btn.setAttribute('data-bw-active-toggle', '1');
             btn.setAttribute('data-bw-toggle-kind', 'zeit-master');
             ensureActiveKnob(btn);
@@ -6008,7 +6204,7 @@
                 e.preventDefault();
                 e.stopPropagation();
                 e.stopImmediatePropagation();
-                togglePumpModeSwitch(input, nativeRoot, btn);
+                togglePumpModeSwitch(doc, input, nativeRoot, btn);
             }, true);
             switchHost.appendChild(btn);
         }
@@ -6019,7 +6215,14 @@
             });
         }
         styleActiveToggle(btn);
-        syncPumpModeToggle(btn, readTab2ZeitChecked(input, nativeRoot));
+        var masterAn = readTab2ZeitChecked(input, nativeRoot);
+        syncPumpModeToggle(btn, masterAn);
+        if (doc.documentElement && doc.documentElement.getAttribute('data-bw-pump-aligned') !== '1') {
+            doc.documentElement.setAttribute('data-bw-pump-aligned', '1');
+            if (!masterAn) {
+                schalteAllePumpen(doc, false);
+            }
+        }
         wireActionPressAnimation(btn);
     }
 
@@ -8698,12 +8901,12 @@
                 '<div class="bw-vip-sensor-grid">' +
                 '<section class="bw-vip-card">' +
                 '<h4 class="bw-vip-card-title">Feuchtigkeitsmesspunkt %</h4>' +
-                '<p class="bw-vip-card-note" data-bw-grenze-note="feucht">Oben: Wert darüber sperrt. 0–100</p>' +
+                '<p class="bw-vip-card-note" data-bw-grenze-note="feucht">Oben: Wert darüber sperrt den Start. Bis Ende der Bewässerung ignoriert.</p>' +
                 '<div data-bw-vip-group="obj-feucht" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '<section class="bw-vip-card">' +
                 '<h4 class="bw-vip-card-title">Temperaturmesspunkt °C</h4>' +
-                '<p class="bw-vip-card-note" data-bw-grenze-note="temp">Oben: Wert darüber sperrt. 0–100</p>' +
+                '<p class="bw-vip-card-note" data-bw-grenze-note="temp">Oben: Wert darüber sperrt den Start. Bis Ende der Bewässerung ignoriert.</p>' +
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '</div>' +
@@ -13329,6 +13532,23 @@
         }, 0);
     }
 
+    function pushPumpActiveState(row, table, enabled) {
+        if (!row || !table || !isPurePumpTable(table)) {
+            return;
+        }
+        var nr = getVentilNrFromRow(row, table);
+        if (!nr) {
+            return;
+        }
+        var doc = parentDoc() || row.ownerDocument;
+        getAdminSocketAsync(doc, function (err, socket) {
+            if (err || !socket) {
+                return;
+            }
+            setStateViaAdmin(socket, pumpFeldId(nr, 'Aktiv'), !!enabled, function () {});
+        });
+    }
+
     function pushVentilActiveStates(row, table, enabled) {
         var ventilNr = resolveVentilNrForRow(row, table);
         if (!ventilNr) {
@@ -13970,8 +14190,8 @@
                 return;
             }
             ziel.textContent = leseVergleichObenAusPanel(panel, item.path)
-                ? 'Oben: Wert darüber sperrt. 0–100'
-                : 'Unten: Wert darunter erlaubt den Start. 0–100';
+                ? 'Oben: Wert darüber sperrt den Start. Bis Ende der Bewässerung ignoriert.'
+                : 'Unten: Wert darunter erlaubt den Start. Bis Ende der Bewässerung ignoriert.';
         });
     }
 
@@ -14030,7 +14250,7 @@
                 btn.classList.remove('bw-edit-btn-active');
             }
             var nameTable = dataRow.closest('.MuiTable-root');
-            if (isPumpTable(nameTable)) {
+            if (isPumpTable(nameTable) && !isTankTable(nameTable)) {
                 malePumpNameAusCache(dataRow, nameTable, pumpNameNr(dataRow, nameTable));
             }
         }
@@ -16118,6 +16338,10 @@
                 if (tab2) {
                     return;
                 }
+                if (isTankTable(table)) {
+                    openTankInlinePanel(row);
+                    return;
+                }
                 if (isPumpTable(table)) {
                     openPumpInlinePanel(row);
                     return;
@@ -16532,8 +16756,883 @@
         });
     }
 
+    function defaultTankSprinkleName(nr) {
+        return 'Tank' + nr;
+    }
+
+    function isAutoTankSprinkleName(name) {
+        return /^(Tank|Pumpe|Ventil)\d+$/.test(String(name || '').trim());
+    }
+
+    var TANK_OID_HINT = 'Füllstand';
+
+    var TANK_FELD_KEYS = [
+        'WasserArt', 'WasserUnten', 'WasserOben',
+        'WasserVerzoegerung', 'WasserVerzoegerungAus', 'PumpeSteuern', 'PumpeAusgang', 'Invertieren',
+        'PauseSchleife'
+    ];
+
+    function tankFeldId(nr, key) {
+        return BW_ADAPTER_NS + '.WassertankSteuerung.Tank' + nr + '.Konfig.' + key;
+    }
+
+    function liesTankWerte(socket, nr, done) {
+        var ids = ['Aktiv', 'Name', 'AnzeigeOid', 'Bild'].concat(TANK_FELD_KEYS).map(function (key) {
+            return tankFeldId(nr, key);
+        });
+        var left = ids.length;
+        var values = {};
+        ids.forEach(function (id) {
+            getStateViaAdmin(socket, id, function (err, state) {
+                var key = id.split('.').pop();
+                if (!err && state && state.val != null) values[key] = state.val;
+                left -= 1;
+                if (left <= 0) done(null, values);
+            });
+        });
+    }
+
+    var TANK_OBJ_FELDER = [
+        { key: 'Aktiv', type: 'boolean', def: false, name: 'Tank aktiv' },
+        { key: 'Name', type: 'string', def: '', name: 'Name' },
+        { key: 'AnzeigeOid', type: 'string', def: '', name: 'Objekt-ID des Füllstands' },
+        { key: 'Bild', type: 'string', def: '', name: 'Bild in der Vis' },
+        { key: 'WasserAktiv', type: 'boolean', def: false, name: 'Schwellen nutzen' },
+        { key: 'WasserArt', type: 'string', def: 'tank', name: 'Quelle' },
+        { key: 'WasserUnten', type: 'number', def: 20, name: 'Unterer Wert' },
+        { key: 'WasserOben', type: 'number', def: 90, name: 'Oberer Wert' },
+        { key: 'WasserVergleich', type: 'boolean', def: false, name: 'Schwelle invertieren' },
+        { key: 'WasserVerzoegerung', type: 'number', def: 0, name: 'Verzögerung Ein' },
+        { key: 'WasserVerzoegerungAus', type: 'number', def: 0, name: 'Verzögerung Aus' },
+        { key: 'PumpeSteuern', type: 'boolean', def: false, name: 'Pumpe steuern' },
+        { key: 'PumpeAusgang', type: 'string', def: '', name: 'Pumpenausgang' },
+        { key: 'Invertieren', type: 'boolean', def: false, name: 'Ein/Aus invertieren' },
+        { key: 'PauseSchleife', type: 'boolean', def: true, name: 'Schleife pausieren, bis die Befüllung stoppt' }
+    ];
+    var bwTankObjReady = {};
+
+    function tankObjektCommon(feld) {
+        var common = {
+            name: feld.name,
+            type: feld.type,
+            role: feld.type === 'boolean' ? 'switch' : (feld.type === 'number' ? 'value' : 'text'),
+            read: true,
+            write: true,
+            def: feld.def
+        };
+        if (feld.type === 'number') {
+            common.min = 0;
+            common.max = 100000;
+        }
+        return common;
+    }
+
+    function ensureTankObjectsViaAdmin(socket, nr, done) {
+        var n = parseInt(nr, 10);
+        if (!socket || !Number.isFinite(n) || n < 1) {
+            if (done) done(new Error('Ungültige Tank-Nr'));
+            return;
+        }
+        if (bwTankObjReady[n]) {
+            if (done) done(null);
+            return;
+        }
+        var basis = BW_ADAPTER_NS + '.WassertankSteuerung';
+        var tank = basis + '.Tank' + n;
+        var konfig = tank + '.Konfig';
+        var anzeigen = tank + '.Anzeigen';
+        var standardLeer = '/vis-2.0/beregnungswerk/vis-bilder/tank-leer.png';
+        var standardVoll = '/vis-2.0/beregnungswerk/vis-bilder/tank-voll.png';
+        adminEnsureChannel(socket, basis, 'Wassertank', function (errBasis) {
+            if (errBasis) {
+                if (done) done(errBasis);
+                return;
+            }
+            adminEnsureChannel(socket, tank, 'Tank ' + n, function (errTank) {
+                if (errTank) {
+                    if (done) done(errTank);
+                    return;
+                }
+                adminEnsureChannel(socket, konfig, 'Konfig', function (errKonfig) {
+                    if (errKonfig) {
+                        if (done) done(errKonfig);
+                        return;
+                    }
+                    adminEnsureChannel(socket, anzeigen, 'Anzeigen', function (errAnzeige) {
+                        if (errAnzeige) {
+                            if (done) done(errAnzeige);
+                            return;
+                        }
+                        var bundle = TANK_OBJ_FELDER.map(function (feld) {
+                            return {
+                                id: konfig + '.' + feld.key,
+                                val: feld.def,
+                                common: tankObjektCommon(feld)
+                            };
+                        });
+                        bundle.push({
+                            id: anzeigen + '.Fuellstand',
+                            val: 0,
+                            common: {
+                                name: 'Tank ' + n + ' Füllstand',
+                                type: 'number',
+                                role: 'value.level',
+                                read: true,
+                                write: false,
+                                def: 0,
+                                unit: '%',
+                                min: 0,
+                                max: 100
+                            }
+                        });
+                        bundle.push({
+                            id: anzeigen + '.BildLeer',
+                            val: standardLeer,
+                            common: {
+                                name: 'Tank ' + n + ' Bild leer',
+                                type: 'string',
+                                role: 'text.url',
+                                read: true,
+                                write: false,
+                                def: standardLeer
+                            }
+                        });
+                        bundle.push({
+                            id: anzeigen + '.BildVoll',
+                            val: standardVoll,
+                            common: {
+                                name: 'Tank ' + n + ' Bild voll',
+                                type: 'string',
+                                role: 'text.url',
+                                read: true,
+                                write: false,
+                                def: standardVoll
+                            }
+                        });
+                        bundle.push({
+                            id: anzeigen + '.BildSchnitt',
+                            val: 100,
+                            common: {
+                                name: 'Tank ' + n + ' Bildschnitt',
+                                type: 'number',
+                                role: 'value',
+                                read: true,
+                                write: false,
+                                def: 100,
+                                unit: '%',
+                                min: 0,
+                                max: 100
+                            }
+                        });
+                        var idx = 0;
+                        function nextState() {
+                            if (idx >= bundle.length) {
+                                bwTankObjReady[n] = true;
+                                if (done) done(null);
+                                return;
+                            }
+                            var def = bundle[idx];
+                            idx += 1;
+                            getObjectViaAdmin(socket, def.id, function (getErr, existing) {
+                                if (existing && existing.type === 'state') {
+                                    nextState();
+                                    return;
+                                }
+                                setObjectViaAdmin(socket, def.id, {
+                                    type: 'state',
+                                    common: def.common,
+                                    native: {}
+                                }, function (setErr) {
+                                    if (setErr) {
+                                        if (done) done(setErr);
+                                        return;
+                                    }
+                                    setStateViaAdmin(socket, def.id, def.val, function () {
+                                        nextState();
+                                    });
+                                });
+                            });
+                        }
+                        nextState();
+                    });
+                });
+            });
+        });
+    }
+
+    function schreibeTankWerte(socket, nr, werte, done) {
+        ensureTankObjectsViaAdmin(socket, nr, function (ensureErr) {
+            if (ensureErr) {
+                done(ensureErr);
+                return;
+            }
+            var keys = Object.keys(werte);
+            var i = 0;
+            function next(err) {
+                if (err) {
+                    done(err);
+                    return;
+                }
+                if (i >= keys.length) {
+                    done(null);
+                    return;
+                }
+                var key = keys[i];
+                i += 1;
+                setStateViaAdmin(socket, tankFeldId(nr, key), werte[key], next);
+            }
+            next(null);
+        });
+    }
+
+    function tankPanelHtml(nr, name) {
+        return '<div class="bw-vip-header bw-vip-header-inline">' +
+            '<h3 class="bw-vip-title">Tank ' + nr + (name ? ' – ' + name : '') + '</h3>' +
+            '</div>' +
+            '<div class="bw-vip-inline-with-live">' +
+            '<div class="bw-vip-inline-settings">' +
+            '<section class="bw-vip-card">' +
+            '<h4 class="bw-vip-card-title">Pegelsteuerung</h4>' +
+            '<p class="bw-vip-card-note" data-bw-tank-note="1">Erreicht der Füllstand den unteren Wert, schaltet die Pumpe ein. Am oberen Wert schaltet sie aus. Dazwischen bleibt der Zustand.</p>' +
+            '<div class="bw-vip-fields bw-tank-felder">' +
+            '<div class="bw-vip-field bw-tank-quelle"><span class="bw-vip-col-head">Quelle</span>' +
+            '<select class="bw-vip-input" data-bw-tank="WasserArt">' +
+            '<option value="tank">Wert</option>' +
+            '<option value="analog">Schalter</option>' +
+            '</select></div>' +
+            '<div class="bw-vip-field bw-tank-oid"><span class="bw-vip-col-head" data-bw-tank-sensor-head="1">Füllstand</span>' +
+            '<div class="bw-vip-oid-wrap">' +
+            '<input class="bw-vip-oid" type="text" data-bw-tank="AnzeigeOid" placeholder="Füllstand">' +
+            '<button type="button" class="bw-vip-picker" data-bw-tank-pick="AnzeigeOid">…</button>' +
+            '</div></div>' +
+            '<div class="bw-vip-field bw-pump-klein" data-bw-tank-for="tank"><span class="bw-vip-col-head">Unterer Wert</span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-tank="WasserUnten" step="0.1" value="20"></div>' +
+            '<div class="bw-vip-field bw-pump-klein" data-bw-tank-for="tank"><span class="bw-vip-col-head">Oberer Wert</span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-tank="WasserOben" step="0.1" value="90"></div>' +
+            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Verzögerung Ein</span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-tank="WasserVerzoegerung" min="0" step="1" value="0"></div>' +
+            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Verzögerung Aus</span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-tank="WasserVerzoegerungAus" min="0" step="1" value="0"></div>' +
+            '</div>' +
+            '<div class="bw-tank-group-title">Darstellung</div>' +
+            '<p class="bw-vip-card-note">Die Vis zeigt dieses Bild beim Tank mit derselben Nummer.</p>' +
+            '<div class="bw-vip-fields bw-tank-felder">' +
+            '<div class="bw-vip-field bw-tank-bild"><span class="bw-vip-col-head">Bild</span>' +
+            '<select class="bw-vip-input" data-bw-tank-bild-wahl="1">' +
+            '<option value="">Standard</option>' +
+            '<option value="tank-3d">3D-Stufen</option>' +
+            '<option value="eigen">Eigenes Bild</option>' +
+            '</select></div>' +
+            '<div class="bw-vip-field bw-tank-oid bw-tank-bild-datei"><span class="bw-vip-col-head">Bild Auswählen</span>' +
+            '<div class="bw-vip-oid-wrap">' +
+            '<input class="bw-vip-oid" type="text" data-bw-tank-bild-anzeige="1" readonly>' +
+            '<button type="button" class="bw-vip-picker" data-bw-tank-bild-pick="1" title="Bilddatei wählen">…</button>' +
+            '</div></div>' +
+            '<input type="hidden" data-bw-tank="Bild" value="">' +
+            '</div></section>' +
+            '<section class="bw-vip-card">' +
+            '<h4 class="bw-vip-card-title">Pumpe</h4>' +
+            '<p class="bw-vip-card-note">Der Ausgang schaltet mit dem Pegel. Ein/Aus invertieren dreht nur den Schaltbefehl.</p>' +
+            '<div class="bw-vip-checks">' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-tank="PumpeSteuern"><span>Pumpe steuern</span></label>' +
+            '<label class="bw-vip-wartung-point" data-bw-tank-for="pumpe"><input type="checkbox" data-bw-tank="Invertieren"><span>Ein/Aus invertieren</span></label>' +
+            '<label class="bw-vip-wartung-point" data-bw-tank-for="pumpe"><input type="checkbox" data-bw-tank="PauseSchleife" checked><span>Schleife pausieren, bis die Befüllung stoppt</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-fields bw-tank-felder">' +
+            '<div class="bw-vip-field bw-tank-oid" data-bw-tank-for="pumpe"><span class="bw-vip-col-head">Ausgang</span>' +
+            '<div class="bw-vip-oid-wrap">' +
+            '<input class="bw-vip-oid" type="text" data-bw-tank="PumpeAusgang" placeholder="Pumpenausgang">' +
+            '<button type="button" class="bw-vip-picker" data-bw-tank-pick="PumpeAusgang">…</button>' +
+            '</div></div>' +
+            '</div></section></div>' +
+            '<aside class="bw-vip-live-aside" data-bw-vip-live-panel="1" aria-label="Aktueller Wasserpegel">' +
+            '<div class="bw-vip-col-head bw-vip-live-head">Aktuell&nbsp;<span class="bw-vip-subgroup-meta">(live)</span></div>' +
+            '<div class="bw-vip-live-list">' +
+            '<div data-bw-tank-live-group="pegel">' +
+            '<div class="bw-tank-group-title">Pegel</div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="fuell"><span class="bw-vip-live-label">Füllstand</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="bild"><span class="bw-vip-live-label">Bild</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="quelle"><span class="bw-vip-live-label">Quelle</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="unten"><span class="bw-vip-live-label">Unterer Wert</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="oben"><span class="bw-vip-live-label">Oberer Wert</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="verzoegerung-ein"><span class="bw-vip-live-label">Verzögerung Ein</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="verzoegerung-aus"><span class="bw-vip-live-label">Verzögerung Aus</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '</div>' +
+            '<div data-bw-tank-live-group="pumpe">' +
+            '<div class="bw-tank-group-title">Pumpe</div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="ausgang"><span class="bw-vip-live-label">Ausgang</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="einaus"><span class="bw-vip-live-label">Ein/Aus invertieren</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="pause"><span class="bw-vip-live-label">Schleife</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="zustand"><span class="bw-vip-live-label">Zustand</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '</div></div></aside>' +
+            '</div>' +
+            '<div class="bw-vip-actions bw-vip-actions-inline-vergleich">' +
+            '<span class="bw-stil-umfang" data-bw-tank-status="1"></span>' +
+            '<button type="button" class="bw-vip-apply bw-vip-close" data-bw-tank-save="1">Übernehmen</button>' +
+            '</div>';
+    }
+
+    function tankZahl(panel, key, ersatz) {
+        var el = panel.querySelector('[data-bw-tank="' + key + '"]');
+        if (!el || el.value === '') return ersatz;
+        var n = Number(String(el.value).replace(',', '.'));
+        return Number.isFinite(n) ? n : ersatz;
+    }
+
+    function zeigeTankArt(panel) {
+        if (!panel) return;
+        var sel = panel.querySelector('[data-bw-tank="WasserArt"]');
+        var art = sel && sel.value === 'analog' ? 'analog' : 'tank';
+        var pumpe = !!(panel.querySelector('[data-bw-tank="PumpeSteuern"]') || {}).checked;
+        panel.querySelectorAll('[data-bw-tank-for]').forEach(function (el) {
+            var liste = el.getAttribute('data-bw-tank-for').split(/\s+/);
+            var sichtbar = liste.indexOf(art) >= 0 || (pumpe && liste.indexOf('pumpe') >= 0);
+            el.hidden = !sichtbar;
+        });
+        var note = panel.querySelector('[data-bw-tank-note="1"]');
+        if (note) {
+            if (art === 'analog') {
+                note.textContent = 'Der Schalter schaltet die Pumpe. Verzögerung Ein und Aus wartet vor dem Schalten, in Sekunden.';
+            } else {
+                note.textContent = 'Erreicht der Füllstand den unteren Wert, schaltet die Pumpe ein. Am oberen Wert schaltet sie aus. Dazwischen bleibt der Zustand.';
+            }
+        }
+        var sensorHead = panel.querySelector('[data-bw-tank-sensor-head="1"]');
+        if (sensorHead) sensorHead.textContent = art === 'analog' ? 'Schalter' : 'Füllstand';
+        zeigeTankBild(panel);
+    }
+
+    var TANK_BILD_STANDARD_TEXT = 'tank-leer.png und tank-voll.png. Das Wasser steigt mit dem Füllstand.';
+    var TANK_BILD_STUFEN_TEXT = 'Wechselt tank-3d-000.png bis tank-3d-100.png. Die nächste Stufe folgt dem Füllstand.';
+    var TANK_BILD_EIGEN_TEXT = 'Ein Name mit -leer sucht die passende -voll-Datei. Eine einzelne png- oder gif-Datei wird ganz gezeigt.';
+
+    function tankBildDateiname(roh) {
+        var name = String(roh || '').trim().split(/[?#]/)[0].split(/[/\\]/).pop();
+        if (!name || name === '.' || name === '..' || name.indexOf('..') >= 0) return '';
+        if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)) return '';
+        return name;
+    }
+
+    function tankBildArt(roh) {
+        var name = tankBildDateiname(roh);
+        if (!name || name === 'tank-leer.png' || name === 'tank-leer') return { art: '', name: '' };
+        if (name === 'tank-3d' || name === 'tank-3d.png') return { art: 'tank-3d', name: '' };
+        return { art: 'eigen', name: name };
+    }
+
+    function tankBildLabel(roh) {
+        var art = tankBildArt(roh);
+        if (art.art === 'tank-3d') return '3D-Stufen';
+        if (art.art === 'eigen') return art.name;
+        return 'Standard';
+    }
+
+    function tankBildHinweis(roh) {
+        var art = tankBildArt(roh);
+        if (art.art === 'tank-3d') return TANK_BILD_STUFEN_TEXT;
+        if (art.art === 'eigen') {
+            var paar = art.name.match(/^(.*)-leer(\.(?:png|gif|jpe?g|webp|svg))$/i);
+            if (paar) return paar[1] + '-leer' + paar[2] + ' und ' + paar[1] + '-voll' + paar[2] + '. Das Wasser steigt mit dem Füllstand.';
+            return art.name + ' wird ganz gezeigt.';
+        }
+        return TANK_BILD_STANDARD_TEXT;
+    }
+
+    function zeigeTankBild(panel) {
+        if (!panel) return;
+        var roh = liesTankBild(panel);
+        var art = tankBildArt(roh);
+        var wahl = panel.querySelector('[data-bw-tank-bild-wahl="1"]');
+        var anzeige = panel.querySelector('[data-bw-tank-bild-anzeige="1"]');
+        if (wahl) wahl.value = art.art || '';
+        if (anzeige) anzeige.value = art.art === 'eigen' ? art.name : '';
+    }
+
+    function setzeTankBild(panel, roh) {
+        var art = tankBildArt(roh);
+        var el = panel.querySelector('[data-bw-tank="Bild"]');
+        if (el) {
+            if (art.art === 'tank-3d') el.value = 'tank-3d';
+            else if (art.art === 'eigen') el.value = art.name;
+            else el.value = '';
+        }
+        zeigeTankBild(panel);
+    }
+
+    function liesTankBild(panel) {
+        var el = panel.querySelector('[data-bw-tank="Bild"]');
+        return el ? String(el.value || '').trim() : '';
+    }
+
+    function tankBildText(panel) {
+        return tankBildLabel(liesTankBild(panel));
+    }
+
+    var bwTankDateiDialog = null;
+    var TANK_BILD_ORDNER = '/vis-2.0/beregnungswerk/vis-bilder/';
+
+    function ladeTankDateiDialog(panel, done) {
+        if (bwTankDateiDialog) {
+            done(null, bwTankDateiDialog);
+            return;
+        }
+        var topWin = getTopWin(panel && panel.ownerDocument);
+        var fed = topWin && topWin.__FEDERATION__;
+        var share = fed && fed.__SHARE__ && fed.__SHARE__.iobroker_admin && fed.__SHARE__.iobroker_admin.default;
+        if (!share) {
+            done('Dateiauswahl nicht verfügbar');
+            return;
+        }
+        function take(name) {
+            var entry = share[name];
+            if (!entry) {
+                return Promise.reject(new Error(name));
+            }
+            var ver = Object.keys(entry)[0];
+            var slot = entry[ver];
+            return Promise.resolve(slot.get ? slot.get() : slot.lib).then(function (mod) {
+                if (typeof mod === 'function') {
+                    mod = mod();
+                }
+                return mod;
+            });
+        }
+        Promise.all([take('react'), take('react-dom/client'), take('@iobroker/gui-components')]).then(function (mods) {
+            var React = mods[0];
+            var ReactDOM = mods[1];
+            var gui = mods[2];
+            if (!React || typeof React.createElement !== 'function' || !ReactDOM || typeof ReactDOM.createRoot !== 'function' || !gui || !gui.SelectFile) {
+                done('Dateiauswahl nicht verfügbar');
+                return;
+            }
+            bwTankDateiDialog = {
+                React: React,
+                createRoot: ReactDOM.createRoot,
+                SelectFile: gui.SelectFile
+            };
+            done(null, bwTankDateiDialog);
+        }).catch(function (err) {
+            done(err && err.message ? err.message : String(err));
+        });
+    }
+
+    function leseAdminTheme(doc) {
+        var start = doc && doc.querySelector ? doc.querySelector('button') : null;
+        if (!start) {
+            return null;
+        }
+        var key = '';
+        var keys = Object.keys(start);
+        var i;
+        for (i = 0; i < keys.length; i += 1) {
+            if (keys[i].indexOf('reactFiber') >= 0) {
+                key = keys[i];
+                break;
+            }
+        }
+        var fiber = key ? start[key] : null;
+        var n = 0;
+        while (fiber && n < 80) {
+            var ctx = fiber.dependencies && fiber.dependencies.firstContext;
+            while (ctx) {
+                if (ctx.memoizedValue && ctx.memoizedValue.palette) {
+                    return ctx.memoizedValue;
+                }
+                ctx = ctx.next;
+            }
+            fiber = fiber.return;
+            n += 1;
+        }
+        return null;
+    }
+
+    function tankBildAuswahlPfad(roh) {
+        var name = tankBildDateiname(roh);
+        if (!name) {
+            return '';
+        }
+        return TANK_BILD_ORDNER + name;
+    }
+
+    function openTankBildDialog(panel, fertig) {
+        var gemeldet = false;
+        function ende(ok) {
+            if (gemeldet) return;
+            gemeldet = true;
+            if (typeof fertig === 'function') fertig(!!ok);
+        }
+        var pickerDoc = resolvePickerDocument(panel.ownerDocument);
+        if (!pickerDoc || !pickerDoc.body) {
+            ende(false);
+            return;
+        }
+        if (pickerDoc.getElementById('bw-tank-bild-file')) {
+            ende(false);
+            return;
+        }
+        var status = panel.querySelector('[data-bw-tank-status="1"]');
+        ladeTankDateiDialog(panel, function (err, api) {
+            if (!panel.isConnected) {
+                ende(false);
+                return;
+            }
+            if (err || !api) {
+                if (status) {
+                    status.textContent = err || 'Dateiauswahl nicht verfügbar';
+                }
+                ende(false);
+                return;
+            }
+            var socket = panel._bwTankSocket || findAdminSocket(panel.ownerDocument);
+            if (!socket) {
+                if (status) {
+                    status.textContent = 'Keine Admin-Verbindung';
+                }
+                ende(false);
+                return;
+            }
+            var host = pickerDoc.createElement('div');
+            host.id = 'bw-tank-bild-file';
+            pickerDoc.body.appendChild(host);
+            var root = api.createRoot(host);
+            var theme = leseAdminTheme(pickerDoc);
+            var geschlossen = false;
+            var uebernommen = false;
+            function schliesse() {
+                if (geschlossen) {
+                    return;
+                }
+                geschlossen = true;
+                try {
+                    root.unmount();
+                } catch (eUn) {}
+                if (host.parentNode) {
+                    host.parentNode.removeChild(host);
+                }
+            }
+            root.render(api.React.createElement(api.SelectFile, {
+                socket: socket,
+                selected: tankBildAuswahlPfad(liesTankBild(panel)) || TANK_BILD_ORDNER,
+                zIndex: 300000,
+                theme: theme || undefined,
+                themeType: theme && theme.palette ? theme.palette.mode : undefined,
+                allowUpload: true,
+                allowCreateFolder: true,
+                allowDelete: true,
+                onOk: function (val) {
+                    var roh = Array.isArray(val) ? val[0] : val;
+                    var norm = String(roh || '').trim();
+                    if (norm && norm.charAt(0) !== '/') {
+                        norm = '/' + norm;
+                    }
+                    if (norm.indexOf(TANK_BILD_ORDNER) !== 0) {
+                        if (status) {
+                            status.textContent = 'Bitte eine Datei aus vis-bilder wählen';
+                        }
+                        return;
+                    }
+                    var name = tankBildDateiname(norm);
+                    if (!name || !/\.(png|gif|jpe?g|webp|svg)$/i.test(name)) {
+                        return;
+                    }
+                    setzeTankBild(panel, name);
+                    aktualisiereTankAktuell(panel);
+                    planeTankSpeichern(panel);
+                    uebernommen = true;
+                },
+                onClose: function () {
+                    schliesse();
+                    ende(uebernommen);
+                }
+            }));
+        });
+    }
+
+    function tankLiveZeile(panel, key, text, sichtbar) {
+        var row = panel.querySelector('[data-bw-live-key="' + key + '"]');
+        if (!row) return;
+        row.hidden = !sichtbar;
+        var el = row.querySelector('[data-bw-live-val]');
+        if (el && text != null) el.textContent = text;
+    }
+
+    function aktualisiereTankAktuell(panel) {
+        if (!panel) return;
+        zeigeTankArt(panel);
+        var analog = (panel.querySelector('[data-bw-tank="WasserArt"]') || {}).value === 'analog';
+        var oid = String((panel.querySelector('[data-bw-tank="AnzeigeOid"]') || {}).value || '').trim();
+        var teile = oid ? oid.split('.') : [];
+        var pumpeAn = !!(panel.querySelector('[data-bw-tank="PumpeSteuern"]') || {}).checked;
+        var ausgang = String((panel.querySelector('[data-bw-tank="PumpeAusgang"]') || {}).value || '').trim();
+        tankLiveZeile(panel, 'quelle', analog ? 'Schalter' : 'Wert', true);
+        tankLiveZeile(panel, 'bild', tankBildText(panel), true);
+        tankLiveZeile(panel, 'unten', String(tankZahl(panel, 'WasserUnten', 20)), !analog);
+        tankLiveZeile(panel, 'oben', String(tankZahl(panel, 'WasserOben', 90)), !analog);
+        tankLiveZeile(panel, 'verzoegerung-ein', String(tankZahl(panel, 'WasserVerzoegerung', 0)) + ' s', true);
+        tankLiveZeile(panel, 'verzoegerung-aus', String(tankZahl(panel, 'WasserVerzoegerungAus', 0)) + ' s', true);
+        var pumpeGruppe = panel.querySelector('[data-bw-tank-live-group="pumpe"]');
+        if (pumpeGruppe) pumpeGruppe.hidden = !pumpeAn;
+        tankLiveZeile(panel, 'ausgang', ausgang ? (ausgang.split('.').pop() || ausgang) : '—', pumpeAn);
+        tankLiveZeile(panel, 'einaus', (panel.querySelector('[data-bw-tank="Invertieren"]') || {}).checked ? 'Ein' : 'Aus', pumpeAn);
+        tankLiveZeile(panel, 'pause', (panel.querySelector('[data-bw-tank="PauseSchleife"]') || {}).checked ? 'pausiert bei Befüllung' : 'läuft weiter', pumpeAn);
+        tankLiveZeile(panel, 'zustand', '—', pumpeAn && !!ausgang);
+        var ziel = panel.querySelector('[data-bw-live-key="fuell"] [data-bw-live-val]');
+        if (ziel) {
+            if (!oid || !panel._bwTankSocket) ziel.textContent = teile.length ? teile[teile.length - 1] : '—';
+            else {
+                getStateViaAdmin(panel._bwTankSocket, oid, function (err, state) {
+                    if (!ziel.isConnected) return;
+                    var jetzt = String((panel.querySelector('[data-bw-tank="AnzeigeOid"]') || {}).value || '').trim();
+                    if (jetzt !== oid) return;
+                    ziel.textContent = (!err && state && state.val != null && state.val !== '') ? String(state.val) : '—';
+                });
+            }
+        }
+        var zustand = panel.querySelector('[data-bw-live-key="zustand"] [data-bw-live-val]');
+        if (zustand && pumpeAn && ausgang && panel._bwTankSocket) {
+            getStateViaAdmin(panel._bwTankSocket, ausgang, function (err, state) {
+                if (!zustand.isConnected) return;
+                var jetzt = String((panel.querySelector('[data-bw-tank="PumpeAusgang"]') || {}).value || '').trim();
+                if (jetzt !== ausgang) return;
+                if (err || !state || state.val == null || state.val === '') {
+                    zustand.textContent = '—';
+                    return;
+                }
+                var an = state.val === true || state.val === 1 || state.val === '1' || state.val === 'true' || state.val === 'on';
+                zustand.textContent = an ? 'Ein' : 'Aus';
+            });
+        }
+    }
+
+    function fuelleTankPanel(panel, werte, tabellenOid) {
+        var oid = String(tabellenOid || '').trim() || String((werte && werte.AnzeigeOid) || '').trim();
+        var feld = panel.querySelector('[data-bw-tank="AnzeigeOid"]');
+        if (feld) feld.value = oid;
+        setzeTankBild(panel, werte && werte.Bild);
+        TANK_FELD_KEYS.forEach(function (key) {
+            var el = panel.querySelector('[data-bw-tank="' + key + '"]');
+            if (!el || !werte || werte[key] == null || werte[key] === '') return;
+            if (el.type === 'checkbox') el.checked = werte[key] === true || werte[key] === 'true' || werte[key] === 1 || werte[key] === '1';
+            else el.value = String(werte[key]);
+        });
+        zeigeTankArt(panel);
+        aktualisiereTankAktuell(panel);
+    }
+
+    function sammleTankWerte(panel, row, table) {
+        var oidInput = panel.querySelector('[data-bw-tank="AnzeigeOid"]');
+        var oid = oidInput ? String(oidInput.value || '').trim() : '';
+        var nameCell = row ? getNameCell(row, table) : null;
+        var nameInput = nameCell ? nameCell.querySelector('input, textarea, .MuiInputBase-input') : null;
+        var werte = {
+            Aktiv: row ? pumpRowAktiv(row, table) : false,
+            Name: nameInput ? String(nameInput.value || '').trim() : '',
+            AnzeigeOid: oid,
+            Bild: liesTankBild(panel)
+        };
+        TANK_FELD_KEYS.forEach(function (key) {
+            var el = panel.querySelector('[data-bw-tank="' + key + '"]');
+            if (!el) return;
+            if (el.type === 'checkbox') werte[key] = !!el.checked;
+            else if (el.type === 'number') werte[key] = el.value === '' ? 0 : Number(el.value);
+            else werte[key] = el.value;
+        });
+        return werte;
+    }
+
+    function planeTankSpeichern(panel) {
+        if (!panel || !panel._bwTankSocket || !panel._bwTankBereit) return;
+        if (panel._bwTankSaveTimer) clearTimeout(panel._bwTankSaveTimer);
+        panel._bwTankSaveTimer = setTimeout(function () {
+            panel._bwTankSaveTimer = null;
+            if (!panel.isConnected || !panel._bwTankSocket) return;
+            var werte = sammleTankWerte(panel, panel._bwTankRow, panel._bwTankTable);
+            schreibeTankWerte(panel._bwTankSocket, panel._bwTankNr, werte, function () {});
+        }, 400);
+    }
+
+    function openTankInlinePanel(row) {
+        if (!row) return;
+        var doc = parentDoc() || row.ownerDocument;
+        var table = row.closest('.MuiTable-root') || findVentilTable(doc);
+        if (!table || !isTankTable(table)) return;
+        var nr = getVentilNrFromRow(row, table, getDataRowIndex(row, doc));
+        var existing = getInlinePanelRow(row);
+        if (existing && bwOpenInlinePanelRow === row) {
+            closeInlinePanelRow(existing, row);
+            return;
+        }
+        closeAllInlinePanels(table);
+        var name = pumpRowText(row, table, ['Name']).replace(/[&<>"]/g, '');
+        var colSpan = countVentilTableColumns(table);
+        var tr = doc.createElement('tr');
+        tr.className = 'MuiTableRow-root bw-ventil-inline-panel-row';
+        tr.setAttribute('data-bw-inline-panel', '1');
+        tr.setAttribute('data-bw-tank-panel', String(nr));
+        var td = doc.createElement('td');
+        td.className = 'MuiTableCell-root bw-ventil-inline-panel-cell';
+        td.colSpan = colSpan;
+        var panel = doc.createElement('div');
+        panel.className = 'bw-ventil-inline-panel';
+        panel.innerHTML = tankPanelHtml(nr, name);
+        panel.addEventListener('input', function () {
+            aktualisiereTankAktuell(panel);
+            planeTankSpeichern(panel);
+        });
+        panel.addEventListener('change', function () {
+            aktualisiereTankAktuell(panel);
+            planeTankSpeichern(panel);
+        });
+        zeigeTankArt(panel);
+        var bildPick = panel.querySelector('[data-bw-tank-bild-pick="1"]');
+        var bildAnzeige = panel.querySelector('[data-bw-tank-bild-anzeige="1"]');
+        function oeffneBild(ev) {
+            ev.preventDefault();
+            openTankBildDialog(panel);
+        }
+        if (bildPick) bildPick.addEventListener('click', oeffneBild);
+        if (bildAnzeige) bildAnzeige.addEventListener('click', oeffneBild);
+        var bildWahl = panel.querySelector('[data-bw-tank-bild-wahl="1"]');
+        if (bildWahl) {
+            bildWahl.addEventListener('change', function (ev) {
+                var wert = bildWahl.value;
+                if (wert === 'eigen') {
+                    ev.stopPropagation();
+                    openTankBildDialog(panel, function (uebernommen) {
+                        if (!uebernommen && panel.isConnected) zeigeTankBild(panel);
+                    });
+                    return;
+                }
+                setzeTankBild(panel, wert === 'tank-3d' ? 'tank-3d' : '');
+            }, true);
+        }
+        td.appendChild(panel);
+        tr.appendChild(td);
+        row.insertAdjacentElement('afterend', tr);
+        bwOpenInlinePanelRow = row;
+        var editBtn = row.querySelector('[data-bw-edit-btn="1"] .bw-edit-btn');
+        if (editBtn) editBtn.classList.add('bw-edit-btn-active');
+        var oidCell = getObjectIdCell(row, table);
+        var tabellenOid = oidCell ? String(getObjectIdCellValue(oidCell) || '').trim() : '';
+        getAdminSocketAsync(doc, function (err, socket) {
+            if (err || !socket) {
+                var status = panel.querySelector('[data-bw-tank-status="1"]');
+                if (status) status.textContent = 'Keine Admin-Verbindung';
+                return;
+            }
+            panel._bwTankSocket = socket;
+            panel._bwTankNr = nr;
+            panel._bwTankRow = row;
+            panel._bwTankTable = table;
+            panel._bwTankBereit = false;
+            stopVentilLivePanel(panel);
+            panel._bwLiveTimer = window.setInterval(function () {
+                if (!panel.isConnected) {
+                    stopVentilLivePanel(panel);
+                    return;
+                }
+                aktualisiereTankAktuell(panel);
+            }, 2500);
+            function nachLesen() {
+                liesTankWerte(socket, nr, function (leseErr, werte) {
+                    panel._bwTankBereit = false;
+                    fuelleTankPanel(panel, werte || {}, tabellenOid);
+                    panel._bwTankBereit = true;
+                    if (leseErr) {
+                        var status = panel.querySelector('[data-bw-tank-status="1"]');
+                        if (status) status.textContent = String(leseErr);
+                    }
+                });
+            }
+            ensureTankObjectsViaAdmin(socket, nr, function (ensureErr) {
+                if (ensureErr) {
+                    var status = panel.querySelector('[data-bw-tank-status="1"]');
+                    if (status) status.textContent = String(ensureErr);
+                    return;
+                }
+                nachLesen();
+                if (typeof socket.sendTo === 'function') {
+                    try {
+                        var ensured = socket.sendTo(BW_ADAPTER_NS, 'ensureTank', { nr: nr });
+                        if (ensured && typeof ensured.then === 'function') ensured.then(nachLesen).catch(function () {});
+                    } catch (eEnsure) {}
+                }
+            });
+            panel.querySelectorAll('[data-bw-tank-pick]').forEach(function (pick) {
+                pick.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var key = pick.getAttribute('data-bw-tank-pick');
+                    var inp = panel.querySelector('[data-bw-tank="' + key + '"]');
+                    openNativeRowObjectIdPicker(row, table, inp ? inp.value : '', function (chosen) {
+                        if (inp) inp.value = chosen || '';
+                        aktualisiereTankAktuell(panel);
+                        planeTankSpeichern(panel);
+                    });
+                });
+            });
+            panel.querySelector('[data-bw-tank-save="1"]').addEventListener('click', function () {
+                var werte = sammleTankWerte(panel, row, table);
+                if (oidCell) setObjectIdCellValue(oidCell, werte.AnzeigeOid);
+                var status = panel.querySelector('[data-bw-tank-status="1"]');
+                if (status) status.textContent = 'speichert…';
+                schreibeTankWerte(socket, nr, werte, function (schreibErr) {
+                    if (schreibErr) {
+                        if (status) status.textContent = String(schreibErr);
+                        return;
+                    }
+                    closeInlinePanelRow(tr, row);
+                });
+            });
+        });
+    }
+
+    function applyTankRows(table) {
+        if (!table || !isTankTable(table)) return;
+        getVentilDataRows(table).forEach(function (row, idx) {
+            var nr = idx + 1;
+            var nameCell = getNameCell(row, table);
+            var nameInput = nameCell ? nameCell.querySelector('input, .MuiInputBase-input') : null;
+            var nameVal = nameInput ? String(nameInput.value || '').trim() : '';
+            if (nameInput && (!nameVal || isAutoTankSprinkleName(nameVal))) {
+                var tankName = defaultTankSprinkleName(nr);
+                if (nameVal !== tankName) setReactInputValue(nameInput, tankName);
+            }
+            var oidCell = getObjectIdCell(row, table);
+            if (!oidCell) return;
+            var oidVal = String(getObjectIdCellValue(oidCell) || '').trim();
+            if (isAutoVentilObjectId(oidVal)) {
+                setObjectIdCellValue(oidCell, '');
+                oidVal = '';
+            }
+            oidCell.querySelectorAll('input, textarea').forEach(function (input) {
+                if (input.type === 'checkbox' || input.type === 'radio') return;
+                if (String(input.value || '').trim()) {
+                    if (input.getAttribute('data-bw-oid-hint') === '1') {
+                        input.removeAttribute('placeholder');
+                        input.removeAttribute('data-bw-oid-hint');
+                        input.style.removeProperty('color');
+                        input.style.removeProperty('-webkit-text-fill-color');
+                        input.style.removeProperty('font-style');
+                    }
+                    return;
+                }
+                if (input.getAttribute('placeholder') !== TANK_OID_HINT) {
+                    input.setAttribute('placeholder', TANK_OID_HINT);
+                    input.setAttribute('data-bw-oid-hint', '1');
+                }
+                input.style.setProperty('color', '#9e9e9e', 'important');
+                input.style.setProperty('-webkit-text-fill-color', '#9e9e9e', 'important');
+                input.style.setProperty('font-style', 'italic', 'important');
+            });
+        });
+    }
+
     function applyPumpRows(table) {
         if (!table || !isPumpTable(table)) {
+            return;
+        }
+        if (isTankTable(table)) {
+            applyTankRows(table);
             return;
         }
         getVentilDataRows(table).forEach(function (row, idx) {
@@ -17187,6 +18286,16 @@ function dedupeSprinkleNames(table) {
                 };
                 writeRowDataToDom(newRow, table, cloneData);
                 reapplyRowDataToDom(newRow, table, cloneData);
+            } else if (isTankTable(table)) {
+                var tankClone = {
+                    enabled: sourceData.enabled,
+                    sprinkleName: sourceData.sprinkleName && !isAutoTankSprinkleName(sourceData.sprinkleName)
+                        ? sourceData.sprinkleName
+                        : defaultTankSprinkleName(ventilNr),
+                    name: ''
+                };
+                writeRowDataToDom(newRow, table, tankClone);
+                reapplyRowDataToDom(newRow, table, tankClone);
             } else if (isPumpTable(table)) {
                 var pumpClone = {
                     enabled: sourceData.enabled,
@@ -18989,9 +20098,11 @@ function dedupeSprinkleNames(table) {
             }
             var rowData = isTab2VentilTable(table)
                 ? emptyTimeRowData(getVentilDataRows(table).indexOf(newRow))
-                : (isPumpTable(table)
-                    ? { enabled: false, sprinkleName: defaultPumpSprinkleName(nr), name: '' }
-                    : emptyVentilRowData(nr));
+                : (isTankTable(table)
+                    ? { enabled: false, sprinkleName: defaultTankSprinkleName(nr), name: '' }
+                    : (isPumpTable(table)
+                        ? { enabled: false, sprinkleName: defaultPumpSprinkleName(nr), name: '' }
+                        : emptyVentilRowData(nr)));
             writeRowDataToDom(newRow, table, rowData);
             reapplyRowDataToDom(newRow, table, rowData);
             clearNewRowCloneStyles(newRow, table);
@@ -19242,9 +20353,11 @@ function dedupeSprinkleNames(table) {
             if (!runAddEmptyVentilRow(table)) {
                 window.alert(isTab2VentilTable(table)
                     ? 'Neue Schaltzeit konnte nicht angelegt werden.'
-                    : (isPumpTable(table)
-                        ? 'Neue Pumpe konnte nicht angelegt werden.'
-                        : 'Neues Ventil konnte nicht angelegt werden.'));
+                    : (isTankTable(table)
+                        ? 'Neuer Tank konnte nicht angelegt werden.'
+                        : (isPumpTable(table)
+                            ? 'Neue Pumpe konnte nicht angelegt werden.'
+                            : 'Neues Ventil konnte nicht angelegt werden.')));
             }
         };
         btn.addEventListener('click', btn._bwAddHandler, true);
@@ -21526,6 +22639,7 @@ function dedupeSprinkleNames(table) {
         if (!topWin) {
             return;
         }
+        var ownerVer = topWin.__bwTabLayoutPollVer || 0;
         if (topWin.__bwTabLayoutPollId) {
             var owner = topWin.__bwTabLayoutPollOwner;
             var ownerDead = false;
@@ -21534,7 +22648,7 @@ function dedupeSprinkleNames(table) {
             } catch (eOwner) {
                 ownerDead = true;
             }
-            if (!ownerDead) {
+            if (!ownerDead && ownerVer >= BW_LAYOUT_VER) {
                 return;
             }
             try {
@@ -21545,6 +22659,7 @@ function dedupeSprinkleNames(table) {
         }
         var n = 0;
         topWin.__bwTabLayoutPollOwner = window;
+        topWin.__bwTabLayoutPollVer = BW_LAYOUT_VER;
         topWin.__bwTabLayoutPollId = window.setInterval(function () {
             run();
             n += 1;
