@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.15",
+    "version": "0.2.16",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
     },
     "news": {
+      "0.2.16": {
+        "en": "First-install version. The visualization is the current garden view and is created with all pictures on a new system.",
+        "de": "Version für die Erstinstallation. Die Visualisierung ist die aktuelle Gartenansicht und wird auf einem neuen System mit allen Bildern angelegt."
+      },
       "0.2.15": {
         "en": "Weather rows use the adapter's own values and the same icons as the complete view. The schedule button stays visible.",
         "de": "Die Wetterzeilen nutzen die eigenen Werte des Adapters und dieselben Icons wie die vollständige Ansicht. Der Zeiten-Knopf bleibt sichtbar."

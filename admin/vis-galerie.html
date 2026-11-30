@@ -43,6 +43,16 @@
             line-height: 1.4;
             border-top: 1px solid #2a2a2a;
         }
+        .hinweis {
+            flex: 0 0 auto;
+            margin: 0;
+            padding: 8px 16px;
+            background: #1a1408;
+            color: #f3e2b0;
+            font-size: 15px;
+            line-height: 1.4;
+            border-bottom: 1px solid #8a6a22;
+        }
         .raster {
             width: 100%;
             max-height: 100%;
@@ -125,6 +135,7 @@
 </head>
 <body>
     <div class="rahmen">
+        <p class="hinweis">Das Programm arbeitet nur mit inventwo für vis-2: vis-2-widgets-inventwo und vis-2-widgets-icontwo. Die alten Widgets für vis-1 erzeugen Fehler in der Visualisierung.</p>
         <div class="buehne" id="buehne"></div>
         <p class="text" id="text"></p>
         <div class="leiste" id="leiste"></div>
@@ -134,7 +145,7 @@
             {
                 name: 'Visualisierung',
                 seiten: [
-                    { titel: 'Übersicht', bild: 'seite-uebersicht.png', text: 'Die Startseite der Vis. Sie zeigt Sperren, Wetter, Füllstand, die Leitung und den Zustand jedes Ventils.' },
+                    { titel: 'Übersicht', bild: 'seite-uebersicht.png?v=2', text: 'Die Startseite der Vis. Sie zeigt Sperren, Wetter, Füllstand, die Leitung und den Zustand jedes Ventils.' },
                     { titel: 'Schnell ändern', bild: 'seite-schnell.png', text: 'Hier änderst du Dauer und Wiederholungen für ein Ventil. Mit dem Haken Alle gelten die Werte für jedes Ventil.' },
                     { titel: 'Schaltzeiten', bild: 'seite-zeiten.png', text: 'Die geplanten Zeiten. Ein Punkt markiert die nächste Schaltung.' },
                     { titel: 'Schwellen', bild: 'seite-schwellen.png', text: 'Die Wetterschwellen. Liegt Feuchte, Temperatur oder Regen darüber, startet die Bewässerung nicht.' },
@@ -156,7 +167,8 @@
                     { titel: 'Ventilauswahl', bild: 'seite-einstellung-ventile.jpg', text: 'Tab 1. Hier legst du die Ventile an, stellst Dauer und Wiederholungen ein und setzt die Schwellen für Pegel, Feuchte und Temperatur.' },
                     { titel: 'Zeiteinstellung', bild: 'seite-einstellung-zeiten.jpg', text: 'Tab 2. Hier schaltest du die automatische Bewässerung und legst die Schaltzeiten mit Wochentagen und Astrozeit fest.' },
                     { titel: 'Pumpensteuerung', bild: 'seite-einstellung-pumpen.jpg', text: 'Tab 3. Hier stellst du Pumpenart, Schwellen, Schalter, Durchfluss und den Not-Aus-Timer ein.' },
-                    { titel: 'Nachrichten', bild: 'seite-einstellung-nachrichten.jpg', text: 'Tab 4. Hier wählst du WhatsApp, Telegram, E-Mail oder Pushover. Die Meldung nennt den Start, das Ventil und Störungen.' }
+                    { titel: 'Nachrichten', bild: 'seite-einstellung-nachrichten.jpg', text: 'Tab 4. Hier wählst du WhatsApp, Telegram, E-Mail oder Pushover. Die Meldung nennt den Start, das Ventil und Störungen.' },
+                    { titel: 'Wassertank', bild: 'seite-einstellung-wassertank.jpg?v=2', text: 'Tab 5. Hier legst du die Tanks an. Die Objekt-ID ist der Füllstand. Unter Darstellung setzt du aktiv und wählst Standard, Eigenes Bild, Wasserstand oder Pegelanzeige. Übernehmen legt genau dieses eine Element in den Vis-Editor. Danach geht der Haken aus.' }
                 ]
             }
         ];

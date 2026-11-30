@@ -687,7 +687,7 @@
             "items": {
                 "_tabLayoutCss": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1637",
+                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1671",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "height": 0,
@@ -711,8 +711,8 @@
                 "_infoWassertank": {
                     "type": "staticText",
                     "text": {
-                        "de": "Mehrere Tanks. Die Objekt-ID ist der Füllstand. Das Feld Bild wählt das Bild in der Vis für diesen Tank. Ohne Angabe bleiben tank-leer.png und tank-voll.png. Das Tank-Widget mit derselben Nummer zeigt Bild und Füllstand. Der Stift öffnet die Pegelsteuerung.",
-                        "en": "Several tanks. The object ID is the level. The picture field chooses this tank's image in the visualization. Leave it empty to keep tank-leer.png and tank-voll.png. The tank widget with the same number shows that picture and level. The pencil opens the level control."
+                        "de": "Mehrere Tanks. Die Spalte Objekt-ID (Füllstand) ist der Füllstand für Wasserstand und Pegelanzeige. Unter Darstellung setzt du aktiv, wählst Standard, Eigenes Bild, Wasserstand oder Pegelanzeige und tippst auf Übernehmen. Das legt genau dieses eine Element in den Vis-Editor. Danach geht der Haken aus.",
+                        "en": "Several tanks. The column Object ID (level) is the level for the water bar and the percent display. Under Appearance, turn on aktiv, choose Standard, Own picture, Water level or Level display, and press Apply. That places exactly this one element in the vis editor. The check then turns off."
                     },
                     "sm": 12
                 },
@@ -765,8 +765,8 @@
                             "type": "objectId",
                             "attr": "name",
                             "title": {
-                                "en": "Object ID (output)",
-                                "de": "Objekt-ID (Ausgang)"
+                                "en": "Object ID (level)",
+                                "de": "Objekt-ID (Füllstand)"
                             },
                             "defaultFunc": "return '';"
                         }
@@ -794,14 +794,14 @@
                 "_infoPlaceholder7": {
                     "type": "staticText",
                     "text": {
-                        "de": "Nur die Funktionen aus der Vis, als Bild. Unten die Seite wählen. Ohne Datenpunkte.",
-                        "en": "Only the functions from the visualization, as pictures. Choose the page at the bottom. No data points required."
+                        "de": "Nur die Funktionen aus der Vis, als Bild. Unten die Seite wählen. Ohne Datenpunkte. Das Programm arbeitet nur mit inventwo für vis-2: vis-2-widgets-inventwo und vis-2-widgets-icontwo. Die alten Widgets für vis-1 erzeugen Fehler in der Visualisierung.",
+                        "en": "Only the functions from the visualization, as pictures. Choose the page at the bottom. No data points required. The program works only with inventwo for vis-2: vis-2-widgets-inventwo and vis-2-widgets-icontwo. The old widgets for vis-1 cause errors in the visualization."
                     },
                     "sm": 12
                 },
                 "_visAnsicht": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=16",
+                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=19",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "width": "100%",
