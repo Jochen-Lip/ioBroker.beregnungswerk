@@ -1,6 +1,6 @@
 {
-  "name": "iobroker.beregnungswerk",
-  "version": "0.2.26",
+  "name": "iobroker.smart-watering",
+  "version": "0.2.27",
   "description": "smart-watering for ioBroker: loop mode, weather data, tank control. The number of valves follows the setup.",
   "author": {
     "name": "Jochen-Lip",
@@ -11,7 +11,7 @@
       "name": "Jochen-Lip"
     }
   ],
-  "homepage": "https://github.com/Jochen-Lip/ioBroker.beregnungswerk",
+  "homepage": "https://github.com/Jochen-Lip/ioBroker.smart-watering",
   "license": "MIT",
   "keywords": [
     "Bewässerung",
@@ -23,7 +23,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Jochen-Lip/ioBroker.beregnungswerk.git"
+    "url": "https://github.com/Jochen-Lip/ioBroker.smart-watering.git"
   },
   "engines": {
     "node": ">= 22"
@@ -86,7 +86,7 @@
     "dev-server:watch": "node tools/ensure-dev-dependencies.js && dev-server watch"
   },
   "bugs": {
-    "url": "https://github.com/Jochen-Lip/ioBroker.beregnungswerk/issues"
+    "url": "https://github.com/Jochen-Lip/ioBroker.smart-watering/issues"
   },
   "readmeFilename": "README.md"
 }

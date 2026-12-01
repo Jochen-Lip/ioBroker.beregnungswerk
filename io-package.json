@@ -1,7 +1,7 @@
 {
   "common": {
-    "name": "beregnungswerk",
-    "version": "0.2.26",
+    "name": "smart-watering",
+    "version": "0.2.27",
     "titleLang": {
       "en": "smart-watering",
       "de": "Beregnungswerk",
@@ -19,6 +19,19 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.27": {
+        "en": "The adapter name is smart-watering. New instances use smart-watering.0.",
+        "de": "Der Adaptername ist smart-watering. Neue Instanzen heißen smart-watering.0.",
+        "ru": "Имя адаптера — smart-watering. Новые экземпляры называются smart-watering.0.",
+        "pt": "O nome do adaptador é smart-watering. As novas instâncias usam smart-watering.0.",
+        "nl": "De adapternaam is smart-watering. Nieuwe instanties heten smart-watering.0.",
+        "fr": "Le nom de l'adaptateur est smart-watering. Les nouvelles instances s'appellent smart-watering.0.",
+        "it": "Il nome dell'adattatore è smart-watering. Le nuove istanze usano smart-watering.0.",
+        "es": "El nombre del adaptador es smart-watering. Las instancias nuevas usan smart-watering.0.",
+        "pl": "Nazwa adaptera to smart-watering. Nowe instancje nazywają się smart-watering.0.",
+        "uk": "Назва адаптера — smart-watering. Нові екземпляри називаються smart-watering.0.",
+        "zh-cn": "适配器名称是 smart-watering。新实例使用 smart-watering.0。"
+      },
       "0.2.26": {
         "en": "The English title is smart-watering. The built-in engine does not install the JavaScript adapter, Vis 2 stays optional, and a holiday applies only from a state you choose.",
         "de": "Der englische Titel ist smart-watering. Die eingebaute Engine installiert den JavaScript-Adapter nicht, Vis 2 bleibt optional, und ein Feiertag gilt nur über einen selbst gewählten Zustand.",
@@ -149,10 +162,10 @@
       "type": "free"
     },
     "platform": "Javascript/Node.js",
-    "icon": "beregnungswerk.png",
+    "icon": "smart-watering.png",
     "enabled": true,
-    "extIcon": "https://raw.githubusercontent.com/Jochen-Lip/ioBroker.beregnungswerk/main/admin/beregnungswerk.png",
-    "readme": "https://github.com/Jochen-Lip/ioBroker.beregnungswerk/blob/main/README.md",
+    "extIcon": "https://raw.githubusercontent.com/Jochen-Lip/ioBroker.smart-watering/main/admin/smart-watering.png",
+    "readme": "https://github.com/Jochen-Lip/ioBroker.smart-watering/blob/main/README.md",
     "loglevel": "info",
     "mode": "daemon",
     "install": true,
@@ -176,7 +189,7 @@
     },
     "localLinks": {
       "_default": {
-        "link": "%web_protocol%://%ip%:%web_port%/vis-2/edit.html?beregnungswerk#Bewässerung_fertig",
+        "link": "%web_protocol%://%ip%:%web_port%/vis-2/edit.html?smart-watering#Bewässerung_fertig",
         "name": {
           "en": "VIS-2 editor",
           "de": "Vis-2 Editor"
@@ -334,7 +347,7 @@
         "role": "text",
         "read": true,
         "write": false,
-        "def": "beregnungswerk.0"
+        "def": "smart-watering.0"
       },
       "native": {}
     },

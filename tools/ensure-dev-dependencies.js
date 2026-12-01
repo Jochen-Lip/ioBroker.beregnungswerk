@@ -3,7 +3,7 @@
 
 /**
  * Mac (dev-server): installiert fehlende Adapter-Abhängigkeiten in .dev-server
- * (z. B. javascript), damit beregnungswerk.0 starten kann.
+ * (z. B. javascript), damit smart-watering.0 starten kann.
  * Installiert nur, wenn noch keine Instanz existiert (z. B. javascript.0).
  */
 

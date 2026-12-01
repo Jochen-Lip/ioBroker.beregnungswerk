@@ -1,6 +1,6 @@
 # So gießt der Garten
 
-Der englische Titel ist smart-watering. Der technische Name bleibt `beregnungswerk`.
+Der Adaptername ist smart-watering. Das Paket heißt `iobroker.smart-watering`.
 
 Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe und den Tank ein. Jeder Schritt hat ein Bild der aktuellen Seite.
 
@@ -9,7 +9,7 @@ Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den e
 ## So kommt das Bewässerungswerk drauf
 
 1. Links auf **Adapter** tippen.
-2. Nach **smart-watering** suchen. Der technische Name bleibt `beregnungswerk`.
+2. Nach **smart-watering** suchen.
 3. Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.
 
 ## Was der Adapter braucht

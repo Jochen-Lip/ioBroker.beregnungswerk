@@ -1,7 +1,7 @@
 /* style_v202.css - Symbolbuttons ohne 3D */
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] [data-bw-symbol-action-cell="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] [data-bw-symbol-action-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] [data-bw-symbol-action-cell="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] [data-bw-symbol-action-cell="1"] {
 display: grid !important;
 grid-template-columns: repeat(4, 44px) !important;
 gap: 8px !important;
@@ -15,8 +15,8 @@ padding-left: 6px !important;
 box-sizing: border-box !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-symbol-btn="1"],
-.adapter-beregnungswerk [data-bw-symbol-btn="1"] {
+.m.adapter-smart-watering [data-bw-symbol-btn="1"],
+.adapter-smart-watering [data-bw-symbol-btn="1"] {
 width: 44px !important;
 height: 44px !important;
 min-width: 44px !important;
@@ -40,16 +40,16 @@ cursor: pointer !important;
 text-transform: none !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-symbol-btn="1"]:hover,
-.adapter-beregnungswerk [data-bw-symbol-btn="1"]:hover {
+.m.adapter-smart-watering [data-bw-symbol-btn="1"]:hover,
+.adapter-smart-watering [data-bw-symbol-btn="1"]:hover {
 color: #1976d2 !important;
 background: transparent !important;
 background-color: transparent !important;
 box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-symbol-btn="1"]:disabled,
-.adapter-beregnungswerk [data-bw-symbol-btn="1"]:disabled {
+.m.adapter-smart-watering [data-bw-symbol-btn="1"]:disabled,
+.adapter-smart-watering [data-bw-symbol-btn="1"]:disabled {
 color: #bdbdbd !important;
 opacity: 1 !important;
 cursor: default !important;

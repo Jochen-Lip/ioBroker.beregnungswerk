@@ -1,6 +1,6 @@
 /* Instanz-Einstellungen im ioBroker-Admin (adminUI.config=json).
- * Wird nach `iobroker upload` aus beregnungswerk.admin geladen.
- * Bilder: Pfad adapter/beregnungswerk/… (nicht nur Dateiname). */
+ * Wird nach `iobroker upload` aus smart-watering.admin geladen.
+ * Bilder: Pfad adapter/smart-watering/… (nicht nur Dateiname). */
 * {
 	box-sizing: border-box;
 }
@@ -32,7 +32,7 @@ label > i[title] {
 }
 
 /* Bewässerung-Farben (Gras / Natur) */
-.m.adapter-beregnungswerk {
+.m.adapter-smart-watering {
 	--bw-green-dark: #1b4332;
 	--bw-green: #2d6a4f;
 	--bw-green-mid: #40916c;
@@ -60,32 +60,32 @@ label > i[title] {
 }
 
 /* Tab-Leiste: Gras nur über jsonConfig tabsStyle – kein ::before hier (sonst doppelt) */
-.m.adapter-beregnungswerk.adapter-container > .App {
+.m.adapter-smart-watering.adapter-container > .App {
 	position: relative;
 }
-.m.adapter-beregnungswerk.adapter-container > .App > * {
+.m.adapter-smart-watering.adapter-container > .App > * {
 	position: relative;
 	z-index: 1;
 }
-.m.adapter-beregnungswerk .MuiAppBar-root,
-.m.adapter-beregnungswerk .MuiToolbar-root {
+.m.adapter-smart-watering .MuiAppBar-root,
+.m.adapter-smart-watering .MuiToolbar-root {
 	background: transparent !important;
 	background-color: transparent !important;
 	box-shadow: none !important;
 }
-.m.adapter-beregnungswerk .MuiAppBar-root .MuiTypography-root,
-.m.adapter-beregnungswerk .MuiToolbar-root .MuiTypography-root {
+.m.adapter-smart-watering .MuiAppBar-root .MuiTypography-root,
+.m.adapter-smart-watering .MuiToolbar-root .MuiTypography-root {
 	color: #f5fff7 !important;
 	font-weight: 500 !important;
 	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85) !important;
 }
-.m.adapter-beregnungswerk .MuiAppBar-root .MuiTypography-root strong,
-.m.adapter-beregnungswerk .MuiToolbar-root .MuiTypography-root b {
+.m.adapter-smart-watering .MuiAppBar-root .MuiTypography-root strong,
+.m.adapter-smart-watering .MuiToolbar-root .MuiTypography-root b {
 	color: #ffffff !important;
 	font-weight: 700 !important;
 }
-.m.adapter-beregnungswerk .MuiAppBar-root .MuiIconButton-root,
-.m.adapter-beregnungswerk .MuiToolbar-root .MuiIconButton-root {
+.m.adapter-smart-watering .MuiAppBar-root .MuiIconButton-root,
+.m.adapter-smart-watering .MuiToolbar-root .MuiIconButton-root {
 	color: #fff !important;
 	background: rgba(0, 0, 0, 0.35) !important;
 	border: 1px solid rgba(255, 255, 255, 0.35) !important;
@@ -94,8 +94,8 @@ label > i[title] {
 
 /* Tab-Leiste: Beschriftung über der blauen Linie (jsonConfig + style.css via tab-layout-inject.html) */
 .MuiTabs-root[style*="gras-hintergrund"],
-.m.adapter-beregnungswerk .MuiTabs-root,
-.adapter-beregnungswerk .MuiTabs-root {
+.m.adapter-smart-watering .MuiTabs-root,
+.adapter-smart-watering .MuiTabs-root {
 	position: relative !important;
 	min-height: 96px !important;
 	box-sizing: border-box !important;
@@ -105,8 +105,8 @@ label > i[title] {
 	background-repeat: no-repeat !important;
 }
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTabs-scroller,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTabs-scroller,
-.adapter-beregnungswerk .MuiTabs-root .MuiTabs-scroller {
+.m.adapter-smart-watering .MuiTabs-root .MuiTabs-scroller,
+.adapter-smart-watering .MuiTabs-root .MuiTabs-scroller {
 	position: absolute !important;
 	left: 0 !important;
 	right: 0 !important;
@@ -116,8 +116,8 @@ label > i[title] {
 	max-height: 48px !important;
 }
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTabs-flexContainer,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTabs-flexContainer,
-.adapter-beregnungswerk .MuiTabs-root .MuiTabs-flexContainer {
+.m.adapter-smart-watering .MuiTabs-root .MuiTabs-flexContainer,
+.adapter-smart-watering .MuiTabs-root .MuiTabs-flexContainer {
 	align-items: flex-end !important;
 	height: 100% !important;
 	gap: 2px !important;
@@ -128,14 +128,14 @@ label > i[title] {
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root .MuiTab-iconWrapper,
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-icon,
 .MuiTabs-root[style*="gras-hintergrund"] svg.iconOwn,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root .MuiTab-iconWrapper,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root .MuiTab-iconWrapper {
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root .MuiTab-iconWrapper,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root .MuiTab-iconWrapper {
 	display: none !important;
 }
 /* Tab-Leiste: hellgraue Beschriftung, keine Button-Flächen, blaue Linie 9px */
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root {
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root {
 	min-height: 26px !important;
 	padding: 2px 14px 1px !important;
 	margin: 0 !important;
@@ -152,19 +152,19 @@ label > i[title] {
 }
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root .MuiTab-label,
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root .MuiTab-wrapper,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root .MuiTab-label,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root .MuiTab-wrapper {
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root .MuiTab-label,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root .MuiTab-wrapper {
 	color: #e0e0e0 !important;
 }
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root:hover,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root:hover,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root:hover {
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root:hover,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root:hover {
 	background: transparent !important;
 	color: #f5f5f5 !important;
 }
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root.Mui-selected,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root.Mui-selected,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root.Mui-selected {
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root.Mui-selected,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root.Mui-selected {
 	color: #ffffff !important;
 	background: transparent !important;
 	box-shadow: none !important;
@@ -174,16 +174,16 @@ label > i[title] {
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root.Mui-selected,
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root.Mui-selected .MuiTab-wrapper,
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root.Mui-selected .MuiTab-label,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root.Mui-selected,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTab-root.Mui-selected .MuiTab-wrapper,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root.Mui-selected,
-.adapter-beregnungswerk .MuiTabs-root .MuiTab-root.Mui-selected .MuiTab-wrapper {
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root.Mui-selected,
+.m.adapter-smart-watering .MuiTabs-root .MuiTab-root.Mui-selected .MuiTab-wrapper,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root.Mui-selected,
+.adapter-smart-watering .MuiTabs-root .MuiTab-root.Mui-selected .MuiTab-wrapper {
 	color: #ffffff !important;
 }
 /* Blaue Linie: 3× dicker (9px) */
 .MuiTabs-root[style*="gras-hintergrund"] .MuiTabs-indicator,
-.m.adapter-beregnungswerk .MuiTabs-root .MuiTabs-indicator,
-.adapter-beregnungswerk .MuiTabs-root .MuiTabs-indicator {
+.m.adapter-smart-watering .MuiTabs-root .MuiTabs-indicator,
+.adapter-smart-watering .MuiTabs-root .MuiTabs-indicator {
 	background-color: #1976d2 !important;
 	height: 6px !important;
 	bottom: 0 !important;
@@ -191,14 +191,14 @@ label > i[title] {
 }
 
 /* events-Tabelle: Kopfzeile einheitlich Grasgrün, weiße Schrift & Trennlinien */
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root,
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(1),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(2),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(3),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(4),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(5),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(6),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root,
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(1),
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(2),
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(3),
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(4),
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(5),
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(6),
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	background-color: var(--bw-green) !important;
 	color: #fff !important;
 	font-weight: 400 !important;
@@ -211,20 +211,20 @@ label > i[title] {
 	padding-top: 12px !important;
 	padding-bottom: 12px !important;
 }
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root .MuiTypography-root,
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root span {
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root .MuiTypography-root,
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root span {
 	color: #fff !important;
 }
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	border-right: none !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root:nth-of-type(odd):not(.bw-ventil-inline-panel-row):not([data-bw-inline-panel="1"]) {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root:nth-of-type(odd):not(.bw-ventil-inline-panel-row):not([data-bw-inline-panel="1"]) {
 	background-color: #fff !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root:nth-of-type(even):not(.bw-ventil-inline-panel-row):not([data-bw-inline-panel="1"]) {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root:nth-of-type(even):not(.bw-ventil-inline-panel-row):not([data-bw-inline-panel="1"]) {
 	background-color: #ececec !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root {
 	border-bottom: 1px solid #e0e0e0 !important;
 }
 
@@ -233,8 +233,8 @@ label > i[title] {
 .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiTableRow-root > .MuiTableCell-root:first-child .MuiIconButton-root,
 .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiTableRow-root > .MuiTableCell-root:first-child .MuiIconButton-colorPrimary,
 .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiIconButton-colorPrimary,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiIconButton-colorPrimary,
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiIconButton-colorPrimary {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiIconButton-colorPrimary,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiIconButton-colorPrimary {
 	display: none !important;
 	visibility: hidden !important;
 	pointer-events: none !important;
@@ -247,11 +247,11 @@ label > i[title] {
 }
 
 /* +-Button nur in Tabellenkopf ausblenden */
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddIcon"]),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddCircleOutlineIcon"]),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddCircleIcon"]),
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiButton-root:has(svg[data-testid="AddIcon"]),
-.adapter-beregnungswerk .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddIcon"]) {
+.m.adapter-smart-watering .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddIcon"]),
+.m.adapter-smart-watering .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddCircleOutlineIcon"]),
+.m.adapter-smart-watering .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddCircleIcon"]),
+.m.adapter-smart-watering .MuiTableHead-root .MuiButton-root:has(svg[data-testid="AddIcon"]),
+.adapter-smart-watering .MuiTableHead-root .MuiIconButton-root:has(svg[data-testid="AddIcon"]) {
 	display: none !important;
 	visibility: hidden !important;
 	pointer-events: none !important;
@@ -261,8 +261,8 @@ label > i[title] {
 }
 
 /* +-Button in letzter Datenzeile (floating) */
-.m.adapter-beregnungswerk [data-bw-floating-add="1"],
-.adapter-beregnungswerk [data-bw-floating-add="1"] {
+.m.adapter-smart-watering [data-bw-floating-add="1"],
+.adapter-smart-watering [data-bw-floating-add="1"] {
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -278,16 +278,16 @@ label > i[title] {
 	overflow: visible !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-floating-add="1"]:hover,
-.adapter-beregnungswerk [data-bw-floating-add="1"]:hover {
+.m.adapter-smart-watering [data-bw-floating-add="1"]:hover,
+.adapter-smart-watering [data-bw-floating-add="1"]:hover {
 	background: #fafafa !important;
 	background-color: #fafafa !important;
 	border-color: #cfcfcf !important;
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-floating-add="1"] .MuiIconButton-root,
-.adapter-beregnungswerk [data-bw-floating-add="1"] .MuiIconButton-root {
+.m.adapter-smart-watering [data-bw-floating-add="1"] .MuiIconButton-root,
+.adapter-smart-watering [data-bw-floating-add="1"] .MuiIconButton-root {
 	background: transparent !important;
 	background-color: transparent !important;
 	box-shadow: none !important;
@@ -301,10 +301,10 @@ label > i[title] {
 	visibility: visible !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-floating-add="1"] .MuiIconButton-root .MuiSvgIcon-root,
-.m.adapter-beregnungswerk [data-bw-floating-add="1"] .MuiIconButton-root svg,
-.adapter-beregnungswerk [data-bw-floating-add="1"] .MuiIconButton-root .MuiSvgIcon-root,
-.adapter-beregnungswerk [data-bw-floating-add="1"] .MuiIconButton-root svg {
+.m.adapter-smart-watering [data-bw-floating-add="1"] .MuiIconButton-root .MuiSvgIcon-root,
+.m.adapter-smart-watering [data-bw-floating-add="1"] .MuiIconButton-root svg,
+.adapter-smart-watering [data-bw-floating-add="1"] .MuiIconButton-root .MuiSvgIcon-root,
+.adapter-smart-watering [data-bw-floating-add="1"] .MuiIconButton-root svg {
 	width: 28px !important;
 	height: 28px !important;
 	color: #000 !important;
@@ -312,7 +312,7 @@ label > i[title] {
 }
 
 /* Unteres +-Zeile in Tab1-Tabelle ausblenden (ioBroker showSecondAddAt-Zeile) */
-.m.adapter-beregnungswerk .MuiTableBody-root > .MuiTableRow-root:has(> .MuiTableCell-root[colspan]:only-child):not(.bw-ventil-inline-panel-row):not([data-bw-inline-panel="1"]) {
+.m.adapter-smart-watering .MuiTableBody-root > .MuiTableRow-root:has(> .MuiTableCell-root[colspan]:only-child):not(.bw-ventil-inline-panel-row):not([data-bw-inline-panel="1"]) {
 	display: none !important;
 }
 
@@ -322,7 +322,7 @@ label > i[title] {
  */
 
 /* Steuerspalte (Spalte 1) – ausblenden */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(1):not([data-bw-active-cell="1"]) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(1):not([data-bw-active-cell="1"]) {
 	width: 0 !important;
 	min-width: 0 !important;
 	max-width: 0 !important;
@@ -331,7 +331,7 @@ label > i[title] {
 }
 
 /* Aktiv – nur über data-bw-active-cell (typisch Spalte 3) */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] {
 	display: flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -344,29 +344,29 @@ label > i[title] {
 	padding-bottom: 0 !important;
 	box-sizing: border-box !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"] {
 	display: none !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiFormControlLabel-root,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiFormGroup-root {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiFormControlLabel-root,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiFormGroup-root {
 	margin: 0 !important;
 	padding: 0 !important;
 	display: contents !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(2),
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(3),
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4),
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(5) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(2),
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(3),
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4),
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(5) {
 	vertical-align: middle !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(2) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(2) {
 	display: flex !important;
 	align-items: center !important;
 }
 
 /* Nr (Spalte 2) – Ventil + Dienst-Tabellen (Tab2 per data-bw-col-kind="nr") */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2),
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2),
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) {
 	width: 40px !important;
 	min-width: 40px !important;
 	max-width: 40px !important;
@@ -376,11 +376,11 @@ label > i[title] {
 }
 
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) input[data-bw-nr-auto="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2)[data-bw-nr] input,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2)[data-bw-nr] .MuiInputBase-input,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) input,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) .MuiInputBase-input {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) input[data-bw-nr-auto="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2)[data-bw-nr] input,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2)[data-bw-nr] .MuiInputBase-input,
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) input,
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(2) .MuiInputBase-input {
 	pointer-events: none !important;
 	background: transparent !important;
 	text-align: center !important;
@@ -391,20 +391,20 @@ label > i[title] {
 }
 
 /* Name – fest 20 % (nur Ventil Tab1) */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) {
 	width: 20% !important;
 	min-width: 20% !important;
 	max-width: 20% !important;
 	text-align: left !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) .MuiInput-underline:before,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) .MuiInput-underline:after {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) .MuiInput-underline:before,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) .MuiInput-underline:after {
 	border-bottom-color: #9e9e9e !important;
 }
 
 /* Wochentag (Tab2) – feste Breite bis FT-Button */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="wochentag"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-wochentag-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="wochentag"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-wochentag-cell="1"] {
 	width: 380px !important;
 	min-width: 380px !important;
 	max-width: 380px !important;
@@ -413,16 +413,16 @@ label > i[title] {
 	overflow: hidden;
 	box-sizing: border-box;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="wochentag"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="wochentag"] {
 	width: 380px !important;
 	min-width: 380px !important;
 	max-width: 380px !important;
 }
 
 /* Ein / Astro (Tab2) – feste Breite wie Aktiv, Schalter zentriert */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="aktiv"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-active-cell="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-tab2-toggle-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="aktiv"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-active-cell="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-tab2-toggle-cell="1"] {
 	display: table-cell !important;
 	vertical-align: middle !important;
 	text-align: center !important;
@@ -436,8 +436,8 @@ label > i[title] {
 	box-sizing: border-box !important;
 	position: relative !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="ein"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-astro-ein-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="ein"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-astro-ein-cell="1"] {
 	display: table-cell !important;
 	vertical-align: middle !important;
 	text-align: center !important;
@@ -451,10 +451,10 @@ label > i[title] {
 	box-sizing: border-box !important;
 	position: relative !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] .MuiFormControl-root,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-active-cell="1"] .MuiFormControl-root,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormControl-root,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-tab2-toggle-cell="1"] .MuiFormControl-root {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] .MuiFormControl-root,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-active-cell="1"] .MuiFormControl-root,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormControl-root,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-tab2-toggle-cell="1"] .MuiFormControl-root {
 	position: absolute !important;
 	left: 0 !important;
 	top: 0 !important;
@@ -466,55 +466,55 @@ label > i[title] {
 	margin: 0 !important;
 	padding: 0 !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] .MuiFormControlLabel-label,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-active-cell="1"] .MuiFormControlLabel-label,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormControlLabel-label,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-tab2-toggle-cell="1"] .MuiFormControlLabel-label,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] .MuiFormHelperText-root,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormHelperText-root {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] .MuiFormControlLabel-label,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-active-cell="1"] .MuiFormControlLabel-label,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormControlLabel-label,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-tab2-toggle-cell="1"] .MuiFormControlLabel-label,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] .MuiFormHelperText-root,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormHelperText-root {
 	display: none !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-tab2-toggle-cell="1"] [data-bw-active-toggle="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] [data-bw-active-toggle="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] [data-bw-active-toggle="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-tab2-toggle-cell="1"] [data-bw-active-toggle="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-col-kind="aktiv"] [data-bw-active-toggle="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] [data-bw-active-toggle="1"] {
 	display: inline-flex !important;
 	margin: 0 auto !important;
 	vertical-align: middle !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"] {
 	display: none !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormControlLabel-root,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormGroup-root {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormControlLabel-root,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-ein-cell="1"] .MuiFormGroup-root {
 	margin: 0 !important;
 	padding: 0 !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="ein"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="ein"] {
 	width: 56px !important;
 	min-width: 56px !important;
 	max-width: 56px !important;
 }
 
 /* Astrozeitschaltuhr (Tab2) – Restbreite bis Aktionen */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="astro"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-astro-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="astro"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root[data-bw-astro-cell="1"] {
 	width: auto !important;
 	min-width: 0 !important;
 	max-width: none !important;
 	text-align: left !important;
 	white-space: nowrap;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="astro"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root[data-bw-col-kind="astro"] {
 	width: auto !important;
 	min-width: 0 !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
 	max-width: 100%;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] [data-bw-astro-summary="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] [data-bw-astro-summary="1"] {
 	flex: 1 1 auto;
 	min-width: 120px;
 	max-width: 100%;
@@ -542,38 +542,38 @@ label > i[title] {
 	box-shadow: none;
 	opacity: 1;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] [data-bw-astro-summary="1"]:disabled {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] [data-bw-astro-summary="1"]:disabled {
 	color: #000;
 	background: #f5f5f5;
 	background-color: #f5f5f5;
 	opacity: 1;
 	-webkit-text-fill-color: #000;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] [data-bw-astro-settings-btn="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-astro-panel="1"] [data-bw-astro-settings-btn="1"] {
 	flex: 0 0 auto;
 }
 
 /* Objekt-ID – nur Ventil */
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) {
 	width: auto !important;
 	min-width: 0 !important;
 	flex: 1 1 auto !important;
 	text-align: left !important;
 	white-space: nowrap;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) {
 	width: auto !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) .MuiInput-underline:before,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) .MuiInput-underline:after {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) .MuiInput-underline:before,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) .MuiInput-underline:after {
 	border-bottom-color: rgba(45, 106, 79, 0.35) !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) .MuiInput-underline.Mui-focused:after {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) .MuiInput-underline.Mui-focused:after {
 	border-bottom-color: var(--bw-green-mid) !important;
 }
 /* Tab1 Objekt-ID: „…“-Picker – hellgrauer Hintergrund (Spalte Objekt-ID) */
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"] {
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"] {
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -591,20 +591,20 @@ label > i[title] {
 	align-self: center !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"]:hover,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"]:hover,
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"].bw-btn-pressed,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"].bw-btn-pressed {
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"]:hover,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"]:hover,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"].bw-btn-pressed,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"].bw-btn-pressed {
 	background: #dddddd !important;
 	background-color: #dddddd !important;
 	border-color: #cfcfcf !important;
 	box-shadow: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-dots-wrap="1"] .MuiButton-root,
-.m.adapter-beregnungswerk [data-bw-dots-wrap="1"] .MuiButton-root,
-.adapter-beregnungswerk [data-bw-dots-wrap="1"] .bw-dots-btn,
-.m.adapter-beregnungswerk [data-bw-dots-wrap="1"] .bw-dots-btn {
+.adapter-smart-watering [data-bw-dots-wrap="1"] .MuiButton-root,
+.m.adapter-smart-watering [data-bw-dots-wrap="1"] .MuiButton-root,
+.adapter-smart-watering [data-bw-dots-wrap="1"] .bw-dots-btn,
+.m.adapter-smart-watering [data-bw-dots-wrap="1"] .bw-dots-btn {
 	width: 100% !important;
 	height: 100% !important;
 	min-width: 0 !important;
@@ -628,10 +628,10 @@ label > i[title] {
 	text-transform: none !important;
 }
 
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root,
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root {
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root,
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root {
 	width: 40px !important;
 	height: 40px !important;
 	min-width: 40px !important;
@@ -659,10 +659,10 @@ label > i[title] {
 	flex-shrink: 0 !important;
 }
 
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root:hover,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root:hover,
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root:hover,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root:hover {
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root:hover,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(4) .MuiButton-root:hover,
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root:hover,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:nth-child(6) .MuiButton-root:hover {
 	background: #fafafa !important;
 	background-color: #fafafa !important;
 	border-color: #cfcfcf !important;
@@ -670,8 +670,8 @@ label > i[title] {
 }
 
 /* Text löschen: Radiergummi – flach, kein 3D-Button */
-.adapter-beregnungswerk [data-bw-clear-eraser="1"],
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"] {
+.adapter-smart-watering [data-bw-clear-eraser="1"],
+.m.adapter-smart-watering [data-bw-clear-eraser="1"] {
 	font-size: 0 !important;
 	line-height: 0 !important;
 	color: transparent !important;
@@ -694,33 +694,33 @@ label > i[title] {
 	transition: transform 0.08s ease, opacity 0.08s ease !important;
 }
 
-.adapter-beregnungswerk [data-bw-clear-eraser="1"]:hover,
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"]:hover {
+.adapter-smart-watering [data-bw-clear-eraser="1"]:hover,
+.m.adapter-smart-watering [data-bw-clear-eraser="1"]:hover {
 	background: transparent !important;
 	background-color: transparent !important;
 	box-shadow: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-clear-eraser="1"]:active,
-.adapter-beregnungswerk [data-bw-clear-eraser="1"].bw-btn-pressed,
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"]:active,
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"].bw-btn-pressed {
+.adapter-smart-watering [data-bw-clear-eraser="1"]:active,
+.adapter-smart-watering [data-bw-clear-eraser="1"].bw-btn-pressed,
+.m.adapter-smart-watering [data-bw-clear-eraser="1"]:active,
+.m.adapter-smart-watering [data-bw-clear-eraser="1"].bw-btn-pressed {
 	transform: scale(0.88) !important;
 	opacity: 0.72 !important;
 	background: transparent !important;
 	box-shadow: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-clear-eraser="1"] .MuiSvgIcon-root,
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"] .MuiSvgIcon-root,
-.adapter-beregnungswerk [data-bw-clear-eraser="1"] svg,
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"] svg {
+.adapter-smart-watering [data-bw-clear-eraser="1"] .MuiSvgIcon-root,
+.m.adapter-smart-watering [data-bw-clear-eraser="1"] .MuiSvgIcon-root,
+.adapter-smart-watering [data-bw-clear-eraser="1"] svg,
+.m.adapter-smart-watering [data-bw-clear-eraser="1"] svg {
 	display: none !important;
 	visibility: hidden !important;
 }
 
-.adapter-beregnungswerk [data-bw-clear-eraser="1"] img.bw-eraser-icon,
-.m.adapter-beregnungswerk [data-bw-clear-eraser="1"] img.bw-eraser-icon {
+.adapter-smart-watering [data-bw-clear-eraser="1"] img.bw-eraser-icon,
+.m.adapter-smart-watering [data-bw-clear-eraser="1"] img.bw-eraser-icon {
 	width: 30px !important;
 	height: 30px !important;
 	display: block !important;
@@ -729,50 +729,50 @@ label > i[title] {
 	opacity: 1 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-name-pencil="1"] img.bw-eraser-icon,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-name-pencil="1"] img.bw-eraser-icon,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-name-pencil="1"] img.bw-eraser-icon,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-name-pencil="1"] img.bw-eraser-icon,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-name-pencil="1"] img.bw-eraser-icon {
 	filter: brightness(0) saturate(100%) invert(29%) sepia(98%) saturate(1752%) hue-rotate(201deg) brightness(97%) contrast(91%) !important;
 	opacity: 1 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"],
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"]:hover,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"]:hover,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"]:hover,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"]:hover,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="gruen"] [data-bw-edit-btn="1"]:hover {
 	background: #2e7d32 !important;
 	background-color: #2e7d32 !important;
 	border-color: #1b5e20 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"],
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"]:hover,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"]:hover,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"]:hover,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"]:hover,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-schwelle-farbe="rot"] [data-bw-edit-btn="1"]:hover {
 	background: #c62828 !important;
 	background-color: #c62828 !important;
 	border-color: #8e1c1c !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"] > .MuiTableCell-root:not([data-bw-active-cell="1"]) > *,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"] > .MuiTableCell-root:not([data-bw-active-cell="1"]) > *,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"] > .MuiTableCell-root:not([data-bw-active-cell="1"]) > *,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"] > .MuiTableCell-root:not([data-bw-active-cell="1"]) > *,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"] > .MuiTableCell-root:not([data-bw-active-cell="1"]) > * {
 	opacity: 0.42 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::before,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::before,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::before,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::before,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::before {
 	color: #c5c9d1 !important;
 	opacity: 1 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] > .MuiTableCell-root:first-child::after,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] > .MuiTableCell-root:first-child::after,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] > .MuiTableCell-root:first-child::after,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] > .MuiTableCell-root:first-child::after,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] > .MuiTableCell-root:first-child::after {
 	content: "" !important;
 	position: absolute !important;
@@ -787,14 +787,14 @@ label > i[title] {
 	z-index: 3 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::after,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::after,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::after,
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::after,
 .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root[data-bw-row-inactive="1"][data-bw-row="first"] > .MuiTableCell-root:first-child::after {
 	opacity: 0.42 !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"] {
+.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"] {
 	width: 34px !important;
 	height: 34px !important;
 	min-width: 34px !important;
@@ -810,8 +810,8 @@ label > i[title] {
 	cursor: pointer !important;
 }
 
-.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"] img,
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"] img {
+.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"] img,
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] [data-bw-zeit-cell="1"] [data-bw-zeit-clock-btn="1"] img {
 	width: 30px !important;
 	height: 30px !important;
 	max-width: 30px !important;
@@ -821,8 +821,8 @@ label > i[title] {
 	cursor: pointer !important;
 }
 
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root {
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root {
 	width: 40px !important;
 	height: 40px !important;
 	min-width: 40px !important;
@@ -850,8 +850,8 @@ label > i[title] {
 	flex-shrink: 0 !important;
 }
 
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root:hover,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root:hover {
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root:hover,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root:not(:last-child) .MuiButton-root:hover {
 	background: #fafafa !important;
 	background-color: #fafafa !important;
 	border-color: #cfcfcf !important;
@@ -859,8 +859,8 @@ label > i[title] {
 }
 
 /* Active-Toggle – Kippschalter (Pill + weißer Knopf) */
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"],
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"] {
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"],
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] .MuiCheckbox-root[data-bw-hidden-native="1"] {
 	display: none !important;
 	position: absolute !important;
 	width: 0 !important;
@@ -870,8 +870,8 @@ label > i[title] {
 	pointer-events: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"],
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"] {
+.adapter-smart-watering [data-bw-active-toggle="1"],
+.m.adapter-smart-watering [data-bw-active-toggle="1"] {
 	width: 52px !important;
 	height: 28px !important;
 	min-width: 52px !important;
@@ -898,32 +898,32 @@ label > i[title] {
 	transition: transform 0.08s ease, background-color 0.2s ease !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"]:hover,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"]:hover {
+.adapter-smart-watering [data-bw-active-toggle="1"]:hover,
+.m.adapter-smart-watering [data-bw-active-toggle="1"]:hover {
 	background: #aaaaaa !important;
 	background-color: #aaaaaa !important;
 	box-shadow: none !important;
 	border: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"],
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"] {
+.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"],
+.m.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"] {
 	background: #1976d2 !important;
 	background-color: #1976d2 !important;
 	box-shadow: none !important;
 	border: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"]:hover,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"]:hover {
+.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"]:hover,
+.m.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"]:hover {
 	background: #1565c0 !important;
 	background-color: #1565c0 !important;
 	box-shadow: none !important;
 	border: none !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"] .bw-active-knob,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"] .bw-active-knob {
+.adapter-smart-watering [data-bw-active-toggle="1"] .bw-active-knob,
+.m.adapter-smart-watering [data-bw-active-toggle="1"] .bw-active-knob {
 	position: absolute !important;
 	top: 3px !important;
 	left: 3px !important;
@@ -937,20 +937,20 @@ label > i[title] {
 	transition: left 0.2s ease, right 0.2s ease !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"] .bw-active-knob,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"] .bw-active-knob {
+.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"] .bw-active-knob,
+.m.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"] .bw-active-knob {
 	left: auto !important;
 	right: 3px !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="0"] .bw-active-knob,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="0"] .bw-active-knob {
+.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="0"] .bw-active-knob,
+.m.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="0"] .bw-active-knob {
 	left: 3px !important;
 	right: auto !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"] .bw-active-mark,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"] .bw-active-mark {
+.adapter-smart-watering [data-bw-active-toggle="1"] .bw-active-mark,
+.m.adapter-smart-watering [data-bw-active-toggle="1"] .bw-active-mark {
 	display: none !important;
 }
 
@@ -987,10 +987,10 @@ label > i[title] {
 }
 
 /* Tabellenkopf + Infotext: kein 3D */
-.adapter-beregnungswerk .MuiTableHead-root .MuiButton-root,
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiButton-root,
-.adapter-beregnungswerk .MuiTableHead-root .MuiIconButton-root,
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiIconButton-root {
+.adapter-smart-watering .MuiTableHead-root .MuiButton-root,
+.m.adapter-smart-watering .MuiTableHead-root .MuiButton-root,
+.adapter-smart-watering .MuiTableHead-root .MuiIconButton-root,
+.m.adapter-smart-watering .MuiTableHead-root .MuiIconButton-root {
 	box-shadow: none !important;
 	background: transparent !important;
 	background-color: transparent !important;
@@ -1002,39 +1002,39 @@ label > i[title] {
 	min-height: 0 !important;
 }
 
-.adapter-beregnungswerk .MuiGrid-item:not(:has(.MuiTable-root)) .MuiButton-root,
-.m.adapter-beregnungswerk .MuiGrid-item:not(:has(.MuiTable-root)) .MuiButton-root {
+.adapter-smart-watering .MuiGrid-item:not(:has(.MuiTable-root)) .MuiButton-root,
+.m.adapter-smart-watering .MuiGrid-item:not(:has(.MuiTable-root)) .MuiButton-root {
 	box-shadow: none !important;
 	background: transparent !important;
 	background-color: transparent !important;
 }
 
 /* Textfelder in Tabellenzeilen bleiben flach (Name, Objekt-ID Eingabe) */
-.adapter-beregnungswerk .MuiTableBody-root .MuiTextField-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTextField-root,
-.adapter-beregnungswerk .MuiTableBody-root .MuiInputBase-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiInputBase-root {
+.adapter-smart-watering .MuiTableBody-root .MuiTextField-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTextField-root,
+.adapter-smart-watering .MuiTableBody-root .MuiInputBase-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiInputBase-root {
 	box-shadow: none !important;
 	background: transparent !important;
 	border-radius: 0 !important;
 }
 
 /* Infotext über der Tabelle */
-.m.adapter-beregnungswerk .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) {
+.m.adapter-smart-watering .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) {
 	display: flex !important;
 	flex-direction: column !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) > .MuiGrid-item:has(.MuiTable-root) {
+.m.adapter-smart-watering .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) > .MuiGrid-item:has(.MuiTable-root) {
 	order: 1;
 }
-.m.adapter-beregnungswerk .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) > .MuiGrid-item:not(:has(.MuiTable-root)):first-of-type {
+.m.adapter-smart-watering .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) > .MuiGrid-item:not(:has(.MuiTable-root)):first-of-type {
 	order: 0;
 	flex-basis: 100% !important;
 	max-width: 100% !important;
 	padding: 0 16px 12px !important;
 	margin-top: 0 !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) > .MuiGrid-item:not(:has(.MuiTable-root)):first-of-type .MuiTypography-root {
+.m.adapter-smart-watering .MuiGrid-container:has(> .MuiGrid-item .MuiTable-root) > .MuiGrid-item:not(:has(.MuiTable-root)):first-of-type .MuiTypography-root {
 	color: #444 !important;
 	font-size: 12px !important;
 	line-height: 1.45 !important;
@@ -1047,39 +1047,39 @@ label > i[title] {
 }
 
 /* Tab1 Ventilauswahl – Panel + Tabelle */
-.m.adapter-beregnungswerk .MuiGrid-item h4.MuiTypography-h4,
-.m.adapter-beregnungswerk .MuiGrid-item h5.MuiTypography-h5 {
+.m.adapter-smart-watering .MuiGrid-item h4.MuiTypography-h4,
+.m.adapter-smart-watering .MuiGrid-item h5.MuiTypography-h5 {
 	color: var(--bw-green-dark) !important;
 	font-weight: 600 !important;
 	margin: 8px 0 4px !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-admin-table="1"] .MuiTableHead-root .MuiTableCell-root {
+.m.adapter-smart-watering .MuiTable-root[data-bw-admin-table="1"] .MuiTableHead-root .MuiTableCell-root {
 	background: linear-gradient(180deg, #e8f5e9 0%, #d8f3dc 100%) !important;
 	color: var(--bw-green-dark) !important;
 	font-weight: 600 !important;
 	font-size: 12px !important;
 	border-bottom: 2px solid var(--bw-green-mid) !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-admin-table="1"] .MuiTableBody-root .MuiTableRow-root[data-bw-row] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-admin-table="1"] .MuiTableBody-root .MuiTableRow-root[data-bw-row] {
 	background: #fff !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-admin-table="1"] .MuiTableBody-root .MuiTableRow-root[data-bw-row="mid"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-admin-table="1"] .MuiTableBody-root .MuiTableRow-root[data-bw-row="mid"] {
 	background: #fafdfa !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-admin-table="1"] .MuiTableBody-root .MuiTableRow-root[data-bw-row]:hover {
+.m.adapter-smart-watering .MuiTable-root[data-bw-admin-table="1"] .MuiTableBody-root .MuiTableRow-root[data-bw-row]:hover {
 	background: #f1f8f4 !important;
 }
 
 /* Tab1 Ventilauswahl – flache Quadrat-Buttons */
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(1),
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(1),
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	white-space: nowrap !important;
 	vertical-align: middle !important;
 	text-align: right !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"],
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"],
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"] {
 	border-radius: 6px !important;
 	background: #ffffff !important;
 	background-color: #ffffff !important;
@@ -1089,8 +1089,8 @@ label > i[title] {
 	transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:hover,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:hover {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:hover,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:hover {
 	background: #fafafa !important;
 	background-color: #fafafa !important;
 	border-color: #cfcfcf !important;
@@ -1098,73 +1098,73 @@ label > i[title] {
 }
 
 /* Tab1 Zeile 1: alle 4 Aktions-Buttons gleiche Größe/Farbe (Papierkorb nur Icon grau) */
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-disabled="1"],
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-disabled="1"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-disabled="1"],
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root[data-bw-row="first"] .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-disabled="1"] {
 	background: #ffffff !important;
 	background-color: #ffffff !important;
 	border: 1px solid #dddddd !important;
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role].bw-btn-pressed {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role].bw-btn-pressed {
 	background: #f5f5f5 !important;
 	background-color: #f5f5f5 !important;
 	box-shadow: none !important;
 	transform: scale(0.92) !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"].bw-btn-pressed,
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:active,
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.MuiIconButton-root:active),
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.bw-action-inner:active),
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role].bw-btn-pressed,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:active,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.MuiIconButton-root:active),
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.bw-action-inner:active) {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"].bw-btn-pressed,
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:active,
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.MuiIconButton-root:active),
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.bw-action-inner:active),
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role].bw-btn-pressed,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:active,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.MuiIconButton-root:active),
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"][data-bw-role]:has(.bw-action-inner:active) {
 	background: #f5f5f5 !important;
 	background-color: #f5f5f5 !important;
 	box-shadow: none !important;
 	transform: scale(0.92) !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:active,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:has(.bw-edit-btn:active),
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:active,
-.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:has(.bw-edit-btn:active) {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:active,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:has(.bw-edit-btn:active),
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:active,
+.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-edit-btn="1"]:has(.bw-edit-btn:active) {
 	background: #f5f5f5 !important;
 	background-color: #f5f5f5 !important;
 	box-shadow: none !important;
 	transform: scale(0.92) !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"].bw-btn-pressed,
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"].bw-btn-pressed,
-.adapter-beregnungswerk [data-bw-dots-wrap="1"].bw-btn-pressed,
-.m.adapter-beregnungswerk [data-bw-dots-wrap="1"].bw-btn-pressed,
-.adapter-beregnungswerk [data-bw-floating-add="1"].bw-btn-pressed,
-.m.adapter-beregnungswerk [data-bw-floating-add="1"].bw-btn-pressed,
-.adapter-beregnungswerk [data-bw-custom-clone="1"].bw-btn-pressed,
-.m.adapter-beregnungswerk [data-bw-custom-clone="1"].bw-btn-pressed,
+.adapter-smart-watering [data-bw-active-toggle="1"].bw-btn-pressed,
+.m.adapter-smart-watering [data-bw-active-toggle="1"].bw-btn-pressed,
+.adapter-smart-watering [data-bw-dots-wrap="1"].bw-btn-pressed,
+.m.adapter-smart-watering [data-bw-dots-wrap="1"].bw-btn-pressed,
+.adapter-smart-watering [data-bw-floating-add="1"].bw-btn-pressed,
+.m.adapter-smart-watering [data-bw-floating-add="1"].bw-btn-pressed,
+.adapter-smart-watering [data-bw-custom-clone="1"].bw-btn-pressed,
+.m.adapter-smart-watering [data-bw-custom-clone="1"].bw-btn-pressed,
 .bw-ventil-inline-panel .bw-vip-apply.bw-btn-pressed,
 .bw-ventil-inline-panel .bw-vip-picker.bw-btn-pressed {
 	transform: scale(0.92) !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"],
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"],
-.adapter-beregnungswerk [data-bw-dots-wrap="1"],
-.m.adapter-beregnungswerk [data-bw-dots-wrap="1"],
-.adapter-beregnungswerk [data-bw-floating-add="1"],
-.m.adapter-beregnungswerk [data-bw-floating-add="1"],
-.adapter-beregnungswerk [data-bw-custom-clone="1"],
-.m.adapter-beregnungswerk [data-bw-custom-clone="1"],
+.adapter-smart-watering [data-bw-active-toggle="1"],
+.m.adapter-smart-watering [data-bw-active-toggle="1"],
+.adapter-smart-watering [data-bw-dots-wrap="1"],
+.m.adapter-smart-watering [data-bw-dots-wrap="1"],
+.adapter-smart-watering [data-bw-floating-add="1"],
+.m.adapter-smart-watering [data-bw-floating-add="1"],
+.adapter-smart-watering [data-bw-custom-clone="1"],
+.m.adapter-smart-watering [data-bw-custom-clone="1"],
 .bw-ventil-inline-panel .bw-vip-apply,
 .bw-ventil-inline-panel .bw-vip-picker {
 	transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"] .MuiIconButton-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"] .bw-action-btn.bw-action-inner {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"] .MuiIconButton-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="1"] .bw-action-btn.bw-action-inner {
 	background: transparent !important;
 	background-color: transparent !important;
 	background-image: none !important;
@@ -1173,10 +1173,10 @@ label > i[title] {
 	border-radius: 0 !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-colorPrimary,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-colorSecondary,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-colorPrimary,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-colorSecondary,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn {
 	width: 40px !important;
 	height: 40px !important;
 	min-width: 40px !important;
@@ -1196,8 +1196,8 @@ label > i[title] {
 	justify-content: center !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root:hover,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn:hover {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root:hover,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn:hover {
 	background: #fafafa !important;
 	background-color: #fafafa !important;
 	border-color: #cfcfcf !important;
@@ -1205,8 +1205,8 @@ label > i[title] {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root .MuiSvgIcon-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn .MuiSvgIcon-root {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root .MuiSvgIcon-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn .MuiSvgIcon-root {
 	width: 28px !important;
 	height: 28px !important;
 	font-size: 28px !important;
@@ -1214,8 +1214,8 @@ label > i[title] {
 	fill: #000 !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root svg path,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn svg path {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .MuiIconButton-root svg path,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child .bw-action-btn svg path {
 	fill: #000 !important;
 	stroke: #000 !important;
 	stroke-width: 1.2px !important;
@@ -1223,19 +1223,19 @@ label > i[title] {
 
 /* Kopieren-Sichtbarkeit steuert tab-layout-inject.html (kein :first-child hier) */
 
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableCell-root:last-child .MuiIconButton-root[disabled],
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableCell-root:last-child button[disabled] {
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableCell-root:last-child .MuiIconButton-root[disabled],
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableCell-root:last-child button[disabled] {
 	display: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	text-align: right !important;
 }
-.m.adapter-beregnungswerk .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(1) {
+.m.adapter-smart-watering .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:nth-child(1) {
 	width: auto !important;
 	min-width: 44px !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	width: 200px !important;
 	min-width: 200px !important;
 	max-width: 200px !important;
@@ -1251,8 +1251,8 @@ label > i[title] {
 	white-space: nowrap !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root[data-bw-row] > .MuiTableCell-root:nth-child(1) .MuiIconButton-root,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root[data-bw-row] > td:first-child .MuiIconButton-root {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root[data-bw-row] > .MuiTableCell-root:nth-child(1) .MuiIconButton-root,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root[data-bw-row] > td:first-child .MuiIconButton-root {
 	display: none !important;
 	width: 0 !important;
 	height: 0 !important;
@@ -1261,37 +1261,37 @@ label > i[title] {
 	pointer-events: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="1"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="1"] {
 	grid-column: 1 !important;
 	grid-row: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="2"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="2"] {
 	grid-column: 2 !important;
 	grid-row: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="3"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="3"] {
 	grid-column: 3 !important;
 	grid-row: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="4"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-col="4"] {
 	grid-column: 4 !important;
 	grid-row: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-spacer="add"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-spacer="add"] {
 	grid-column: 3 !important;
 	grid-row: 1 !important;
 	visibility: hidden !important;
 	pointer-events: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	width: 200px !important;
 	min-width: 200px !important;
 	max-width: 200px !important;
 	box-sizing: border-box !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] {
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -1304,14 +1304,14 @@ label > i[title] {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"]:hover {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"]:hover {
 	background: #fafafa !important;
 	background-color: #fafafa !important;
 	border-color: #cfcfcf !important;
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] .bw-edit-btn {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] .bw-edit-btn {
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -1326,8 +1326,8 @@ label > i[title] {
 	line-height: 1 !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] .bw-edit-icon,
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] .bw-action-icon {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] .bw-edit-icon,
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child [data-bw-edit-btn="1"] .bw-action-icon {
 	width: 28px !important;
 	height: 28px !important;
 	display: block !important;
@@ -1335,7 +1335,7 @@ label > i[title] {
 	fill: #000 !important;
 }
 
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="0"] {
+.m.adapter-smart-watering .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child > [data-bw-show="0"] {
 	display: none !important;
 	width: 0 !important;
 	min-width: 0 !important;
@@ -1349,7 +1349,7 @@ label > i[title] {
 /* + Kopfzeile: Position/Click steuert tab-layout-inject.html */
 
 /* Gras-Banner in der Vorschau / optional im Admin */
-.m .beregnungswerk-gras-banner {
+.m .smart-watering-gras-banner {
 	width: 100%;
 	max-height: 72px;
 	object-fit: cover;
@@ -1357,12 +1357,12 @@ label > i[title] {
 }
 
 /* ── Tab Zeit Einstellungen (ioBroker-Admin) ── */
-.m.adapter-beregnungswerk .MuiGrid-root .MuiTypography-h5,
-.m.adapter-beregnungswerk .MuiGrid-root .MuiTypography-h6 {
+.m.adapter-smart-watering .MuiGrid-root .MuiTypography-h5,
+.m.adapter-smart-watering .MuiGrid-root .MuiTypography-h6 {
 	color: var(--bw-green-dark) !important;
 	font-weight: 600 !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-container:has([data-name="schleifeAktiv"]) > .MuiGrid-item:first-of-type .MuiFormControlLabel-root {
+.m.adapter-smart-watering .MuiGrid-container:has([data-name="schleifeAktiv"]) > .MuiGrid-item:first-of-type .MuiFormControlLabel-root {
 	padding: 12px 16px !important;
 	border-radius: 8px !important;
 	background: linear-gradient(135deg, rgba(45, 106, 79, 0.1) 0%, rgba(216, 243, 220, 0.5) 100%) !important;
@@ -1370,52 +1370,52 @@ label > i[title] {
 	width: 100% !important;
 	box-sizing: border-box !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="schleifeAktiv"]) .MuiSwitch-colorSecondary.Mui-checked {
+.m.adapter-smart-watering .MuiGrid-item:has([name="schleifeAktiv"]) .MuiSwitch-colorSecondary.Mui-checked {
 	color: var(--bw-green) !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="schleifeAktiv"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
+.m.adapter-smart-watering .MuiGrid-item:has([name="schleifeAktiv"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
 	background-color: var(--bw-green-mid) !important;
 	opacity: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name^="zsZeit1"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
+.m.adapter-smart-watering .MuiGrid-item:has([name^="zsZeit1"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
 	background-color: var(--bw-green) !important;
 	opacity: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name^="zsZeit2"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
+.m.adapter-smart-watering .MuiGrid-item:has([name^="zsZeit2"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
 	background-color: #ef6c00 !important;
 	opacity: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name$="Astro"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
+.m.adapter-smart-watering .MuiGrid-item:has([name$="Astro"]) .MuiSwitch-colorSecondary.Mui-checked + .MuiSwitch-track {
 	background-color: #ff9800 !important;
 	opacity: 1 !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name^="zsTag"]) .MuiFormControlLabel-root {
+.m.adapter-smart-watering .MuiGrid-item:has([name^="zsTag"]) .MuiFormControlLabel-root {
 	margin: 4px 8px 4px 0 !important;
 	padding: 6px 12px !important;
 	border-radius: 20px !important;
 	border: 2px solid #bdbdbd !important;
 	background: var(--bw-action-bg) !important;
 }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagMo"]) .Mui-checked + .MuiSwitch-track { background-color: #2e7d32 !important; opacity: 1 !important; }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagDi"]) .Mui-checked + .MuiSwitch-track { background-color: #1565c0 !important; opacity: 1 !important; }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagMi"]) .Mui-checked + .MuiSwitch-track { background-color: #00838f !important; opacity: 1 !important; }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagDo"]) .Mui-checked + .MuiSwitch-track { background-color: #f57f17 !important; opacity: 1 !important; }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagFr"]) .Mui-checked + .MuiSwitch-track { background-color: #ef6c00 !important; opacity: 1 !important; }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagSa"]) .Mui-checked + .MuiSwitch-track { background-color: #6a1b9a !important; opacity: 1 !important; }
-.m.adapter-beregnungswerk .MuiGrid-item:has([name="zsTagSo"]) .Mui-checked + .MuiSwitch-track { background-color: #c62828 !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagMo"]) .Mui-checked + .MuiSwitch-track { background-color: #2e7d32 !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagDi"]) .Mui-checked + .MuiSwitch-track { background-color: #1565c0 !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagMi"]) .Mui-checked + .MuiSwitch-track { background-color: #00838f !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagDo"]) .Mui-checked + .MuiSwitch-track { background-color: #f57f17 !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagFr"]) .Mui-checked + .MuiSwitch-track { background-color: #ef6c00 !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagSa"]) .Mui-checked + .MuiSwitch-track { background-color: #6a1b9a !important; opacity: 1 !important; }
+.m.adapter-smart-watering .MuiGrid-item:has([name="zsTagSo"]) .Mui-checked + .MuiSwitch-track { background-color: #c62828 !important; opacity: 1 !important; }
 
 /* Geklonte Zeile – Name hellgrau/kursiv bis Speichern */
-.m.adapter-beregnungswerk .MuiTableBody-root input[data-bw-cloned-name="1"],
-.m.adapter-beregnungswerk .MuiTableBody-root .MuiInputBase-input[data-bw-cloned-name="1"],
-.adapter-beregnungswerk .MuiTableBody-root input[data-bw-cloned-name="1"] {
+.m.adapter-smart-watering .MuiTableBody-root input[data-bw-cloned-name="1"],
+.m.adapter-smart-watering .MuiTableBody-root .MuiInputBase-input[data-bw-cloned-name="1"],
+.adapter-smart-watering .MuiTableBody-root input[data-bw-cloned-name="1"] {
 	color: #9e9e9e !important;
 	font-style: italic !important;
 	font-weight: 400 !important;
 }
 
 /* ── Ventil-Inline-Panel (Tab Ventilauswahl) ── */
-.m.adapter-beregnungswerk .bw-events-hidden-col,
-.adapter-beregnungswerk .bw-events-hidden-col {
+.m.adapter-smart-watering .bw-events-hidden-col,
+.adapter-smart-watering .bw-events-hidden-col {
 	display: none !important;
 	width: 0 !important;
 	min-width: 0 !important;
@@ -1428,10 +1428,10 @@ label > i[title] {
 	pointer-events: none !important;
 }
 
-.m.adapter-beregnungswerk tr.bw-ventil-inline-panel-row,
-.adapter-beregnungswerk tr.bw-ventil-inline-panel-row,
-.m.adapter-beregnungswerk tr[data-bw-inline-panel="1"],
-.adapter-beregnungswerk tr[data-bw-inline-panel="1"],
+.m.adapter-smart-watering tr.bw-ventil-inline-panel-row,
+.adapter-smart-watering tr.bw-ventil-inline-panel-row,
+.m.adapter-smart-watering tr[data-bw-inline-panel="1"],
+.adapter-smart-watering tr[data-bw-inline-panel="1"],
 tr[data-bw-inline-panel="1"],
 tr.bw-ventil-inline-panel-row {
 	background: #d8f3dc !important;
@@ -1439,12 +1439,12 @@ tr.bw-ventil-inline-panel-row {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel-cell,
-.adapter-beregnungswerk .bw-ventil-inline-panel-cell,
-.m.adapter-beregnungswerk tr[data-bw-inline-panel="1"] > .MuiTableCell-root,
-.adapter-beregnungswerk tr[data-bw-inline-panel="1"] > .MuiTableCell-root,
-.m.adapter-beregnungswerk tr.bw-ventil-inline-panel-row > .MuiTableCell-root,
-.adapter-beregnungswerk tr.bw-ventil-inline-panel-row > .MuiTableCell-root,
+.m.adapter-smart-watering .bw-ventil-inline-panel-cell,
+.adapter-smart-watering .bw-ventil-inline-panel-cell,
+.m.adapter-smart-watering tr[data-bw-inline-panel="1"] > .MuiTableCell-root,
+.adapter-smart-watering tr[data-bw-inline-panel="1"] > .MuiTableCell-root,
+.m.adapter-smart-watering tr.bw-ventil-inline-panel-row > .MuiTableCell-root,
+.adapter-smart-watering tr.bw-ventil-inline-panel-row > .MuiTableCell-root,
 tr[data-bw-inline-panel="1"] > .MuiTableCell-root,
 td.bw-ventil-inline-panel-cell {
 	padding: 4px 14px 14px !important;
@@ -1456,8 +1456,8 @@ td.bw-ventil-inline-panel-cell {
 	background-color: #d8f3dc !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel,
-.adapter-beregnungswerk .bw-ventil-inline-panel,
+.m.adapter-smart-watering .bw-ventil-inline-panel,
+.adapter-smart-watering .bw-ventil-inline-panel,
 .bw-ventil-inline-panel:not([style*="background: transparent"]) {
 	max-width: none;
 	margin: 0;
@@ -1469,8 +1469,8 @@ td.bw-ventil-inline-panel-cell {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-header-inline,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-header-inline,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-header-inline,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-header-inline,
 .bw-ventil-inline-panel .bw-vip-header-inline {
 	text-align: left !important;
 	margin: 0 !important;
@@ -1490,8 +1490,8 @@ td.bw-ventil-inline-panel-cell {
 	margin-top: 0 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-header-inline .bw-vip-title,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-header-inline .bw-vip-title,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-header-inline .bw-vip-title,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-header-inline .bw-vip-title,
 .bw-ventil-inline-panel .bw-vip-header-inline .bw-vip-title {
 	margin: 0 !important;
 	font-size: 16px !important;
@@ -1501,24 +1501,24 @@ td.bw-ventil-inline-panel-cell {
 	letter-spacing: -0.01em !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-header,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-header,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-header,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-header,
 .bw-ventil-inline-panel .bw-vip-header {
 	border-bottom: 1px solid rgba(45, 106, 79, 0.22) !important;
 	margin-bottom: 12px;
 	padding-bottom: 8px;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-groups,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-groups,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-groups,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-groups,
 .bw-ventil-inline-panel .bw-vip-groups {
 	gap: 0;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-card,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-card,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-card,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-card,
 .bw-ventil-inline-panel .bw-vip-group,
 .bw-ventil-inline-panel .bw-vip-obj-card {
 	background: transparent !important;
@@ -1529,8 +1529,8 @@ td.bw-ventil-inline-panel-cell {
 	border-bottom: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row,
 .bw-ventil-inline-panel .bw-vip-top-row {
 	display: grid !important;
 	grid-template-columns: minmax(160px, auto) minmax(0, 1fr) !important;
@@ -1541,8 +1541,8 @@ td.bw-ventil-inline-panel-cell {
 	border-bottom: 1px solid rgba(45, 106, 79, 0.18) !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row-inline-3,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row-inline-3,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row-inline-3,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row-inline-3,
 .bw-ventil-inline-panel .bw-vip-top-row-inline-3 {
 	grid-template-columns: minmax(0, max-content) minmax(0, 1fr) minmax(0, 1fr) !important;
 	grid-template-rows: auto auto !important;
@@ -1605,8 +1605,8 @@ td.bw-ventil-inline-panel-cell {
 	grid-row: 2 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-col-head,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-col-head,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-col-head,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-col-head,
 .bw-ventil-inline-panel .bw-vip-col-head {
 	font-size: 13px !important;
 	font-weight: 700 !important;
@@ -1624,24 +1624,24 @@ td.bw-ventil-inline-panel-cell {
 	white-space: nowrap !important;
 }
 
-.m.adapter-beregnungswerk .bw-vip-subgroup-meta,
-.adapter-beregnungswerk .bw-vip-subgroup-meta,
+.m.adapter-smart-watering .bw-vip-subgroup-meta,
+.adapter-smart-watering .bw-vip-subgroup-meta,
 .bw-ventil-inline-panel .bw-vip-subgroup-meta {
 	font-weight: 400 !important;
 	font-style: italic !important;
 	color: #9e9e9e !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-label .bw-vip-subgroup-meta,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-label .bw-vip-subgroup-meta,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-label .bw-vip-subgroup-meta,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-label .bw-vip-subgroup-meta,
 .bw-ventil-inline-panel .bw-vip-label .bw-vip-subgroup-meta {
 	font-weight: 400 !important;
 	font-style: italic !important;
 	color: #9e9e9e !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-col-head .bw-vip-subgroup-meta,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-col-head .bw-vip-subgroup-meta,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-col-head .bw-vip-subgroup-meta,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-col-head .bw-vip-subgroup-meta,
 .bw-ventil-inline-panel .bw-vip-col-head .bw-vip-subgroup-meta {
 	font-weight: 400 !important;
 	font-style: italic !important;
@@ -1731,8 +1731,8 @@ td.bw-ventil-inline-panel-cell {
 	min-width: 0 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-stack,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-stack {
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-stack,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-stack {
 	display: flex !important;
 	flex-direction: column !important;
 }
@@ -1841,23 +1841,23 @@ td.bw-ventil-inline-panel-cell {
 	border-bottom: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row > .bw-vip-group,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row > .bw-vip-group,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row > .bw-vip-group,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row > .bw-vip-group,
 .bw-ventil-inline-panel .bw-vip-top-row > .bw-vip-group {
 	border-bottom: none !important;
 	padding: 0 !important;
 	margin: 0 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row:not(.bw-vip-top-row-inline-3) > .bw-vip-group-water,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-top-row:not(.bw-vip-top-row-inline-3) > .bw-vip-group-water,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row:not(.bw-vip-top-row-inline-3) > .bw-vip-group-water,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-top-row:not(.bw-vip-top-row-inline-3) > .bw-vip-group-water,
 .bw-ventil-inline-panel .bw-vip-top-row:not(.bw-vip-top-row-inline-3) > .bw-vip-group-water {
 	padding-right: 10px !important;
 	border-right: 1px solid rgba(45, 106, 79, 0.2) !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-objects,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-objects,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-objects,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-objects,
 .bw-ventil-inline-panel .bw-vip-group-objects {
 	border-bottom: none !important;
 	padding-bottom: 0 !important;
@@ -1865,8 +1865,8 @@ td.bw-ventil-inline-panel-cell {
 	width: 100% !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-object-cols,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-object-cols,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-object-cols,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-object-cols,
 .bw-ventil-inline-panel .bw-vip-object-cols {
 	display: grid !important;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
@@ -1876,8 +1876,8 @@ td.bw-ventil-inline-panel-cell {
 	width: 100% !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-card,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-card,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-card,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-card,
 .bw-ventil-inline-panel .bw-vip-obj-card {
 	padding: 0 12px 0 0 !important;
 	border-bottom: none !important;
@@ -1885,21 +1885,21 @@ td.bw-ventil-inline-panel-cell {
 	width: 100% !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-card + .bw-vip-obj-card,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-obj-card + .bw-vip-obj-card,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-card + .bw-vip-obj-card,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-card + .bw-vip-obj-card,
 .bw-ventil-inline-panel .bw-vip-obj-card + .bw-vip-obj-card {
 	padding: 0 0 0 16px !important;
 	border-left: 1px solid rgba(45, 106, 79, 0.2) !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-water,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-vergleich,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-feucht,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-temp,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-water,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-vergleich,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-feucht,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-temp,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-water,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-vergleich,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-feucht,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-temp,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-water,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-vergleich,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-feucht,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-temp,
 .bw-ventil-inline-panel .bw-vip-group-water,
 .bw-ventil-inline-panel .bw-vip-group-vergleich,
 .bw-ventil-inline-panel .bw-vip-group-feucht,
@@ -1909,15 +1909,15 @@ td.bw-ventil-inline-panel-cell {
 	background: transparent !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-compare-box,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-compare-box,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-compare-box,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-compare-box,
 .bw-ventil-inline-panel .bw-vip-compare-box {
 	background: rgba(255, 255, 255, 0.5) !important;
 	border: 1px solid rgba(45, 106, 79, 0.18) !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-actions.bw-vip-actions-inline-vergleich,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-actions.bw-vip-actions-inline-vergleich,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-actions.bw-vip-actions-inline-vergleich,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-actions.bw-vip-actions-inline-vergleich,
 .bw-ventil-inline-panel .bw-vip-actions.bw-vip-actions-inline-vergleich {
 	flex: 0 0 auto !important;
 	margin: 0 !important;
@@ -1929,8 +1929,8 @@ td.bw-ventil-inline-panel-cell {
 	gap: 12px !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close,
 .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close {
 	padding: 12px 32px !important;
 	font-size: 16px !important;
@@ -1945,8 +1945,8 @@ td.bw-ventil-inline-panel-cell {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close:hover,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close:hover,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close:hover,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close:hover,
 .bw-ventil-inline-panel .bw-vip-apply.bw-vip-close:hover {
 	background: #95d5b2 !important;
 	background-color: #95d5b2 !important;
@@ -1956,8 +1956,8 @@ td.bw-ventil-inline-panel-cell {
 }
 
 /* Inline-Panel: Eingaben wie Tab1-Tabelle (16px, Unterstrich, 40px-Picker) */
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-label,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-label,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-label,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-label,
 .bw-ventil-inline-panel .bw-vip-label {
 	font-size: 12px !important;
 	font-weight: 600 !important;
@@ -1965,15 +1965,15 @@ td.bw-ventil-inline-panel-cell {
 	margin: 0 0 2px !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-field,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-field,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-field,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-field,
 .bw-ventil-inline-panel .bw-vip-field {
 	gap: 2px !important;
 	margin-bottom: 0 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-oid,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-oid,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-oid,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-oid,
 .bw-ventil-inline-panel .bw-vip-oid {
 	font-size: 16px !important;
 	padding: 4px 0 5px !important;
@@ -1986,16 +1986,16 @@ td.bw-ventil-inline-panel-cell {
 	line-height: 1.5 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-oid:focus,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-oid:focus,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-oid:focus,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-oid:focus,
 .bw-ventil-inline-panel .bw-vip-oid:focus {
 	border-bottom-color: var(--bw-green-mid, #40916c) !important;
 	outline: none !important;
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-num,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-num,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-num,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-num,
 .bw-ventil-inline-panel .bw-vip-input-num {
 	box-sizing: border-box !important;
 	flex: 0 0 56px !important;
@@ -2017,8 +2017,8 @@ td.bw-ventil-inline-panel-cell {
 	text-align: center !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-num:focus,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-num:focus,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-num:focus,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-num:focus,
 .bw-ventil-inline-panel .bw-vip-input-num:focus {
 	border-color: rgba(45, 106, 79, 0.4) !important;
 	background: #95d5b2 !important;
@@ -2027,22 +2027,22 @@ td.bw-ventil-inline-panel-cell {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-with-unit,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-with-unit,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-with-unit,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-with-unit,
 .bw-ventil-inline-panel .bw-vip-input-with-unit {
 	align-items: center !important;
 	gap: 8px !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-unit,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-input-unit,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-unit,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-input-unit,
 .bw-ventil-inline-panel .bw-vip-input-unit {
 	font-size: 16px !important;
 	color: #616161 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-oid-wrap,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-oid-wrap,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-oid-wrap,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-oid-wrap,
 .bw-ventil-inline-panel .bw-vip-oid-wrap {
 	display: flex !important;
 	flex-wrap: nowrap !important;
@@ -2051,8 +2051,8 @@ td.bw-ventil-inline-panel-cell {
 	max-width: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-picker,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-picker,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-picker,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-picker,
 .bw-ventil-inline-panel .bw-vip-picker {
 	width: 40px !important;
 	height: 40px !important;
@@ -2070,8 +2070,8 @@ td.bw-ventil-inline-panel-cell {
 	line-height: 1 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-picker:hover,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-picker:hover,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-picker:hover,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-picker:hover,
 .bw-ventil-inline-panel .bw-vip-picker:hover {
 	background: #95d5b2 !important;
 	background-color: #95d5b2 !important;
@@ -2079,31 +2079,31 @@ td.bw-ventil-inline-panel-cell {
 	box-shadow: none !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-check,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-radio,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-check,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-radio,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-check,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-radio,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-check,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-radio,
 .bw-ventil-inline-panel .bw-vip-check,
 .bw-ventil-inline-panel .bw-vip-radio {
 	font-size: 16px !important;
 	color: #212121 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-compare-box,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-compare-box,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-compare-box,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-compare-box,
 .bw-ventil-inline-panel .bw-vip-compare-box {
 	padding: 8px 10px !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-title,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-title,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-title,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-title,
 .bw-ventil-inline-panel .bw-vip-group-title {
 	font-size: 12px !important;
 	margin: 0 0 6px !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-subgroup-title,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-subgroup-title,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-subgroup-title,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-subgroup-title,
 .bw-ventil-inline-panel .bw-vip-subgroup-title {
 	font-size: 12px !important;
 	margin: 0 0 6px !important;
@@ -2111,23 +2111,23 @@ td.bw-ventil-inline-panel-cell {
 	color: #424242 !important;
 }
 
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-schwelle-hint,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-schwelle-hint,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-schwelle-hint,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-schwelle-hint,
 .bw-ventil-inline-panel .bw-vip-schwelle-hint {
 	font-size: 12px !important;
 	margin: 0 0 6px !important;
 	line-height: 1.4 !important;
 }
 
-.m.adapter-beregnungswerk .bw-vip-header,
-.adapter-beregnungswerk .bw-vip-header {
+.m.adapter-smart-watering .bw-vip-header,
+.adapter-smart-watering .bw-vip-header {
 	margin-bottom: 14px;
 	border-bottom: 1px solid #e8ede9;
 	padding-bottom: 10px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-title,
-.adapter-beregnungswerk .bw-vip-title {
+.m.adapter-smart-watering .bw-vip-title,
+.adapter-smart-watering .bw-vip-title {
 	margin: 0 0 4px;
 	font-size: 17px;
 	font-weight: 700;
@@ -2135,74 +2135,74 @@ td.bw-ventil-inline-panel-cell {
 	letter-spacing: -0.01em;
 }
 
-.m.adapter-beregnungswerk .bw-vip-subtitle,
-.adapter-beregnungswerk .bw-vip-subtitle {
+.m.adapter-smart-watering .bw-vip-subtitle,
+.adapter-smart-watering .bw-vip-subtitle {
 	margin: 0;
 	font-size: 12px;
 	color: #607d8b;
 	line-height: 1.4;
 }
 
-.m.adapter-beregnungswerk .bw-vip-section,
-.adapter-beregnungswerk .bw-vip-section {
+.m.adapter-smart-watering .bw-vip-section,
+.adapter-smart-watering .bw-vip-section {
 	margin-bottom: 14px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-modern,
-.adapter-beregnungswerk .bw-vip-modern {
+.m.adapter-smart-watering .bw-vip-modern,
+.adapter-smart-watering .bw-vip-modern {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-tab1-form,
-.adapter-beregnungswerk .bw-vip-tab1-form {
+.m.adapter-smart-watering .bw-vip-tab1-form,
+.adapter-smart-watering .bw-vip-tab1-form {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-water-cols,
-.adapter-beregnungswerk .bw-vip-water-cols {
+.m.adapter-smart-watering .bw-vip-water-cols,
+.adapter-smart-watering .bw-vip-water-cols {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 	gap: 4px 24px;
 	margin-bottom: 4px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-sensors-block,
-.adapter-beregnungswerk .bw-vip-sensors-block {
+.m.adapter-smart-watering .bw-vip-sensors-block,
+.adapter-smart-watering .bw-vip-sensors-block {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 	margin-bottom: 4px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-schwelle-hint,
-.adapter-beregnungswerk .bw-vip-schwelle-hint {
+.m.adapter-smart-watering .bw-vip-schwelle-hint,
+.adapter-smart-watering .bw-vip-schwelle-hint {
 	margin: 10px 0 8px;
 	font-size: 12px;
 	color: #757575;
 	line-height: 1.45;
 }
 
-.m.adapter-beregnungswerk .bw-vip-schwellen-stack,
-.adapter-beregnungswerk .bw-vip-schwellen-stack {
+.m.adapter-smart-watering .bw-vip-schwellen-stack,
+.adapter-smart-watering .bw-vip-schwellen-stack {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-row-label,
-.adapter-beregnungswerk .bw-vip-row-label {
+.m.adapter-smart-watering .bw-vip-row-label,
+.adapter-smart-watering .bw-vip-row-label {
 	flex: 0 0 220px;
 	font-size: 13px;
 	color: #424242;
 	font-weight: 400;
 }
 
-.m.adapter-beregnungswerk .bw-vip-row-control,
-.adapter-beregnungswerk .bw-vip-row-control {
+.m.adapter-smart-watering .bw-vip-row-control,
+.adapter-smart-watering .bw-vip-row-control {
 	flex: 1 1 200px;
 	display: flex;
 	align-items: center;
@@ -2210,127 +2210,127 @@ td.bw-ventil-inline-panel-cell {
 	min-width: 0;
 }
 
-.m.adapter-beregnungswerk .bw-vip-row-oid .bw-vip-row-control,
-.adapter-beregnungswerk .bw-vip-row-oid .bw-vip-row-control {
+.m.adapter-smart-watering .bw-vip-row-oid .bw-vip-row-control,
+.adapter-smart-watering .bw-vip-row-oid .bw-vip-row-control {
 	flex: 1 1 280px;
 	max-width: 480px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-input-with-unit,
-.adapter-beregnungswerk .bw-vip-input-with-unit {
+.m.adapter-smart-watering .bw-vip-input-with-unit,
+.adapter-smart-watering .bw-vip-input-with-unit {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	flex: 0 1 auto;
 }
 
-.m.adapter-beregnungswerk .bw-vip-input-unit,
-.adapter-beregnungswerk .bw-vip-input-unit {
+.m.adapter-smart-watering .bw-vip-input-unit,
+.adapter-smart-watering .bw-vip-input-unit {
 	font-size: 13px;
 	color: #616161;
 	white-space: nowrap;
 }
 
-.m.adapter-beregnungswerk .bw-vip-bool-state,
-.adapter-beregnungswerk .bw-vip-bool-state {
+.m.adapter-smart-watering .bw-vip-bool-state,
+.adapter-smart-watering .bw-vip-bool-state {
 	font-size: 13px;
 	color: #424242;
 	font-weight: 500;
 	text-transform: uppercase;
 }
 
-.m.adapter-beregnungswerk .bw-vip-groups,
-.adapter-beregnungswerk .bw-vip-groups {
+.m.adapter-smart-watering .bw-vip-groups,
+.adapter-smart-watering .bw-vip-groups {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-group,
-.adapter-beregnungswerk .bw-vip-group {
+.m.adapter-smart-watering .bw-vip-group,
+.adapter-smart-watering .bw-vip-group {
 	background: rgba(255, 255, 255, 0.72);
 	border: 1px solid rgba(45, 106, 79, 0.35);
 	border-radius: 8px;
 	padding: 12px 14px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-group-water,
-.adapter-beregnungswerk .bw-vip-group-water {
+.m.adapter-smart-watering .bw-vip-group-water,
+.adapter-smart-watering .bw-vip-group-water {
 	border-left: 4px solid #40916c;
 }
 
-.m.adapter-beregnungswerk .bw-vip-group-threshold,
-.adapter-beregnungswerk .bw-vip-group-threshold {
+.m.adapter-smart-watering .bw-vip-group-threshold,
+.adapter-smart-watering .bw-vip-group-threshold {
 	border-left: 4px solid #2d6a4f;
 }
 
-.m.adapter-beregnungswerk .bw-vip-group-sensors,
-.adapter-beregnungswerk .bw-vip-group-sensors {
+.m.adapter-smart-watering .bw-vip-group-sensors,
+.adapter-smart-watering .bw-vip-group-sensors {
 	border-left: 4px solid #4dd0e1;
 }
 
-.m.adapter-beregnungswerk .bw-vip-groups-top,
-.adapter-beregnungswerk .bw-vip-groups-top {
+.m.adapter-smart-watering .bw-vip-groups-top,
+.adapter-smart-watering .bw-vip-groups-top {
 	display: grid;
 	grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.2fr);
 	gap: 14px;
 	margin-bottom: 14px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-sensor-stack,
-.adapter-beregnungswerk .bw-vip-sensor-stack {
+.m.adapter-smart-watering .bw-vip-sensor-stack,
+.adapter-smart-watering .bw-vip-sensor-stack {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-threshold-cols,
-.adapter-beregnungswerk .bw-vip-threshold-cols {
+.m.adapter-smart-watering .bw-vip-threshold-cols,
+.adapter-smart-watering .bw-vip-threshold-cols {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 	gap: 12px;
 	margin-top: 10px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-subgrid,
-.adapter-beregnungswerk .bw-vip-subgrid {
+.m.adapter-smart-watering .bw-vip-subgrid,
+.adapter-smart-watering .bw-vip-subgrid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 10px 12px;
 	align-items: end;
 }
 
-.m.adapter-beregnungswerk .bw-vip-vergleich-host,
-.adapter-beregnungswerk .bw-vip-vergleich-host {
+.m.adapter-smart-watering .bw-vip-vergleich-host,
+.adapter-smart-watering .bw-vip-vergleich-host {
 	margin-bottom: 4px;
 }
 
 @media (max-width: 720px) {
-	.m.adapter-beregnungswerk .bw-vip-groups-top,
-	.adapter-beregnungswerk .bw-vip-groups-top {
+	.m.adapter-smart-watering .bw-vip-groups-top,
+	.adapter-smart-watering .bw-vip-groups-top {
 		grid-template-columns: 1fr;
 	}
 
-	.m.adapter-beregnungswerk .bw-vip-subgrid,
-	.adapter-beregnungswerk .bw-vip-subgrid {
+	.m.adapter-smart-watering .bw-vip-subgrid,
+	.adapter-smart-watering .bw-vip-subgrid {
 		grid-template-columns: 1fr;
 	}
 }
 
-.m.adapter-beregnungswerk .bw-vip-group-feucht,
-.adapter-beregnungswerk .bw-vip-group-feucht {
+.m.adapter-smart-watering .bw-vip-group-feucht,
+.adapter-smart-watering .bw-vip-group-feucht {
 	border-top: 3px solid #4dd0e1;
 	background: rgba(255, 255, 255, 0.85);
 }
 
-.m.adapter-beregnungswerk .bw-vip-group-temp,
-.adapter-beregnungswerk .bw-vip-group-temp {
+.m.adapter-smart-watering .bw-vip-group-temp,
+.adapter-smart-watering .bw-vip-group-temp {
 	border-top: 3px solid #ff9800;
 	background: rgba(255, 255, 255, 0.85);
 }
 
-.m.adapter-beregnungswerk .bw-vip-group-title,
-.adapter-beregnungswerk .bw-vip-group-title {
+.m.adapter-smart-watering .bw-vip-group-title,
+.adapter-smart-watering .bw-vip-group-title {
 	margin: 0 0 10px;
 	font-size: 14px;
 	font-weight: 700;
@@ -2339,72 +2339,72 @@ td.bw-ventil-inline-panel-cell {
 	letter-spacing: 0.03em;
 }
 
-.m.adapter-beregnungswerk .bw-vip-subgroup-title,
-.adapter-beregnungswerk .bw-vip-subgroup-title {
+.m.adapter-smart-watering .bw-vip-subgroup-title,
+.adapter-smart-watering .bw-vip-subgroup-title {
 	margin: 0 0 10px;
 	font-size: 13px;
 	font-weight: 700;
 	color: #37474f;
 }
 
-.m.adapter-beregnungswerk .bw-vip-subgroup-title .bw-vip-subgroup-meta,
-.adapter-beregnungswerk .bw-vip-subgroup-title .bw-vip-subgroup-meta,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-subgroup-title .bw-vip-subgroup-meta,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-subgroup-title .bw-vip-subgroup-meta,
+.m.adapter-smart-watering .bw-vip-subgroup-title .bw-vip-subgroup-meta,
+.adapter-smart-watering .bw-vip-subgroup-title .bw-vip-subgroup-meta,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-subgroup-title .bw-vip-subgroup-meta,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-subgroup-title .bw-vip-subgroup-meta,
 .bw-ventil-inline-panel .bw-vip-subgroup-title .bw-vip-subgroup-meta,
-.m.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-title .bw-vip-subgroup-meta,
-.adapter-beregnungswerk .bw-ventil-inline-panel .bw-vip-group-title .bw-vip-subgroup-meta,
+.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-title .bw-vip-subgroup-meta,
+.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-group-title .bw-vip-subgroup-meta,
 .bw-ventil-inline-panel .bw-vip-group-title .bw-vip-subgroup-meta {
 	font-weight: 400;
 	font-style: italic;
 	color: #9e9e9e;
 }
 
-.m.adapter-beregnungswerk .bw-vip-grid-2,
-.adapter-beregnungswerk .bw-vip-grid-2 {
+.m.adapter-smart-watering .bw-vip-grid-2,
+.adapter-smart-watering .bw-vip-grid-2 {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 	gap: 10px 16px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-cols,
-.adapter-beregnungswerk .bw-vip-cols {
+.m.adapter-smart-watering .bw-vip-cols,
+.adapter-smart-watering .bw-vip-cols {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 	gap: 12px;
 	margin-top: 12px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-field,
-.adapter-beregnungswerk .bw-vip-field {
+.m.adapter-smart-watering .bw-vip-field,
+.adapter-smart-watering .bw-vip-field {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 	margin-bottom: 8px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-field-oid .bw-vip-oid-wrap,
-.adapter-beregnungswerk .bw-vip-field-oid .bw-vip-oid-wrap {
+.m.adapter-smart-watering .bw-vip-field-oid .bw-vip-oid-wrap,
+.adapter-smart-watering .bw-vip-field-oid .bw-vip-oid-wrap {
 	max-width: none;
 }
 
-.m.adapter-beregnungswerk .bw-vip-label,
-.adapter-beregnungswerk .bw-vip-label {
+.m.adapter-smart-watering .bw-vip-label,
+.adapter-smart-watering .bw-vip-label {
 	font-size: 12px;
 	font-weight: 600;
 	color: #546e7a;
 }
 
-.m.adapter-beregnungswerk .bw-vip-help-text,
-.adapter-beregnungswerk .bw-vip-help-text {
+.m.adapter-smart-watering .bw-vip-help-text,
+.adapter-smart-watering .bw-vip-help-text {
 	margin: 0 0 10px;
 	font-size: 12px;
 	color: #616161;
 	line-height: 1.45;
 }
 
-.m.adapter-beregnungswerk .bw-vip-compare-box,
-.adapter-beregnungswerk .bw-vip-compare-box {
+.m.adapter-smart-watering .bw-vip-compare-box,
+.adapter-smart-watering .bw-vip-compare-box {
 	background: rgba(216, 243, 220, 0.55);
 	border: 1px solid rgba(64, 145, 108, 0.4);
 	border-radius: 6px;
@@ -2412,8 +2412,8 @@ td.bw-ventil-inline-panel-cell {
 	margin-bottom: 4px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-compare-title,
-.adapter-beregnungswerk .bw-vip-compare-title {
+.m.adapter-smart-watering .bw-vip-compare-title,
+.adapter-smart-watering .bw-vip-compare-title {
 	display: block;
 	font-size: 12px;
 	font-weight: 700;
@@ -2421,38 +2421,38 @@ td.bw-ventil-inline-panel-cell {
 	margin-bottom: 8px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-compare-radios,
-.adapter-beregnungswerk .bw-vip-compare-radios {
+.m.adapter-smart-watering .bw-vip-compare-radios,
+.adapter-smart-watering .bw-vip-compare-radios {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 28px;
 	align-items: flex-start;
 }
 
-.m.adapter-beregnungswerk .bw-vip-radio-text,
-.adapter-beregnungswerk .bw-vip-radio-text,
+.m.adapter-smart-watering .bw-vip-radio-text,
+.adapter-smart-watering .bw-vip-radio-text,
 .bw-ventil-inline-panel .bw-vip-radio-text {
 	line-height: 1.35;
 }
 
-.m.adapter-beregnungswerk .bw-vip-section h4,
-.adapter-beregnungswerk .bw-vip-section h4 {
+.m.adapter-smart-watering .bw-vip-section h4,
+.adapter-smart-watering .bw-vip-section h4 {
 	margin: 0 0 8px;
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--bw-green, #2d6a4f);
 }
 
-.m.adapter-beregnungswerk .bw-vip-help,
-.adapter-beregnungswerk .bw-vip-help {
+.m.adapter-smart-watering .bw-vip-help,
+.adapter-smart-watering .bw-vip-help {
 	margin: 0 0 8px;
 	font-size: 12px;
 	color: #757575;
 	line-height: 1.4;
 }
 
-.m.adapter-beregnungswerk .bw-vip-row,
-.adapter-beregnungswerk .bw-vip-row {
+.m.adapter-smart-watering .bw-vip-row,
+.adapter-smart-watering .bw-vip-row {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -2460,15 +2460,15 @@ td.bw-ventil-inline-panel-cell {
 	margin-bottom: 8px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-row > label,
-.adapter-beregnungswerk .bw-vip-row > label {
+.m.adapter-smart-watering .bw-vip-row > label,
+.adapter-smart-watering .bw-vip-row > label {
 	flex: 0 0 220px;
 	font-size: 13px;
 	color: #424242;
 }
 
-.m.adapter-beregnungswerk .bw-vip-input,
-.adapter-beregnungswerk .bw-vip-input {
+.m.adapter-smart-watering .bw-vip-input,
+.adapter-smart-watering .bw-vip-input {
 	flex: 1 1 auto;
 	min-width: 0;
 	max-width: none;
@@ -2481,8 +2481,8 @@ td.bw-ventil-inline-panel-cell {
 	background: #fff;
 }
 
-.m.adapter-beregnungswerk .bw-vip-oid-wrap,
-.adapter-beregnungswerk .bw-vip-oid-wrap {
+.m.adapter-smart-watering .bw-vip-oid-wrap,
+.adapter-smart-watering .bw-vip-oid-wrap {
 	display: flex;
 	flex: 1 1 280px;
 	align-items: center;
@@ -2490,14 +2490,14 @@ td.bw-ventil-inline-panel-cell {
 	max-width: 420px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-oid,
-.adapter-beregnungswerk .bw-vip-oid {
+.m.adapter-smart-watering .bw-vip-oid,
+.adapter-smart-watering .bw-vip-oid {
 	flex: 1 1 auto;
 	max-width: none;
 }
 
-.m.adapter-beregnungswerk .bw-vip-picker,
-.adapter-beregnungswerk .bw-vip-picker {
+.m.adapter-smart-watering .bw-vip-picker,
+.adapter-smart-watering .bw-vip-picker {
 	flex: 0 0 36px;
 	height: 34px;
 	border: 1px solid #bdbdbd;
@@ -2509,13 +2509,13 @@ td.bw-ventil-inline-panel-cell {
 	padding: 0;
 }
 
-.m.adapter-beregnungswerk .bw-vip-picker:hover,
-.adapter-beregnungswerk .bw-vip-picker:hover {
+.m.adapter-smart-watering .bw-vip-picker:hover,
+.adapter-smart-watering .bw-vip-picker:hover {
 	background: #e8e8e8;
 }
 
-.m.adapter-beregnungswerk .bw-vip-hint,
-.adapter-beregnungswerk .bw-vip-hint {
+.m.adapter-smart-watering .bw-vip-hint,
+.adapter-smart-watering .bw-vip-hint {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -2529,13 +2529,13 @@ td.bw-ventil-inline-panel-cell {
 	margin-left: 4px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-vergleich,
-.adapter-beregnungswerk .bw-vip-vergleich {
+.m.adapter-smart-watering .bw-vip-vergleich,
+.adapter-smart-watering .bw-vip-vergleich {
 	gap: 16px;
 }
 
-.m.adapter-beregnungswerk .bw-vip-radio,
-.adapter-beregnungswerk .bw-vip-radio {
+.m.adapter-smart-watering .bw-vip-radio,
+.adapter-smart-watering .bw-vip-radio {
 	display: inline-flex;
 	align-items: flex-start;
 	gap: 6px;
@@ -2543,8 +2543,8 @@ td.bw-ventil-inline-panel-cell {
 	cursor: pointer;
 }
 
-.m.adapter-beregnungswerk .bw-vip-check,
-.adapter-beregnungswerk .bw-vip-check {
+.m.adapter-smart-watering .bw-vip-check,
+.adapter-smart-watering .bw-vip-check {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -2554,8 +2554,8 @@ td.bw-ventil-inline-panel-cell {
 	color: #424242;
 }
 
-.m.adapter-beregnungswerk .bw-vip-actions,
-.adapter-beregnungswerk .bw-vip-actions {
+.m.adapter-smart-watering .bw-vip-actions,
+.adapter-smart-watering .bw-vip-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -2565,8 +2565,8 @@ td.bw-ventil-inline-panel-cell {
 	border-top: 1px solid #e0e0e0;
 }
 
-.m.adapter-beregnungswerk .bw-vip-apply,
-.adapter-beregnungswerk .bw-vip-apply {
+.m.adapter-smart-watering .bw-vip-apply,
+.adapter-smart-watering .bw-vip-apply {
 	padding: 8px 20px;
 	border: none;
 	border-radius: 6px;
@@ -2577,37 +2577,37 @@ td.bw-ventil-inline-panel-cell {
 	cursor: pointer;
 }
 
-.m.adapter-beregnungswerk .bw-vip-apply:hover,
-.adapter-beregnungswerk .bw-vip-apply:hover {
+.m.adapter-smart-watering .bw-vip-apply:hover,
+.adapter-smart-watering .bw-vip-apply:hover {
 	background: var(--bw-green-dark, #1b4332);
 }
 
-.m.adapter-beregnungswerk .bw-vip-save-hint,
-.adapter-beregnungswerk .bw-vip-save-hint {
+.m.adapter-smart-watering .bw-vip-save-hint,
+.adapter-smart-watering .bw-vip-save-hint {
 	font-size: 12px;
 	color: #757575;
 }
 
-.m.adapter-beregnungswerk .bw-vip-apply-status,
-.adapter-beregnungswerk .bw-vip-apply-status {
+.m.adapter-smart-watering .bw-vip-apply-status,
+.adapter-smart-watering .bw-vip-apply-status {
 	font-size: 13px;
 	color: var(--bw-green, #2d6a4f);
 	font-weight: 500;
 }
 
-.m.adapter-beregnungswerk .bw-vip-apply-status.bw-apply-ok,
-.adapter-beregnungswerk .bw-vip-apply-status.bw-apply-ok {
+.m.adapter-smart-watering .bw-vip-apply-status.bw-apply-ok,
+.adapter-smart-watering .bw-vip-apply-status.bw-apply-ok {
 	color: #2e7d32;
 }
 
-.m.adapter-beregnungswerk tr[data-bw-panel-open="1"],
-.adapter-beregnungswerk tr[data-bw-panel-open="1"] {
+.m.adapter-smart-watering tr[data-bw-panel-open="1"],
+.adapter-smart-watering tr[data-bw-panel-open="1"] {
 	outline: 2px solid var(--bw-green-mid, #40916c) !important;
 	outline-offset: -2px;
 }
 
-.m.adapter-beregnungswerk .bw-edit-btn-active,
-.adapter-beregnungswerk .bw-edit-btn-active {
+.m.adapter-smart-watering .bw-edit-btn-active,
+.adapter-smart-watering .bw-edit-btn-active {
 	background: #fff8e1 !important;
 	box-shadow: none !important;
 	border: 1px solid #ffca28 !important;
@@ -2615,21 +2615,21 @@ td.bw-ventil-inline-panel-cell {
 }
 
 /* ── Gemeinsames Layout alle Tabs (v129) ── */
-.m.adapter-beregnungswerk [data-bw-section-header="1"] .MuiTypography-root,
-.adapter-beregnungswerk [data-bw-section-header="1"] .MuiTypography-root {
+.m.adapter-smart-watering [data-bw-section-header="1"] .MuiTypography-root,
+.adapter-smart-watering [data-bw-section-header="1"] .MuiTypography-root {
 	color: var(--bw-green-dark) !important;
 	font-weight: 600 !important;
 	margin: 8px 0 4px !important;
 }
-.m.adapter-beregnungswerk [data-bw-info-banner="1"],
-.adapter-beregnungswerk [data-bw-info-banner="1"] {
+.m.adapter-smart-watering [data-bw-info-banner="1"],
+.adapter-smart-watering [data-bw-info-banner="1"] {
 	flex-basis: 100% !important;
 	max-width: 100% !important;
 	padding: 0 16px 12px !important;
 	margin-top: 0 !important;
 }
-.m.adapter-beregnungswerk [data-bw-info-banner="1"] .MuiTypography-root,
-.adapter-beregnungswerk [data-bw-info-banner="1"] .MuiTypography-root {
+.m.adapter-smart-watering [data-bw-info-banner="1"] .MuiTypography-root,
+.adapter-smart-watering [data-bw-info-banner="1"] .MuiTypography-root {
 	color: #444 !important;
 	font-size: 12px !important;
 	line-height: 1.45 !important;
@@ -2640,8 +2640,8 @@ td.bw-ventil-inline-panel-cell {
 	padding: 10px 14px !important;
 	margin: 0 !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(3),
-.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(3) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(3),
+.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(3) {
 	width: 52px !important;
 	min-width: 52px !important;
 	max-width: 52px !important;
@@ -2649,20 +2649,20 @@ td.bw-ventil-inline-panel-cell {
 	padding-left: 5px !important;
 	padding-right: 5px !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4),
-.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4),
+.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(4) {
 	width: 18% !important;
 	min-width: 120px !important;
 	text-align: left !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5),
-.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5),
+.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:nth-child(5) {
 	width: auto !important;
 	min-width: 0 !important;
 	text-align: left !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child,
-.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child,
+.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableBody-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	width: auto !important;
 	min-width: 56px !important;
 	max-width: none !important;
@@ -2677,19 +2677,19 @@ td.bw-ventil-inline-panel-cell {
 	padding-left: 6px !important;
 	white-space: nowrap !important;
 }
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child,
-.adapter-beregnungswerk .MuiTable-root[data-bw-services-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
+.m.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child,
+.adapter-smart-watering .MuiTable-root[data-bw-services-table="1"] .MuiTableHead-root .MuiTableRow-root .MuiTableCell-root:last-child {
 	width: auto !important;
 	min-width: 56px !important;
 	max-width: none !important;
 	text-align: right !important;
 }
-.m.adapter-beregnungswerk .MuiTabPanel-root .MuiGrid-container,
-.adapter-beregnungswerk .MuiTabPanel-root .MuiGrid-container {
+.m.adapter-smart-watering .MuiTabPanel-root .MuiGrid-container,
+.adapter-smart-watering .MuiTabPanel-root .MuiGrid-container {
 	padding-top: 4px !important;
 }
-.m.adapter-beregnungswerk .MuiTabPanel-root .MuiGrid-item,
-.adapter-beregnungswerk .MuiTabPanel-root .MuiGrid-item {
+.m.adapter-smart-watering .MuiTabPanel-root .MuiGrid-item,
+.adapter-smart-watering .MuiTabPanel-root .MuiGrid-item {
 	padding-top: 4px !important;
 	padding-bottom: 4px !important;
 }
@@ -2698,8 +2698,8 @@ td.bw-ventil-inline-panel-cell {
  * FINAL OVERRIDES – Kippschalter-Ausrichtung Tab Ventilauswahl
  * ───────────────────────────────────────────────────────────── */
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"] {
 	display: flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -2712,12 +2712,12 @@ td.bw-ventil-inline-panel-cell {
 	vertical-align: middle !important;
 }
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-tab2-toggle-cell="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-astro-ein-cell="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-tab2-toggle-cell="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"],
-.adapter-beregnungswerk .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-astro-ein-cell="1"] {
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-tab2-toggle-cell="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-astro-ein-cell="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-tab2-toggle-cell="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-active-cell="1"],
+.adapter-smart-watering .MuiTable-root[data-bw-tab2-events-table="1"] .MuiTableBody-root .MuiTableRow-root > .MuiTableCell-root[data-bw-astro-ein-cell="1"] {
 	display: table-cell !important;
 	vertical-align: middle !important;
 	text-align: center !important;
@@ -2725,8 +2725,8 @@ td.bw-ventil-inline-panel-cell {
 	padding-bottom: 0 !important;
 }
 
-.adapter-beregnungswerk [data-bw-active-toggle="1"],
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"] {
+.adapter-smart-watering [data-bw-active-toggle="1"],
+.m.adapter-smart-watering [data-bw-active-toggle="1"] {
 	width: 52px !important;
 	height: 28px !important;
 	min-width: 52px !important;
@@ -2738,15 +2738,15 @@ td.bw-ventil-inline-panel-cell {
 	border-radius: 14px !important;
 }
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]),
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]) {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]),
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]) {
 	transform: scale(0.72) !important;
 	transform-origin: center !important;
 	padding: 1px !important;
 }
 
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]) svg,
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]) svg {
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]) svg,
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiCheckbox-root:not([data-bw-hidden-native="1"]) svg {
 	width: 18px !important;
 	height: 18px !important;
 	font-size: 18px !important;
@@ -2769,41 +2769,41 @@ overflow: hidden !important;
 }
 
 /* FLAT OVERRIDE – alle 3D-Buttons entfernt */
-.m.adapter-beregnungswerk [data-bw-show="1"],
-.m.adapter-beregnungswerk [data-bw-edit-btn="1"],
-.m.adapter-beregnungswerk [data-bw-floating-add="1"],
-.m.adapter-beregnungswerk [data-bw-dots-wrap="1"],
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"],
-.adapter-beregnungswerk [data-bw-show="1"],
-.adapter-beregnungswerk [data-bw-edit-btn="1"],
-.adapter-beregnungswerk [data-bw-floating-add="1"],
-.adapter-beregnungswerk [data-bw-dots-wrap="1"],
-.adapter-beregnungswerk [data-bw-active-toggle="1"] {
+.m.adapter-smart-watering [data-bw-show="1"],
+.m.adapter-smart-watering [data-bw-edit-btn="1"],
+.m.adapter-smart-watering [data-bw-floating-add="1"],
+.m.adapter-smart-watering [data-bw-dots-wrap="1"],
+.m.adapter-smart-watering [data-bw-active-toggle="1"],
+.adapter-smart-watering [data-bw-show="1"],
+.adapter-smart-watering [data-bw-edit-btn="1"],
+.adapter-smart-watering [data-bw-floating-add="1"],
+.adapter-smart-watering [data-bw-dots-wrap="1"],
+.adapter-smart-watering [data-bw-active-toggle="1"] {
 	box-shadow: none !important;
 	transform: none !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-show="1"]:not([data-bw-disabled="1"]):not([data-bw-active-toggle="1"][data-bw-active="1"]),
-.m.adapter-beregnungswerk [data-bw-edit-btn="1"],
-.m.adapter-beregnungswerk [data-bw-floating-add="1"],
-.adapter-beregnungswerk [data-bw-show="1"]:not([data-bw-disabled="1"]):not([data-bw-active-toggle="1"][data-bw-active="1"]),
-.adapter-beregnungswerk [data-bw-edit-btn="1"],
-.adapter-beregnungswerk [data-bw-floating-add="1"] {
+.m.adapter-smart-watering [data-bw-show="1"]:not([data-bw-disabled="1"]):not([data-bw-active-toggle="1"][data-bw-active="1"]),
+.m.adapter-smart-watering [data-bw-edit-btn="1"],
+.m.adapter-smart-watering [data-bw-floating-add="1"],
+.adapter-smart-watering [data-bw-show="1"]:not([data-bw-disabled="1"]):not([data-bw-active-toggle="1"][data-bw-active="1"]),
+.adapter-smart-watering [data-bw-edit-btn="1"],
+.adapter-smart-watering [data-bw-floating-add="1"] {
 	background: #ffffff !important;
 	background-color: #ffffff !important;
 	border: 1px solid #dddddd !important;
 }
 
 /* Tab1 „…“-Picker: Flat-Override darf hellgrau bleiben */
-.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"],
-.m.adapter-beregnungswerk .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"] {
+.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"],
+.m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"]:not([data-bw-tab2-events-table="1"]) [data-bw-dots-wrap="1"] {
 	background: #e8e8e8 !important;
 	background-color: #e8e8e8 !important;
 	border: 1px solid #dddddd !important;
 }
 
-.m.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"],
-.adapter-beregnungswerk [data-bw-active-toggle="1"][data-bw-active="1"] {
+.m.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"],
+.adapter-smart-watering [data-bw-active-toggle="1"][data-bw-active="1"] {
 	background: #1976d2 !important;
 	background-color: #1976d2 !important;
 	border: 1px solid #1976d2 !important;

@@ -1,6 +1,6 @@
 'use strict';
 
-/* Beregnungswerk – ioBroker Adapter (Datenpunkte unter beregnungswerk.0) */
+/* Beregnungswerk – ioBroker Adapter (Datenpunkte unter smart-watering.0) */
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -266,7 +266,7 @@ async function onMessage(obj) {
 function startAdapter(options) {
 	return (adapter = utils.adapter(
 		Object.assign({}, options, {
-			name: 'beregnungswerk',
+			name: 'smart-watering',
 			ready: main,
 			message: onMessage,
 			unload: callback => {
@@ -304,7 +304,7 @@ function readPackagedScript() {
 	if (!fs.existsSync(src)) {
 		throw new Error(`Paket-Skript fehlt: ${src}`);
 	}
-	const banner = `// Beregnungswerk – bereitgestellt durch ioBroker.beregnungswerk@${adapter.version}\n`;
+	const banner = `// Beregnungswerk – bereitgestellt durch ioBroker.smart-watering@${adapter.version}\n`;
 	let source = fs.readFileSync(src, 'utf8');
 	const instanz = String(adapter.namespace || '').trim();
 	if (!/^[A-Za-z0-9_-]+\.\d+$/.test(instanz)) {
@@ -313,17 +313,17 @@ function readPackagedScript() {
 	if (source.includes('/*__DP_BASE__*/')) {
 		source = source.replace(/const DP_BASE = \/\*__DP_BASE__\*\/ '[^']*';/, `const DP_BASE = '${instanz}';`);
 	} else {
-		source = source.replace(/const DP_BASE = 'beregnungswerk\.\d+';/, `const DP_BASE = '${instanz}';`);
+		source = source.replace(/const DP_BASE = 'smart-watering\.\d+';/, `const DP_BASE = '${instanz}';`);
 	}
 	const ersetzt = source.match(/const DP_BASE = '([^']*)';/);
 	if (source.includes('/*__DP_BASE__*/') || !ersetzt || ersetzt[1] !== instanz) {
 		throw new Error('DP_BASE im Skript wurde nicht ersetzt');
 	}
-	if (!source.includes('bereitgestellt durch ioBroker.beregnungswerk@')) {
+	if (!source.includes('bereitgestellt durch ioBroker.smart-watering@')) {
 		source = banner + source;
 	} else {
 		source = source.replace(
-			/^\/\/ Beregnungswerk – bereitgestellt durch ioBroker\.beregnungswerk@[^\n]*\n/,
+			/^\/\/ Beregnungswerk – bereitgestellt durch ioBroker\.smart-watering@[^\n]*\n/,
 			banner,
 		);
 	}
@@ -510,7 +510,7 @@ async function main() {
 		if (stats.created === 0 && stats.skipped === 0) {
 			adapter.log.error(
 				`KEINE Datenpunkte unter ${adapter.namespace} – ` +
-					'Log nach „State-Katalog FEHLER“ oder „beregnungswerk.0.“ suchen',
+					'Log nach „State-Katalog FEHLER“ oder „smart-watering.0.“ suchen',
 			);
 		}
 

@@ -4623,18 +4623,18 @@ vis.binds["vis-inventwo"] = {
 
 				if (dataNew.iImgClockShowBorder == true) {
 					clock += `<div class='vis-inventwo-clock-analog-part vis-inventwo-clock-analog-face-border'>
-							<img src='/vis/widgets/beregnungswerk/vis-inventwo/img/clock_analog/frame.png' style="filter: var(--clock-face-color-filter)"></div>`;
+							<img src='/vis/widgets/smart-watering/vis-inventwo/img/clock_analog/frame.png' style="filter: var(--clock-face-color-filter)"></div>`;
 				}
 				clock += `<div class='vis-inventwo-clock-analog-part vis-inventwo-clock-analog-face'>
-							<img src='/vis/widgets/beregnungswerk/vis-inventwo/img/clock_analog/` + dataNew.iImgClockFace + `.png' style="filter: var(--clock-face-color-filter)"></div>`;
+							<img src='/vis/widgets/smart-watering/vis-inventwo/img/clock_analog/` + dataNew.iImgClockFace + `.png' style="filter: var(--clock-face-color-filter)"></div>`;
 				clock += `<div class='vis-inventwo-clock-analog-part vis-inventwo-clock-analog-hand-hour'>
-							<img src='/vis/widgets/beregnungswerk/vis-inventwo/img/clock_analog/` + dataNew.iImgClockHands + `/std.png' style="filter: var(--clock-hands-color-filter)"></div>`;
+							<img src='/vis/widgets/smart-watering/vis-inventwo/img/clock_analog/` + dataNew.iImgClockHands + `/std.png' style="filter: var(--clock-hands-color-filter)"></div>`;
 				clock += `<div class='vis-inventwo-clock-analog-part vis-inventwo-clock-analog-hand-minute'>
-							<img src='/vis/widgets/beregnungswerk/vis-inventwo/img/clock_analog/` + dataNew.iImgClockHands + `/min.png' style="filter: var(--clock-hands-color-filter)"></div>`;
+							<img src='/vis/widgets/smart-watering/vis-inventwo/img/clock_analog/` + dataNew.iImgClockHands + `/min.png' style="filter: var(--clock-hands-color-filter)"></div>`;
 
 				if (dataNew.iClockShowSeconds == true) {
 					clock += `<div class='vis-inventwo-clock-analog-part vis-inventwo-clock-analog-hand-second'>
-							<img src='/vis/widgets/beregnungswerk/vis-inventwo/img/clock_analog/` + dataNew.iImgClockHands + `/sek.png' style="filter: var(--clock-hand-second-color-filter)"></div>`;
+							<img src='/vis/widgets/smart-watering/vis-inventwo/img/clock_analog/` + dataNew.iImgClockHands + `/sek.png' style="filter: var(--clock-hand-second-color-filter)"></div>`;
 				}
 				imgElement = `
 				<div class="vis-inventwo-clock-analog" style="width: ` + dataNew.iIconSize + `px;height: ` + dataNew.iIconSize + `px;">` + clock + `</div>
@@ -5855,16 +5855,16 @@ vis.binds["vis-inventwo"] = {
 			if (vis.states.attr(dataNew.oid + ".val") == vis.binds["vis-inventwo"].convertValue(dataNew.iValueTrue)) {
 				switchOnCol = dataNew.iSwitchColOnActive;
 				if (dataNew.iSwitchOrientation == "vertical") {
-					switchImg = "widgets/beregnungswerk/vis-inventwo/img/ToggleSwitch/switch-1-vert-on-" + dataNew.iSwitchColor + ".png";
+					switchImg = "widgets/smart-watering/vis-inventwo/img/ToggleSwitch/switch-1-vert-on-" + dataNew.iSwitchColor + ".png";
 				} else {
-					switchImg = "widgets/beregnungswerk/vis-inventwo/img/ToggleSwitch/switch-1-hor-on-" + dataNew.iSwitchColor + ".png";
+					switchImg = "widgets/smart-watering/vis-inventwo/img/ToggleSwitch/switch-1-hor-on-" + dataNew.iSwitchColor + ".png";
 				}
 			} else {
 				switchOffCol = dataNew.iSwitchColOffActive;
 				if (dataNew.iSwitchOrientation == "vertical") {
-					switchImg = "widgets/beregnungswerk/vis-inventwo/img/ToggleSwitch/switch-1-vert-off-" + dataNew.iSwitchColor + ".png";
+					switchImg = "widgets/smart-watering/vis-inventwo/img/ToggleSwitch/switch-1-vert-off-" + dataNew.iSwitchColor + ".png";
 				} else {
-					switchImg = "widgets/beregnungswerk/vis-inventwo/img/ToggleSwitch/switch-1-hor-off-" + dataNew.iSwitchColor + ".png";
+					switchImg = "widgets/smart-watering/vis-inventwo/img/ToggleSwitch/switch-1-hor-off-" + dataNew.iSwitchColor + ".png";
 				}
 			}
 

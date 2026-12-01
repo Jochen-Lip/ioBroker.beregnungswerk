@@ -1,6 +1,6 @@
 # Beregnungswerk
 
-The English title is smart-watering. The technical name stays `beregnungswerk`.
+The adapter name is smart-watering. The package is `iobroker.smart-watering`.
 
 Read the list first. Then set up the valves, the schedule, the pump and the tank. Each step has a picture of the current page.
 
@@ -121,9 +121,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.2.27
+
+- The adapter name is smart-watering. New instances use `smart-watering.0`.
+
 ### 0.2.26
 
-- The English title is smart-watering. The technical name stays beregnungswerk.
+- The English title is smart-watering. The package name in this release is still beregnungswerk.
 - The built-in engine does not install the JavaScript adapter.
 - Vis 2 stays optional. Control remains on states and sendTo.
 - A holiday applies only when you choose the state. The old holiday-adapter default is cleared.

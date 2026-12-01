@@ -7,7 +7,7 @@
 		"minHeight": 96,
 		"alignItems": "flex-end",
 		"boxSizing": "border-box",
-		"backgroundImage": "linear-gradient(180deg, rgba(0, 52, 26, 0.32) 0%, rgba(0, 28, 14, 0.08) 48%, rgba(0, 28, 14, 0.58) 82%, rgba(0, 28, 14, 0.72) 100%), url(adapter/beregnungswerk/gras-hintergrund.png)",
+		"backgroundImage": "linear-gradient(180deg, rgba(0, 52, 26, 0.32) 0%, rgba(0, 28, 14, 0.08) 48%, rgba(0, 28, 14, 0.58) 82%, rgba(0, 28, 14, 0.72) 100%), url(adapter/smart-watering/gras-hintergrund.png)",
 		"backgroundSize": "cover",
 		"backgroundPosition": "center bottom",
 		"backgroundRepeat": "no-repeat",
@@ -24,7 +24,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1613",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1613",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -143,7 +143,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1680",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1680",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -283,7 +283,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1688",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1688",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -416,7 +416,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1553",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1553",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -942,7 +942,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1676",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1676",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -1100,7 +1100,7 @@
 				},
 				"_visAnsicht": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/vis-galerie.html?v=21",
+					"url": "./adapter/smart-watering/vis-galerie.html?v=21",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"width": "100%",
@@ -1139,7 +1139,7 @@
 				},
 				"_hilfeAnleitung": {
 					"type": "iframe",
-					"url": "./adapter/beregnungswerk/hilfe.html?v=15",
+					"url": "./adapter/smart-watering/hilfe.html?v=15",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"width": "100%",

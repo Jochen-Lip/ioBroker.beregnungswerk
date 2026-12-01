@@ -1,7 +1,7 @@
 {
-  "beregnungswerk": {
-    "name": "beregnungswerk",
-    "version": "0.2.26",
+  "smart-watering": {
+    "name": "smart-watering",
+    "version": "0.2.27",
     "title": "smart-watering",
     "titleLang": {
       "en": "smart-watering",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung."
     },
     "news": {
+      "0.2.27": {
+        "en": "The adapter name is smart-watering. New instances use smart-watering.0.",
+        "de": "Der Adaptername ist smart-watering. Neue Instanzen heißen smart-watering.0."
+      },
       "0.2.26": {
         "en": "The English title is smart-watering. The built-in engine does not install the JavaScript adapter, Vis 2 stays optional, and a holiday applies only from a state you choose.",
         "de": "Der englische Titel ist smart-watering. Die eingebaute Engine installiert den JavaScript-Adapter nicht, Vis 2 bleibt optional, und ein Feiertag gilt nur über einen selbst gewählten Zustand."
@@ -73,8 +77,8 @@
         "de": "Die Karten der Testansicht zeichnet der Adapter selbst. Die Seite entspricht damit der lokalen Ansicht, auch ohne den Adapter vis-inventwo. Der Tank zeigt den eigenen Füllstand."
       },
       "0.2.11": {
-        "en": "On installation the whole picture folder is created and every picture is copied to vis-2.0/beregnungswerk/vis-bilder. Missing pictures are copied again on a later start.",
-        "de": "Bei der Installation wird der ganze Bildordner angelegt und jedes Bild nach vis-2.0/beregnungswerk/vis-bilder kopiert. Fehlende Bilder werden bei einem späteren Start nachgezogen."
+        "en": "On installation the whole picture folder is created and every picture is copied to vis-2.0/smart-watering/vis-bilder. Missing pictures are copied again on a later start.",
+        "de": "Bei der Installation wird der ganze Bildordner angelegt und jedes Bild nach vis-2.0/smart-watering/vis-bilder kopiert. Fehlende Bilder werden bei einem späteren Start nachgezogen."
       },
       "0.2.10": {
         "en": "The tested view's cards are part of the adapter, so the page draws them without the separate vis-inventwo adapter.",
@@ -121,8 +125,8 @@
         "de": "Direkt von GitHub installierbar. Nachrichten können Pause, Ventil-Einstellungen, Astro, Schaltzeiten, Wartung und eine eigene Anzeige enthalten."
       },
       "0.1.0": {
-        "en": "Fresh project: local dev-server, all data points under beregnungswerk.0, test hardware under beregnungswerk.0.Test",
-        "de": "Neues Projekt: lokaler Dev-Server, alle Datenpunkte unter beregnungswerk.0, Test-Hardware unter beregnungswerk.0.Test"
+        "en": "Fresh project: local dev-server, all data points under smart-watering.0, test hardware under smart-watering.0.Test",
+        "de": "Neues Projekt: lokaler Dev-Server, alle Datenpunkte unter smart-watering.0, Test-Hardware unter smart-watering.0.Test"
       }
     },
     "authors": [
@@ -141,9 +145,9 @@
       "type": "free"
     },
     "platform": "Javascript/Node.js",
-    "icon": "beregnungswerk.png",
-    "extIcon": "https://raw.githubusercontent.com/Jochen-Lip/ioBroker.beregnungswerk/main/admin/beregnungswerk.png",
-    "readme": "https://github.com/Jochen-Lip/ioBroker.beregnungswerk/blob/main/README.md",
+    "icon": "smart-watering.png",
+    "extIcon": "https://raw.githubusercontent.com/Jochen-Lip/ioBroker.smart-watering/main/admin/smart-watering.png",
+    "readme": "https://github.com/Jochen-Lip/ioBroker.smart-watering/blob/main/README.md",
     "type": "garden",
     "mode": "daemon",
     "compact": false,
