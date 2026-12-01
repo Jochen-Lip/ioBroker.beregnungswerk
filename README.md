@@ -166,6 +166,6 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## License
 
-Copyright (c) 2026 Jochen-Lip
+Copyright (c) 2026 Jochen-Lip <jochen.lip@gmail.com>
 
 MIT License. The full text is in [LICENSE](LICENSE).
