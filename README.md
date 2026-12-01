@@ -9,12 +9,12 @@ Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den e
 1. Links auf **Adapter** tippen.
 2. Den Expertenmodus einschalten.
 3. **Aus eigener URL installieren** öffnen.
-4. Diese Adresse eintragen: `https://github.com/Jochen-Lip/beregnungswerk/tarball/main`
+4. Diese Adresse eintragen: `https://github.com/Jochen-Lip/beregnungswerk`
 5. Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.
 
 Auf der Kommandozeile ist es derselbe Weg:
 
-`iobroker url https://github.com/Jochen-Lip/beregnungswerk/tarball/main`
+`iobroker url https://github.com/Jochen-Lip/beregnungswerk`
 
 ## Zuerst diese Zusatzprogramme
 
