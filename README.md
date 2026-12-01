@@ -4,9 +4,21 @@ Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe un
 
 Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.
 
+## So kommt das Bewässerungswerk drauf
+
+1. Links auf **Adapter** tippen.
+2. Den Expertenmodus einschalten.
+3. **Aus eigener URL installieren** öffnen.
+4. Diese Adresse eintragen: `https://github.com/Jochen-Lip/beregnungswerk/tarball/main`
+5. Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.
+
+Auf der Kommandozeile ist es derselbe Weg:
+
+`iobroker url https://github.com/Jochen-Lip/beregnungswerk/tarball/main`
+
 ## Zuerst diese Zusatzprogramme
 
-Das Bewässerungswerk selbst hast du schon. Die Programme hier kommen extra dazu. Ohne Vis-2 bleibt das Gartenbild leer. Die Karten der Regner bringt das Bewässerungswerk mit, ein extra Programm dafür ist nicht nötig. Für das Muster zeichnet `vis-timeandweather` Uhr und Datum, den Restzeit-Kreis zeichnet `vis-2-widgets-gauges`. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.
+Das Bewässerungswerk selbst steht danach. Die Programme hier kommen extra dazu. Ohne Vis-2 bleibt das Gartenbild leer. Die Karten der Regner bringt das Bewässerungswerk mit, ein extra Programm dafür ist nicht nötig. Für das Muster zeichnet `vis-timeandweather` Uhr und Datum, den Restzeit-Kreis zeichnet `vis-2-widgets-gauges`. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.
 
 ### So setzt du ein Programm dazu
 

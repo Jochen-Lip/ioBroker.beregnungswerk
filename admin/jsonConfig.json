@@ -805,7 +805,7 @@
                 },
                 "_hilfeAnleitung": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/hilfe.html?v=12",
+                    "url": "./adapter/beregnungswerk/hilfe.html?v=13",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "width": "100%",
