@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.23",
+    "version": "0.2.24",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung."
     },
     "news": {
+      "0.2.24": {
+        "en": "The engine reads the instance configuration once at start. Runtime paths follow the current instance.",
+        "de": "Die Engine liest die Instanz-Konfiguration beim Start nur einmal. Die Laufzeitpfade folgen der aktuellen Instanz."
+      },
       "0.2.23": {
         "en": "Messages can include every active valve. The mode switch says Manual, and the tank help text is corrected.",
         "de": "Nachrichten können jedes aktive Ventil nennen. Der Modus-Schalter heißt Manuell, der Tank-Hilfetext ist korrigiert."
