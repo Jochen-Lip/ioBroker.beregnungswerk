@@ -20,7 +20,7 @@ const {
 } = require('./lib/configSync');
 const { ensureJavascriptAdapter, enableScriptObject } = require('./lib/ensureJavascript');
 const { ensureAdapterStates, ensureVentilByNr, ensurePumpeByNr, deletePumpeByNr, ensureTankByNr, deleteVentilByNr, ensureSchaltzeitByNr, deleteSchaltzeitByNr, syncKanalAnzeigenamen } = require('./lib/ensureAdapterStates');
-const { startEngine } = require('./lib/engine');
+const { startEngine, stopEngine } = require('./lib/engine');
 const { sendToWithTimeout } = require('./lib/sendToTimeout');
 const { preferBuiltinEngineStartup } = require('./lib/startupEnv');
 const { publishAdapterCatalog, watchAdapterCatalog } = require('./lib/adapterCatalog');
@@ -260,12 +260,17 @@ function startAdapter(options) {
         ready: main,
         message: onMessage,
         unload: (callback) => {
-            try {
-                adapter.log.info('Beregnungswerk-Adapter beendet.');
-                callback();
-            } catch (e) {
-                callback();
-            }
+            Promise.resolve()
+                .then(() => stopEngine())
+                .catch((e) => adapter.log.warn(`Beenden: ${e.message || e}`))
+                .then(() => {
+                    try {
+                        adapter.log.info('Beregnungswerk-Adapter beendet.');
+                    } catch (e) {
+                        /* Log beim Beenden ist optional */
+                    }
+                    callback();
+                });
         },
     })));
 }
@@ -290,10 +295,25 @@ function readPackagedScript() {
     }
     const banner = `// Beregnungswerk – bereitgestellt durch ioBroker.beregnungswerk@${adapter.version}\n`;
     let source = fs.readFileSync(src, 'utf8');
-    source = source.replace(
-        /const DP_BASE = 'beregnungswerk\.0'/,
-        `const DP_BASE = '${adapter.namespace}'`,
-    );
+    const instanz = String(adapter.namespace || '').trim();
+    if (!/^[A-Za-z0-9_-]+\.\d+$/.test(instanz)) {
+        throw new Error(`Instanzname ungültig: ${instanz}`);
+    }
+    if (source.includes('/*__DP_BASE__*/')) {
+        source = source.replace(
+            /const DP_BASE = \/\*__DP_BASE__\*\/ '[^']*';/,
+            `const DP_BASE = '${instanz}';`,
+        );
+    } else {
+        source = source.replace(
+            /const DP_BASE = 'beregnungswerk\.\d+';/,
+            `const DP_BASE = '${instanz}';`,
+        );
+    }
+    const ersetzt = source.match(/const DP_BASE = '([^']*)';/);
+    if (source.includes('/*__DP_BASE__*/') || !ersetzt || ersetzt[1] !== instanz) {
+        throw new Error('DP_BASE im Skript wurde nicht ersetzt');
+    }
     if (!source.includes('bereitgestellt durch ioBroker.beregnungswerk@')) {
         source = banner + source;
     } else {

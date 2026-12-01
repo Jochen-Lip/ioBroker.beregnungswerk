@@ -1,7 +1,7 @@
 {
   "name": "iobroker.beregnungswerk",
-  "version": "0.2.21",
-  "description": "Automatische Gartenbewässerung für ioBroker – bis zu 4 Ventile, Schleifenmodus, Wetterdaten, Tanksteuerung",
+  "version": "0.2.22",
+  "description": "Automatische Gartenbewässerung für ioBroker: Schleifenmodus, Wetterdaten, Tanksteuerung. Die Anzahl der Ventile folgt der Einrichtung.",
   "author": {
     "name": "Jochen-Lip",
     "email": "jochen.lip@gmail.com"

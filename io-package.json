@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.21",
+    "version": "0.2.22",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.22": {
+        "en": "A new install has no preset place or instance paths. The JavaScript adapter is optional. Loop membership comes from each valve.",
+        "de": "Eine neue Installation hat keinen festen Ort und keine festen Instanzpfade. Der JavaScript-Adapter ist optional. Die Schleife gilt je Ventil."
+      },
       "0.2.21": {
         "en": "Installing the adapter replaces an older stock view, including the Winterpause name and the current valve header.",
         "de": "Die Installation ersetzt eine ältere mitgelieferte Ansicht, einschließlich des Namens Winterpause und der aktuellen Ventilzeile."
@@ -104,8 +108,8 @@
       }
     },
     "desc": {
-      "en": "Automatic irrigation for up to 4 valves: loop mode, weather data, cistern pump, notifications.",
-      "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
+      "en": "Automatic irrigation: loop mode, weather data, cistern pump, notifications. The number of valves follows the setup.",
+      "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung."
     },
     "keywords": [
       "Bewässerung",
@@ -134,7 +138,9 @@
     "dependencies": [
       {
         "js-controller": ">=5.7.3"
-      },
+      }
+    ],
+    "optionalDependencies": [
       {
         "javascript": ">=5.0.0"
       }
@@ -167,10 +173,6 @@
     "schleifePauseZwischenSek": 5,
     "schleifeGesamtzeitMaxMin": 5,
     "schleifeBrunnenpumpePauseSek": 30,
-    "schleifeVentil1": true,
-    "schleifeVentil2": false,
-    "schleifeVentil3": false,
-    "schleifeVentil4": false,
     "zsSchaltzeit1": "",
     "zsSchaltzeit1Aktiv": true,
     "zsSchaltzeit1Astro": false,
@@ -182,7 +184,7 @@
     "zsSchaltzeit2AstroTyp": "sunset",
     "zsSchaltzeit2AstroOffset": 0,
     "wetterAnbieter": "open-meteo-weather.0",
-    "wetterOpenMeteoOrt": "Neu_Wulmstorf",
+    "wetterOpenMeteoOrt": "",
     "wetterSchwelleFeuchtAktiv": false,
     "wetterSchwelleFeuchtWert": 40,
     "wetterSchwelleFeuchtVergleich": "oben",
@@ -203,10 +205,10 @@
     "tankUntenSoll": 20,
     "tankObenSoll": 90,
     "tankManuellPumpe": true,
-    "tankPfadUnten": "beregnungswerk.0.WassertankSteuerung.Anzeigen.Tank_unten_Soll",
-    "tankPfadOben": "beregnungswerk.0.WassertankSteuerung.Anzeigen.Tank_oben_Soll",
-    "tankPfadIstwert": "beregnungswerk.0.Test.TankIstwert",
-    "tankBrunnenpumpe": "beregnungswerk.0.Test.Brunnenpumpe",
+    "tankPfadUnten": "",
+    "tankPfadOben": "",
+    "tankPfadIstwert": "",
+    "tankBrunnenpumpe": "",
     "nachrichtenWhatsAppAktiv": false,
     "nachrichtenWhatsAppInstanz": "whatsapp-cmb.0",
     "nachrichtenTelegramAktiv": false,
@@ -217,15 +219,15 @@
     "gartenNachtruheVon": "22:00 Uhr",
     "gartenNachtruheBis": "07:00 Uhr",
     "gartenNachtruheAktiv": false,
-    "gartenPumpeAusgang": "beregnungswerk.0.Test.Gartenpumpe",
+    "gartenPumpeAusgang": "",
     "ventile": [
       {
         "inSchleife": true,
         "dauer": 1,
         "wiederholungen": 2,
         "ausgang": "",
-        "feuchtSensor": "beregnungswerk.0.Test.luft",
-        "tempSensor": "beregnungswerk.0.Test.temp",
+        "feuchtSensor": "",
+        "tempSensor": "",
         "schwelleVergleich": false,
         "schwelleFeuchtAktiv": false,
         "schwelleFeuchtWert": 40,

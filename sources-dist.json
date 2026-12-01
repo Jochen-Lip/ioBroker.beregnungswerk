@@ -1,17 +1,21 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.21",
+    "version": "0.2.22",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
     },
     "desc": {
-      "en": "Automatic irrigation for up to 4 valves: loop mode, weather data, cistern pump, notifications.",
-      "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
+      "en": "Automatic irrigation: loop mode, weather data, cistern pump, notifications. The number of valves follows the setup.",
+      "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung."
     },
     "news": {
+      "0.2.22": {
+        "en": "A new install has no preset place or instance paths. The JavaScript adapter is optional. Loop membership comes from each valve.",
+        "de": "Eine neue Installation hat keinen festen Ort und keine festen Instanzpfade. Der JavaScript-Adapter ist optional. Die Schleife gilt je Ventil."
+      },
       "0.2.21": {
         "en": "Installing the adapter replaces an older stock view, including the Winterpause name and the current valve header.",
         "de": "Die Installation ersetzt eine ältere mitgelieferte Ansicht, einschließlich des Namens Winterpause und der aktuellen Ventilzeile."
