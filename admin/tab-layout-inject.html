@@ -6347,7 +6347,8 @@
             if (key.indexOf('ventilmodus') >= 0) {
                 return inp;
             }
-            if (zeitMasterLabelText(inp) === 'Manuall/Zeitsteuerung') {
+            var modusText = zeitMasterLabelText(inp);
+            if (modusText === 'Manuell/Zeitsteuerung' || modusText === 'Manual / Time control' || modusText === 'Manuall/Zeitsteuerung') {
                 return inp;
             }
         }
@@ -6362,7 +6363,7 @@
         btn.setAttribute('aria-pressed', checked ? 'true' : 'false');
         btn.setAttribute('aria-checked', checked ? 'true' : 'false');
         btn.setAttribute('role', 'switch');
-        setTooltip(btn, checked ? 'Zeitsteuerung ist aktiv – klicken für Manuall' : 'Manuall ist aktiv – klicken für Zeitsteuerung');
+        setTooltip(btn, checked ? 'Zeitsteuerung ist aktiv – klicken für Manuell' : 'Manuell ist aktiv – klicken für Zeitsteuerung');
         syncActiveKnobPosition(btn, checked);
         syncPressableVisual(btn);
         var row = btn.closest('[data-bw-ventil-mode-row="1"]');

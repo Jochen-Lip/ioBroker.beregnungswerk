@@ -57,8 +57,8 @@
                 "ventilModus": {
                     "type": "checkbox",
                     "label": {
-                        "de": "Manuall/Zeitsteuerung",
-                        "en": "Manuall/Zeitsteuerung"
+                        "de": "Manuell/Zeitsteuerung",
+                        "en": "Manual / Time control"
                     },
                     "sm": 12,
                     "default": false
@@ -555,27 +555,9 @@
                     "sm": 4,
                     "default": false
                 },
-                "nachrichtenAnzeigeVentil1": {
+                "nachrichtenAnzeigeVentile": {
                     "type": "checkbox",
-                    "label": { "de": "Ventil 1", "en": "Valve 1" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeVentil2": {
-                    "type": "checkbox",
-                    "label": { "de": "Ventil 2", "en": "Valve 2" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeVentil3": {
-                    "type": "checkbox",
-                    "label": { "de": "Ventil 3", "en": "Valve 3" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeVentil4": {
-                    "type": "checkbox",
-                    "label": { "de": "Ventil 4", "en": "Valve 4" },
+                    "label": { "de": "Alle aktiven Ventile", "en": "All active valves" },
                     "sm": 4,
                     "default": false
                 },
@@ -703,7 +685,7 @@
                     "type": "staticText",
                     "text": {
                         "de": "Mehrere Tanks. Die Spalte Objekt-ID (Füllstand) ist der Füllstand für Wasserstand und Pegelanzeige. Unter Darstellung setzt du aktiv, wählst Standard, Eigenes Bild, Wasserstand oder Pegelanzeige und tippst auf Übernehmen. Das legt genau dieses eine Element in den Vis-Editor. Danach geht der Haken aus.",
-                        "en": "Several tanks. The column Object ID (level) is the level for the water bar and the percent display. Under Appearance, turn on aktiv, choose Standard, Own picture, Water level or Level display, and press Apply. That places exactly this one element in the vis editor. The check then turns off."
+                        "en": "Several tanks. The column Object ID (level) is the level for the water bar and the percent display. Under Appearance, turn on Active, choose Standard, Own picture, Water level or Level display, and press Apply. That places exactly this one element in the vis editor. The check then turns off."
                     },
                     "sm": 12
                 },
