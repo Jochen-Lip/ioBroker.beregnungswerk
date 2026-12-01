@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.25",
+    "version": "0.2.26",
     "titleLang": {
-      "en": "Beregnungswerk",
+      "en": "smart-watering",
       "de": "Beregnungswerk",
       "ru": "Beregnungswerk",
       "pt": "Beregnungswerk",
@@ -19,6 +19,19 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.26": {
+        "en": "The English title is smart-watering. The built-in engine does not install the JavaScript adapter, Vis 2 stays optional, and a holiday applies only from a state you choose.",
+        "de": "Der englische Titel ist smart-watering. Die eingebaute Engine installiert den JavaScript-Adapter nicht, Vis 2 bleibt optional, und ein Feiertag gilt nur über einen selbst gewählten Zustand.",
+        "ru": "Английское название — smart-watering. Встроенный движок не устанавливает адаптер JavaScript, Vis 2 остаётся необязательным, а праздник учитывается только по выбранному вами состоянию.",
+        "pt": "O título em inglês é smart-watering. O motor integrado não instala o adaptador JavaScript, o Vis 2 continua opcional e um feriado só vale pelo estado que escolher.",
+        "nl": "De Engelse titel is smart-watering. De ingebouwde engine installeert de JavaScript-adapter niet, Vis 2 blijft optioneel en een feestdag geldt alleen via een zelf gekozen status.",
+        "fr": "Le titre anglais est smart-watering. Le moteur intégré n'installe pas l'adaptateur JavaScript, Vis 2 reste facultatif et un jour férié ne compte que via un état que vous choisissez.",
+        "it": "Il titolo inglese è smart-watering. Il motore integrato non installa l'adattatore JavaScript, Vis 2 resta facoltativo e un giorno festivo vale solo tramite uno stato scelto da te.",
+        "es": "El título en inglés es smart-watering. El motor integrado no instala el adaptador JavaScript, Vis 2 sigue siendo opcional y un festivo solo cuenta mediante un estado que elijas.",
+        "pl": "Angielski tytuł to smart-watering. Wbudowany silnik nie instaluje adaptera JavaScript, Vis 2 pozostaje opcjonalny, a święto obowiązuje tylko przez samodzielnie wybrany stan.",
+        "uk": "Англійська назва — smart-watering. Вбудований рушій не встановлює адаптер JavaScript, Vis 2 лишається необов’язковим, а свято діє лише через самостійно обраний стан.",
+        "zh-cn": "英文标题为 smart-watering。内置引擎不会安装 JavaScript 适配器，Vis 2 仍然可选，只有你自己指定的状态才会作为节假日。"
+      },
       "0.2.25": {
         "en": "Stopping the adapter also switches configured pumps off. stopEngine is always available to the engine.",
         "de": "Beim Stopp des Adapters gehen auch die konfigurierten Pumpen aus. stopEngine steht der Engine immer zur Verfügung.",
@@ -173,7 +186,7 @@
   },
   "native": {
     "javascriptInstance": "javascript.0",
-    "autoInstallJavascript": true,
+    "autoInstallJavascript": false,
     "autoEnableScript": true,
     "overwriteScript": true,
     "preferBuiltinEngine": true,

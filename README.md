@@ -1,40 +1,32 @@
 # Beregnungswerk
 
+The English title is smart-watering. The technical name stays `beregnungswerk`.
+
 Read the list first. Then set up the valves, the schedule, the pump and the tank. Each step has a picture of the current page.
 
 The visualization is a usable pattern. Adapt it to your own garden. In the vis editor you move cards, leave out what you do not need, and put in your own pictures. The data points stay the same.
 
 ## Install
 
-Open **Adapters** in ioBroker. Search for Beregnungswerk, add an instance and start it. The dot next to the name must be green.
+Open **Adapters** in ioBroker. Search for smart-watering, add an instance and start it. The dot next to the name must be green.
 
-## Add these adapters first
+## What this adapter needs
 
-Beregnungswerk itself comes next. The programs below are extra. The garden picture stays empty unless Vis 2 is running. The sprinkler cards ship with Beregnungswerk, so no extra program is required for them. In the supplied pattern, `vis-timeandweather` draws the clock and the date, and `vis-2-widgets-gauges` draws the remaining-time ring. If you remove the clock or the ring from the view, you can skip that program. Restart Vis 2 once so the windows arrive.
+The schedule, the valves, the pump and the tank run inside this adapter. You control them through states, so any visualization can use them. `sendTo` reaches the same functions. Vis 2 is only the supplied garden picture. It is not required.
 
-### How to add a program
+The built-in engine opens the valves at the set time. This adapter does not install the JavaScript adapter, and it does not need it.
 
-1. Open **Adapters** on the left.
-2. Type the name from the list into the search field.
-3. Press the plus button and start the instance.
-4. The dot next to the name must be green.
+A public holiday is a yes or no. The state `Steuerung.Zeitschaltuhr.FeiertagKalender` stays empty until you choose a source. Write the id of any state that is true on a holiday. This adapter does not require a holiday adapter.
 
-### These must be installed
+## The supplied picture
 
-| | Program | |
-| --- | --- | --- |
-| Web server | **Web server** | Shows the pages in the browser. It is often already there. Search name `web`. |
-| Vis 2 | **Vis 2** | The large picture of the garden. Search name `vis-2`. |
-| Sprinkler cards | **Sprinkler cards** | They ship with Beregnungswerk. No extra program is required. The weather symbols live in the adapter image folder. |
-| Script engine | **Script engine** | Opens the valves at the right time. It ships with Beregnungswerk. The dot must be green. Search name `javascript`. |
-| Holidays | **Holidays** | Stops watering on public holidays. Covers Germany, Austria, Switzerland and Italy. Search name `feiertage`. |
+The picture is a pattern for Vis 2. Skip this section if you do not use that view.
 
-### For the supplied pattern
+The web server shows the pages in the browser. It is often already there. Search name `web`.
 
-| | Program | |
-| --- | --- | --- |
-| Time and date | **Time and date** | Clock and date in the pattern. Search name `vis-timeandweather`. You can skip it if the view has no clock. |
-| Remaining-time ring | **Remaining-time ring** | The ring on the running tile. Search name `vis-2-widgets-gauges`. You can skip it if the view has no ring. |
+In the pattern, `vis-timeandweather` draws the clock and the date, and `vis-2-widgets-gauges` draws the remaining-time ring. If you remove the clock or the ring from the view, you can skip that program. Restart Vis 2 once so the windows arrive.
+
+The sprinkler cards ship with this adapter. No extra program is required for them. The weather symbols live in the adapter image folder.
 
 ## So temperature and rain show a number
 
@@ -50,12 +42,6 @@ Otherwise leave the Messages tab alone. One service is enough.
 - **Telegram.** Search name `telegram`.
 - **Email.** Search name `email`.
 - **Pushover.** Search name `pushover`.
-
-## If your country is missing from Holidays
-
-**Holidays international.** Use this instead of Holidays. Search name `public-holidays`.
-
-When the dots are green, restart Beregnungswerk once. The garden picture is created on its own.
 
 ## How watering runs
 
@@ -127,13 +113,20 @@ The ring is missing while a valve runs: the remaining-time ring for vis-2 is mis
 
 Clock or date is missing: Time and date is missing, or you removed the clock from the pattern.
 
-A public holiday is skipped: Holidays is missing, or the dot is not green.
+A public holiday does not pause watering: `FeiertagKalender` is empty, or the state you entered is not true.
 
-The sprinkler cards are missing: restart Vis 2 once after the update.
+The sprinkler cards are missing in the supplied picture: restart Vis 2 once after the update.
 
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+
+### 0.2.26
+
+- The English title is smart-watering. The technical name stays beregnungswerk.
+- The built-in engine does not install the JavaScript adapter.
+- Vis 2 stays optional. Control remains on states and sendTo.
+- A holiday applies only when you choose the state. The old holiday-adapter default is cleared.
 
 ### 0.2.25
 

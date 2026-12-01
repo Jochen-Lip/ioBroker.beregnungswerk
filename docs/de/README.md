@@ -1,5 +1,7 @@
 # So gießt der Garten
 
+Der englische Titel ist smart-watering. Der technische Name bleibt `beregnungswerk`.
+
 Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe und den Tank ein. Jeder Schritt hat ein Bild der aktuellen Seite.
 
 Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.
@@ -7,42 +9,26 @@ Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den e
 ## So kommt das Bewässerungswerk drauf
 
 1. Links auf **Adapter** tippen.
-2. Den Expertenmodus einschalten.
-3. **Aus eigener URL installieren** öffnen.
-4. Diese Adresse eintragen: `https://github.com/Jochen-Lip/ioBroker.beregnungswerk`
-5. Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.
+2. Nach **smart-watering** suchen. Der technische Name bleibt `beregnungswerk`.
+3. Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.
 
-Auf der Kommandozeile ist es derselbe Weg:
+## Was der Adapter braucht
 
-`iobroker url https://github.com/Jochen-Lip/ioBroker.beregnungswerk`
+Zeiten, Ventile, Pumpe und Tank laufen in diesem Adapter. Du steuerst sie über Datenpunkte, deshalb kann jede Visualisierung sie nutzen. `sendTo` erreicht dieselben Funktionen. Vis-2 ist nur das mitgelieferte Gartenbild. Es ist keine Pflicht.
 
-## Zuerst diese Zusatzprogramme
+Die eingebaute Engine öffnet die Ventile zur eingestellten Zeit. Der JavaScript-Adapter wird nicht installiert und ist nicht nötig.
 
-Das Bewässerungswerk selbst steht danach. Die Programme hier kommen extra dazu. Ohne Vis-2 bleibt das Gartenbild leer. Die Karten der Regner bringt das Bewässerungswerk mit, ein extra Programm dafür ist nicht nötig. Für das Muster zeichnet `vis-timeandweather` Uhr und Datum, den Restzeit-Kreis zeichnet `vis-2-widgets-gauges`. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.
+Ein Feiertag ist ein Ja oder Nein. Der Datenpunkt `Steuerung.Zeitschaltuhr.FeiertagKalender` bleibt leer, bis du eine Quelle einträgst. Du schreibst die ID eines Zustands hinein, der an einem Feiertag wahr ist. Ein bestimmter Feiertags-Adapter ist nicht nötig.
 
-### So setzt du ein Programm dazu
+## Das mitgelieferte Bild
 
-1. Links auf **Adapter** tippen.
-2. Den Namen aus der Liste ins Suchfeld schreiben.
-3. Auf das Plus tippen und die Instanz starten.
-4. Der Punkt neben dem Namen muss grün sein.
+Das Bild ist ein Muster für Vis-2. Diesen Abschnitt lässt du aus, wenn du die Ansicht nicht nutzt.
 
-### Diese müssen drauf sein
+Der Web-Server zeigt die Seiten im Browser. Oft ist er schon da. Suchname `web`.
 
-| | Programm | |
-| --- | --- | --- |
-| ![Web-Server](admin/hilfe-bilder/web.png) | **Web-Server** | Zeigt die Seiten im Browser. Oft ist er schon da. Suchname `web`. |
-| ![Vis 2](admin/hilfe-bilder/vis-2.png) | **Vis 2** | Das große Bild vom Garten. Suchname `vis-2`. |
-| ![Karten der Regner](admin/hilfe-bilder/inventwo.png) | **Karten der Regner** | Kommen mit dem Bewässerungswerk. Ein extra Programm ist dafür nicht nötig. Die Wetterzeichen liegen im Bildordner des Adapters. |
-| ![Skriptausführung](admin/hilfe-bilder/javascript.png) | **Skriptausführung** | Macht die Ventile zur richtigen Zeit auf. Kommt mit dem Bewässerungswerk mit. Der Punkt muss grün sein. Suchname `javascript`. |
-| ![Feiertage](admin/hilfe-bilder/feiertage.png) | **Feiertage** | Damit an Feiertagen nicht gegossen wird. Gilt für Deutschland, Österreich, die Schweiz und Italien. Suchname `feiertage`. |
+Im Muster zeichnet `vis-timeandweather` Uhr und Datum, den Restzeit-Kreis zeichnet `vis-2-widgets-gauges`. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.
 
-### Für das mitgelieferte Muster
-
-| | Programm | |
-| --- | --- | --- |
-| ![Zeit und Datum](admin/hilfe-bilder/zeit-wetter.png) | **Zeit und Datum** | Uhr und Datum im Muster. Suchname `vis-timeandweather`. Ohne die Uhr in der Ansicht kannst du es weglassen. |
-| ![Restzeit-Kreis](admin/hilfe-bilder/messanzeigen.svg) | **Restzeit-Kreis** | Der Kreis auf der laufenden Kachel. Suchname `vis-2-widgets-gauges`. Ohne den Kreis kannst du es weglassen. |
+Die Karten der Regner bringt der Adapter mit. Ein extra Programm ist dafür nicht nötig. Die Wetterzeichen liegen im Bildordner des Adapters.
 
 ## Damit Temperatur und Regen eine Zahl zeigen
 
@@ -58,12 +44,6 @@ Sonst lässt du den Reiter Nachrichten aus. Einen Dienst genügt.
 - **Telegram.** Suchname `telegram`.
 - **E-Mail.** Suchname `email`.
 - **Pushover.** Suchname `pushover`.
-
-## Wenn dein Land bei Feiertage nicht dabei ist
-
-**Feiertage international.** Nimmst du statt Feiertage. Suchname `public-holidays`.
-
-Wenn die Punkte grün sind, startest du das Bewässerungswerk einmal neu. Das Gartenbild legt sich dann von selbst an.
 
 ## So läuft die Bewässerung
 
@@ -155,8 +135,8 @@ Der Kreis fehlt, obwohl ein Ventil läuft: Restzeit-Kreis für vis-2 fehlt, oder
 
 Uhr oder Datum fehlt: Zeit und Datum fehlt, oder du hast die Uhr aus dem Muster genommen.
 
-Ein Feiertag wird übergangen: Feiertage fehlt, oder der Punkt ist nicht grün.
+Ein Feiertag hält die Bewässerung nicht an: `FeiertagKalender` ist leer, oder der eingetragene Zustand ist nicht wahr.
 
-Die Karten der Regner fehlen: Vis-2 nach dem Update einmal neu starten.
+Die Karten der Regner fehlen im mitgelieferten Bild: Vis-2 nach dem Update einmal neu starten.
 
 Eine gelöschte Pumpe steht noch im Bild: den Adapter einmal neu starten. Die Karte wird dann aus der Ansicht genommen.

@@ -18,7 +18,7 @@ const {
 	ensureSchaltzeitenFromConfigTimeEvents,
 	afterTimeRowDelete,
 } = require('./lib/configSync');
-const { ensureJavascriptAdapter, enableScriptObject } = require('./lib/ensureJavascript');
+const { enableScriptObject, findJavascriptInstance } = require('./lib/ensureJavascript');
 const {
 	ensureAdapterStates,
 	ensureVentilByNr,
@@ -431,24 +431,6 @@ async function deployScript(instance) {
 	return true;
 }
 
-async function tryEnsureJavascript(instance) {
-	try {
-		const resolved = await ensureJavascriptAdapter(
-			adapter,
-			instance,
-			adapter.config.autoInstallJavascript !== false,
-		);
-		return resolved || null;
-	} catch (e) {
-		adapter.log.warn(`${e.message || e}`);
-		adapter.log.warn(
-			'JavaScript-Adapter fehlt – Beregnungswerk.js wird nicht bereitgestellt; ' +
-				'Fallback: eingebaute Engine im Adapter.',
-		);
-		return null;
-	}
-}
-
 async function startBuiltinEngine() {
 	await Promise.race([
 		startEngine(adapter),
@@ -471,19 +453,21 @@ async function startLogic(statesOk) {
 
 	const devServer = preferBuiltinEngineStartup(adapter);
 	if (devServer) {
-		adapter.log.info('Engine-Modus beim Start (Dev-Server / preferBuiltinEngine) – ohne javascript.0-Deploy');
+		adapter.log.info('Engine-Modus beim Start – ohne JavaScript-Adapter');
 		await startBuiltinEngine();
 		return { logicMode: 'engine', jsInstance: null };
 	}
 
 	const instanceCfg = getJavascriptInstance();
-	const jsInstance = await tryEnsureJavascript(instanceCfg);
+	const jsInstance = await findJavascriptInstance(adapter, instanceCfg);
 	if (jsInstance) {
 		const scriptOk = await deployScript(jsInstance);
 		if (scriptOk) {
 			return { logicMode: 'javascript', jsInstance };
 		}
 		adapter.log.warn(`JavaScript-Skript auf ${jsInstance} nicht erreichbar – Fallback: eingebaute Engine`);
+	} else {
+		adapter.log.info('Keine JavaScript-Instanz vorhanden – eingebaute Engine, ohne Installation');
 	}
 
 	await startBuiltinEngine();

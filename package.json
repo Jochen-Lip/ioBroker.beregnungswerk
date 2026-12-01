@@ -1,7 +1,7 @@
 {
   "name": "iobroker.beregnungswerk",
-  "version": "0.2.25",
-  "description": "Automatische Gartenbewässerung für ioBroker: Schleifenmodus, Wetterdaten, Tanksteuerung. Die Anzahl der Ventile folgt der Einrichtung.",
+  "version": "0.2.26",
+  "description": "smart-watering for ioBroker: loop mode, weather data, tank control. The number of valves follows the setup.",
   "author": {
     "name": "Jochen-Lip",
     "email": "jochen.lip@gmail.com"
