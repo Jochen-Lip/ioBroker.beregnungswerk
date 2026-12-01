@@ -27,6 +27,13 @@
         }
         p { margin: 0 0 10px; }
         .lead { font-size: 18px; }
+        .muster {
+            background: #d8f3dc;
+            border: 1px solid #95d5b2;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 12px 0 4px;
+        }
         .karte, .schritt, .suche {
             background: #fff;
             border: 1px solid #d7e3d8;
@@ -107,10 +114,11 @@
 <body>
     <div class="seite">
         <h1>So gießt der Garten</h1>
-        <p class="lead">Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit und die Pumpe ein. Jeder Schritt hat ein kleines Bild.</p>
+        <p class="lead">Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe und den Tank ein. Jeder Schritt hat ein Bild der aktuellen Seite.</p>
+        <p class="muster">Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.</p>
 
         <h2>Zuerst diese Zusatzprogramme</h2>
-        <p>Das Bewässerungswerk selbst hast du schon. Die Programme hier kommen extra dazu. Sie liegen nicht in deinem Ordner. Ohne sie bleibt das Gartenbild leer oder die Uhr kennt die Feiertage nicht. Die Karten der Regner bringt das Bewässerungswerk mit. Den Restzeit-Kreis zeichnet <code>vis-2-widgets-gauges</code>. Danach Vis-2 einmal neu starten, damit die neuen Fenster in der Ansicht ankommen.</p>
+        <p>Das Bewässerungswerk selbst hast du schon. Die Programme hier kommen extra dazu. Ohne Vis-2 bleibt das Gartenbild leer. Die Karten der Regner bringt das Bewässerungswerk mit, ein extra Programm dafür ist nicht nötig. Für das Muster zeichnet <code>vis-timeandweather</code> Uhr und Datum, den Restzeit-Kreis zeichnet <code>vis-2-widgets-gauges</code>. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.</p>
         <div class="suche">
             <strong>So setzt du ein Programm dazu</strong>
             <ol>
@@ -141,28 +149,7 @@
                 <img src="./hilfe-bilder/inventwo.png" alt="">
                 <div>
                     <h3>Karten der Regner</h3>
-                    <p>Kommen mit dem Bewässerungswerk. Ein extra Programm ist dafür nicht nötig.</p>
-                </div>
-            </article>
-            <article class="karte">
-                <img src="./hilfe-bilder/messanzeigen.svg" alt="">
-                <div>
-                    <h3>Messanzeigen</h3>
-                    <p>Der Restzeit-Kreis. Suchname <code>vis-2-widgets-gauges</code>.</p>
-                </div>
-            </article>
-            <article class="karte">
-                <img src="./hilfe-bilder/zeit-wetter.png" alt="">
-                <div>
-                    <h3>Zeit und Wetter</h3>
-                    <p>Uhrzeit und Datum im Bild. Suchname <code>vis-timeandweather</code>.</p>
-                </div>
-            </article>
-            <article class="karte">
-                <img src="./hilfe-bilder/icontwo.png" alt="">
-                <div>
-                    <h3>inventwo Bilder</h3>
-                    <p>Die kleinen Zeichen für Regen, Temperatur und Uhr. Suchname <code>vis-icontwo</code>.</p>
+                    <p>Kommen mit dem Bewässerungswerk. Ein extra Programm ist dafür nicht nötig. Die Wetterzeichen liegen im Bildordner des Adapters.</p>
                 </div>
             </article>
             <article class="karte">
@@ -177,6 +164,24 @@
                 <div>
                     <h3>Feiertage</h3>
                     <p>Damit an Feiertagen nicht gegossen wird. Gilt für Deutschland, Österreich, die Schweiz und Italien. Suchname <code>feiertage</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <p class="pflicht">FÜR DAS MITGELIEFERTE MUSTER</p>
+        <div class="raster">
+            <article class="karte">
+                <img src="./hilfe-bilder/zeit-wetter.png" alt="">
+                <div>
+                    <h3>Zeit und Datum</h3>
+                    <p>Uhr und Datum im Muster. Suchname <code>vis-timeandweather</code>. Ohne die Uhr in der Ansicht kannst du es weglassen.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <img src="./hilfe-bilder/messanzeigen.svg" alt="">
+                <div>
+                    <h3>Restzeit-Kreis</h3>
+                    <p>Der Kreis auf der laufenden Kachel. Suchname <code>vis-2-widgets-gauges</code>. Ohne den Kreis kannst du es weglassen.</p>
                 </div>
             </article>
         </div>
@@ -242,101 +247,96 @@
         <h2>So läuft die Bewässerung</h2>
         <p>Zur eingestellten Uhrzeit geht es los. Die Ventile kommen der Reihe nach, zuerst die kleine Nummer. Ohne Parallelbetrieb läuft dabei ein Ventil, die anderen warten. Mit Parallelbetrieb laufen die angehakten Ventile zur gleichen Zeit. Der Rest der Reihe wartet, bis diese Gruppe fertig ist.</p>
         <p>Jedes Ventil bleibt so viele Minuten auf, wie bei Dauer steht. In einer Runde bekommt jedes Ventil diese eine Dauer. Steht bei Wiederholungen mehr als 1, kommt dasselbe Ventil in der nächsten Runde noch einmal dran. Zwischen zwei Ventilen liegt eine kurze Pause. Am Ende sind alle Runden durch, dann ist Ruhe.</p>
-        <p>Die Gesamtzeit eines Ventils ist Dauer mal Wiederholungen. Der Kreis zeigt, was davon noch übrig ist.</p>
+        <p>Die Gesamtzeit eines Ventils ist Dauer mal Wiederholungen. Läuft das Ventil, zeigt der Kreis auf der Kachel, was davon noch übrig ist.</p>
 
         <article class="schritt">
-            <img src="./vis-bilder/beispiel-kreis.gif" alt="Restzeit">
+            <img src="./vis-bilder/seite-schwellen.png?v=3" alt="Schwellen">
             <div>
                 <h3>Pause durch eine Schwelle</h3>
                 <p>Feuchte, Temperatur oder der Wasserstand können mitten im Lauf Pause sagen. Dann geht das Ventil zu. Die Restzeit bleibt stehen. Sie läuft erst weiter, wenn die Schwelle wieder frei ist.</p>
-                <p>Bei niedrigem Pegel füllt die Pumpe nach, bis die Schwelle frei ist. Danach macht dasselbe Ventil an derselben Stelle weiter. Die übrigen Ventile warten und kommen danach an die Reihe.</p>
+                <p>Fällt der Pegel unter den unteren Wert, schaltet der Tank die gewählte Pumpe ein, bis der obere Wert erreicht ist. Danach macht dasselbe Ventil an derselben Stelle weiter. Die übrigen Ventile warten.</p>
                 <p>Liegt die Schwelle schon vor dem Start darüber, zum Beispiel zu viel Regen, bleibt die ganze Runde aus. Ein einzelnes Ventil mit gesperrter Schwelle wird übersprungen. Die anderen laufen weiter.</p>
             </div>
         </article>
         <article class="schritt">
-            <img src="./vis-bilder/seite-uebersicht.png" alt="Reihe der Ventile">
+            <img src="./vis-bilder/seite-sperren.png?v=3" alt="Gesperrte Ventile">
             <div>
                 <h3>Was ein Ventil auslässt</h3>
-                <p>Reparatur: dieses Ventil bleibt zu und kommt nicht dran. Wartung: das Ventil geht auf Dauer auf, damit du den Wasserstrahl und den Winkel einstellen kannst. Das Zeitprogramm lässt es dabei aus. Nachtruhe und der Zeitraum „Bewässerung beenden“ halten den Start an.</p>
-                <p>Beim Parallelbetrieb laufen die angehakten Ventile zusammen. Der Rest der Reihe wartet, bis diese Gruppe fertig ist.</p>
+                <p>Reparatur: dieses Ventil bleibt zu und kommt nicht dran. Die Liste Gesperrte Ventile nennt es. Wartung: das Ventil geht auf Dauer auf, damit du den Wasserstrahl und den Winkel einstellen kannst. Das Zeitprogramm lässt es dabei aus. Nachtruhe an der Pumpe und die Winterpause halten den Start an.</p>
+                <p>Der Schalter Aktiv an der Pumpe lässt den Ausgang der Steuerung folgen. Ohne Bewässerung bleibt der Ausgang aus. Ein/Aus invertieren dreht dieses Signal. Die Einschalt- und Ausschaltverzögerung hängt am Pumpenausgang und gilt für die Ventile dieser Pumpe.</p>
             </div>
         </article>
 
         <h2>So stellst du es ein</h2>
-        <p>Unten links immer auf <strong>Speichern</strong> tippen. Sonst ist beim nächsten Öffnen alles wieder wie vorher.</p>
+        <p>Unten links immer auf <strong>Speichern</strong> tippen. Sonst ist beim nächsten Öffnen alles wieder wie vorher. Im Stift-Fenster gilt dasselbe für <strong>Übernehmen</strong>.</p>
 
         <article class="schritt">
-            <img src="./vis-bilder/seite-einstellung-ventile.jpg" alt="Ventilauswahl">
+            <img src="./vis-bilder/seite-einstellung-ventile.png?v=3" alt="Ventilauswahl">
             <div>
                 <h3><span class="nummer">1</span>Die Regner</h3>
-                <p>Reiter <strong>Ventilauswahl</strong>. Für jeden Regner eine Zeile. Dauer ist die Zahl der Minuten in einer Runde. Wiederholungen ist, in wie vielen Runden dieses Ventil dran kommt. Die Schwellen sind Grenzen: zu nass, zu kalt oder der Tank leer, dann bleibt dieses Ventil zu.</p>
+                <p>Reiter <strong>Ventilauswahl</strong>. Für jeden Regner eine Zeile mit Name und Objekt-ID. Der Name steht auf der Kachel. Der Stift öffnet Dauer, Wiederholungen und die Schwellen. Grün wird bewässert, Rot nicht, Weiß ohne Schwelle. Orange ist Reparatur, Hellorange ist Wartung.</p>
             </div>
         </article>
         <article class="schritt">
-            <img src="./vis-bilder/seite-einstellung-zeiten.jpg" alt="Zeiteinstellung">
+            <img src="./vis-bilder/seite-einstellung-zeiten.png?v=3" alt="Zeiteinstellung">
             <div>
                 <h3><span class="nummer">2</span>Die Uhrzeit</h3>
-                <p>Reiter <strong>Zeiteinstellung</strong>. Den Schalter Zeitsteuerung anlassen, sonst gießt nichts von allein. Die blauen Kästen sind die Wochentage. FT ist der Feiertag. Astro heißt: mit dem Sonnenaufgang oder dem Sonnenuntergang.</p>
+                <p>Reiter <strong>Zeiteinstellung</strong>. Den Schalter Zeitsteuerung anlassen, sonst gießt nichts von allein. Die Kästen sind die Wochentage. FT ist der Feiertag. Astro hängt die Zeit an Sonnenaufgang oder Sonnenuntergang. Die Winterpause hält die Automatik in dem genannten Zeitraum an.</p>
             </div>
         </article>
         <article class="schritt">
-            <img src="./vis-bilder/seite-einstellung-pumpen.jpg" alt="Pumpensteuerung">
+            <img src="./vis-bilder/seite-einstellung-pumpen.png?v=3" alt="Pumpensteuerung">
             <div>
                 <h3><span class="nummer">3</span>Die Pumpe</h3>
-                <p>Reiter <strong>Pumpensteuerung</strong>. Hier sagst du, welche Pumpe das Wasser bringt. Die obere Zahl schaltet sie aus, die untere schaltet sie ein. Der Timer ist die Notbremse, falls der Druckschalter hängen bleibt.</p>
+                <p>Reiter <strong>Pumpensteuerung</strong>. Aktiv schaltet den Automatikbetrieb ein, der Ausgang folgt dann der Steuerung. Der Stift öffnet die Bedingungen. Ventilgesteuert wählt die Ventile dieser Pumpe. Ohne den Haken folgt die erste Pumpe allen Ventilen. Zusätzliche Steuerung blendet Schwellen, analogen Schalter, Durchfluss und die Timer ein. Aktuell zeigt den Ausgang. Zeilen ohne Wert bleiben zu, der Ausgangsstatus bleibt sichtbar.</p>
             </div>
         </article>
         <article class="schritt">
-            <img src="./vis-bilder/seite-einstellung-nachrichten.jpg" alt="Nachrichten">
+            <img src="./vis-bilder/seite-einstellung-nachrichten.png?v=3" alt="Nachrichten">
             <div>
                 <h3><span class="nummer">4</span>Die Nachricht</h3>
-                <p>Reiter <strong>Nachrichten</strong>. Alles aus lassen, wenn du keine Nachricht willst. Sonst einen Schalter anmachen und auf <strong>Test</strong> tippen. Kommt die Nachricht an, ist es richtig. Sie nennt den Start, das Ventil und eine Störung.</p>
+                <p>Reiter <strong>Nachrichten</strong>. Alles aus lassen, wenn du keine Nachricht willst. Sonst einen Schalter anmachen und auf <strong>Test</strong> tippen. Kommt die Nachricht an, ist es richtig. Sie nennt den nächsten Start, das Ventil und eine Störung. Der E-Mail-Betreff ist Bewässerung.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-wassertank.png?v=3" alt="Wassertank">
+            <div>
+                <h3><span class="nummer">5</span>Der Tank</h3>
+                <p>Reiter <strong>Wassertank</strong>. Mehrere Tanks. Die Objekt-ID ist der Füllstand. Der Stift öffnet drei Karten. Pumpe steuern wählt Pumpen aus der Pumpensteuerung, Ausgang und Invertieren bleiben dort. Unterer Wert schaltet die Pumpe ein, oberer Wert schaltet sie aus. Darstellung aktiv legt genau ein Element in den Vis-Editor: Standard, Eigenes Bild, Wasserstand oder Pegelanzeige. Danach geht der Haken aus.</p>
             </div>
         </article>
 
         <h2>So liest du das Gartenbild</h2>
+        <p>Das Bild ist das Muster. Was du nicht brauchst, nimmst du im Vis-Editor heraus. Eigene Bilder setzt du an die Stelle der mitgelieferten.</p>
         <article class="schritt">
-            <img src="./vis-bilder/seite-uebersicht.png" alt="Übersicht">
+            <img src="./vis-bilder/seite-uebersicht.png?v=3" alt="Übersicht">
             <div>
-                <h3><span class="nummer">5</span>Die Übersicht</h3>
-                <p>Das ist das Bild für jeden Tag. Die Kacheln oben sind die Ventile. Daneben stehen Wetter, Füllstand und die Leitung.</p>
+                <h3><span class="nummer">6</span>Die Übersicht</h3>
+                <p>Das Bild für jeden Tag. Oben die Ventile mit Namen, Feuchte und Schalter. Der Schalter Ein/Aus oben links hält die Bewässerung an. Rechts Wetter und Sonne. Unten links der Kurzstatus, unten rechts Tank, Leitung und Pumpen. Die zwei Knöpfe unten rechts öffnen Schnell ändern und die Historie.</p>
             </div>
         </article>
         <article class="schritt">
-            <img src="./vis-bilder/seite-schnell.png" alt="Schnell ändern">
+            <img src="./vis-bilder/seite-schnell.png?v=3" alt="Schnell ändern">
             <div>
-                <h3><span class="nummer">6</span>Schnell ändern</h3>
-                <p>Hier änderst du Minuten und Wiederholungen. Wählst du ein anderes Ventil, bleiben die alten Zahlen bei dem vorigen. Der Haken Alle schreibt dieselbe Zahl in jedes Ventil.</p>
+                <h3><span class="nummer">7</span>Schnell ändern</h3>
+                <p>Hier schaltest du Automatik, Zeitraum-Stopp, die Schwellen der Ventile sowie Nachtruhe und Invertieren der Pumpen. Der Haken Alle schreibt Ventilzeit und Wiederholungen in jedes Ventil.</p>
             </div>
         </article>
         <article class="schritt">
-            <img src="./vis-bilder/beispiel-kreis.gif" alt="Restzeit">
+            <img src="./vis-bilder/seite-zeiten.png?v=3" alt="Schaltzeiten">
             <div>
-                <h3><span class="nummer">7</span>Die Restzeit</h3>
-                <p>Der Kreis zählt die Minuten herunter, die dieses Ventil noch läuft.</p>
-            </div>
-        </article>
-        <article class="schritt">
-            <img src="./vis-bilder/seite-element-reparatur.png" alt="Reparatur">
-            <div>
-                <h3><span class="nummer">8</span>Reparatur und Wartung</h3>
-                <p>Reparatur: der Regner ist kaputt. Das Ventil bleibt zu, es kommt kein Wasser. Wartung: das Ventil wird auf Dauer aufgeschaltet. So stellst du den Wasserstrahl und den Winkel des Regners ein. In der Reihe kommt es währenddessen nicht dran.</p>
-            </div>
-        </article>
-        <article class="schritt">
-            <img src="./vis-bilder/seite-bereit.png" alt="Bereit">
-            <div>
-                <h3><span class="nummer">9</span>Bereit</h3>
-                <p>So sieht die normale Kachel aus, wenn das Ventil bereit ist. Du hast drei Schalter. Der große Knopf unten startet dieses Ventil von Hand. Die zwei kleinen Fenster oben schalten Reparatur und Wartung ein.</p>
+                <h3><span class="nummer">8</span>Zeiten, Schwellen und Historie</h3>
+                <p>Schaltzeiten listet die geplanten Zeiten und ob sie an oder aus sind. Schwellen zeigt Wetter, Ventile und Pumpen, die Liste rollt weiter. Die Historie nennt die letzten Läufe und die Meldungen der Pumpen.</p>
             </div>
         </article>
 
         <h2>Wenn etwas leer bleibt</h2>
         <p>Temperatur oder Regen zeigt keine Zahl: der Wetterdienst fehlt oder der Punkt ist nicht grün.</p>
-        <p>Der Kreis fehlt: Messanzeigen für vis-2 fehlt.</p>
-        <p>Uhr oder Datum fehlt: Zeit und Wetter fehlt.</p>
+        <p>Der Kreis fehlt, obwohl ein Ventil läuft: Restzeit-Kreis für vis-2 fehlt, oder du hast den Kreis aus dem Muster genommen.</p>
+        <p>Uhr oder Datum fehlt: Zeit und Datum fehlt, oder du hast die Uhr aus dem Muster genommen.</p>
         <p>Ein Feiertag wird übergangen: Feiertage fehlt, oder der Punkt ist nicht grün.</p>
         <p>Die Karten der Regner fehlen: Vis-2 nach dem Update einmal neu starten.</p>
+        <p>Eine gelöschte Pumpe steht noch im Bild: den Adapter einmal neu starten. Die Karte wird dann aus der Ansicht genommen.</p>
     </div>
 </body>
 </html>

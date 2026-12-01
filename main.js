@@ -11,6 +11,7 @@ const {
     syncVentilTableFromDp,
     syncTimeTableFromDp,
     pruneOrphanVentilDpsFromConfig,
+    pruneOrphanPumpeDpsFromConfig,
     pruneOrphanSchaltzeitDpsFromConfig,
     ensureVentilsFromConfigEvents,
     purgeLegacyFactorySchaltzeitZeit,
@@ -18,7 +19,7 @@ const {
     afterTimeRowDelete,
 } = require('./lib/configSync');
 const { ensureJavascriptAdapter, enableScriptObject } = require('./lib/ensureJavascript');
-const { ensureAdapterStates, ensureVentilByNr, ensurePumpeByNr, ensureTankByNr, deleteVentilByNr, ensureSchaltzeitByNr, deleteSchaltzeitByNr } = require('./lib/ensureAdapterStates');
+const { ensureAdapterStates, ensureVentilByNr, ensurePumpeByNr, deletePumpeByNr, ensureTankByNr, deleteVentilByNr, ensureSchaltzeitByNr, deleteSchaltzeitByNr, syncKanalAnzeigenamen } = require('./lib/ensureAdapterStates');
 const { startEngine } = require('./lib/engine');
 const { sendToWithTimeout } = require('./lib/sendToTimeout');
 const { preferBuiltinEngineStartup } = require('./lib/startupEnv');
@@ -77,11 +78,30 @@ async function onMessage(obj) {
         try {
             adapter.log.info(`ensurePumpe angefordert für Pumpe${nr}`);
             const stats = await ensurePumpeByNr(adapter, nr);
+            await syncKanalAnzeigenamen(adapter);
             if (typeof obj.callback === 'function') {
                 obj.callback({ error: null, stats });
             }
         } catch (e) {
             adapter.log.error(`ensurePumpe: ${e.message || e}`);
+            if (typeof obj.callback === 'function') {
+                obj.callback({ error: e.message || String(e) });
+            }
+        }
+        return true;
+    }
+
+    if (obj.command === 'deletePumpe') {
+        const raw = obj.message;
+        const nr = raw && typeof raw === 'object' ? raw.nr : raw;
+        try {
+            adapter.log.info(`deletePumpe angefordert für Pumpe${nr}`);
+            const stats = await deletePumpeByNr(adapter, nr);
+            if (typeof obj.callback === 'function') {
+                obj.callback({ error: null, stats });
+            }
+        } catch (e) {
+            adapter.log.error(`deletePumpe: ${e.message || e}`);
             if (typeof obj.callback === 'function') {
                 obj.callback({ error: e.message || String(e) });
             }
@@ -111,6 +131,7 @@ async function onMessage(obj) {
         try {
             adapter.log.info(`ensureVentil angefordert für Ventil${nr}`);
             const stats = await ensureVentilByNr(adapter, nr);
+            await syncKanalAnzeigenamen(adapter);
             if (typeof obj.callback === 'function') {
                 obj.callback({ error: null, stats });
             }
@@ -298,6 +319,9 @@ async function runVentilConfigSync() {
     await pruneOrphanVentilDpsFromConfig(adapter).catch((e) =>
         adapter.log.warn(`Ventil-DP-Bereinigung (Tab): ${e.message || e}`),
     );
+    await pruneOrphanPumpeDpsFromConfig(adapter).catch((e) =>
+        adapter.log.warn(`Pumpen-DP-Bereinigung (Tab): ${e.message || e}`),
+    );
 
     await pruneOrphanSchaltzeitDpsFromConfig(adapter).catch((e) =>
         adapter.log.warn(`Schaltzeit-DP-Bereinigung (Tab): ${e.message || e}`),
@@ -327,6 +351,7 @@ async function runVentilConfigSync() {
     }
 
     await syncConfigToAdapter(adapter).catch((e) => adapter.log.warn(`Config-Sync: ${e.message || e}`));
+    await syncKanalAnzeigenamen(adapter).catch((e) => adapter.log.warn(`Objektnamen: ${e.message || e}`));
 }
 
 async function checkStates() {
@@ -457,10 +482,12 @@ async function main() {
         adapter.config = config;
         purgeLegacyFactorySchaltzeitZeit(adapter, { persist: true })
             .then(() => pruneOrphanVentilDpsFromConfig(adapter))
+            .then(() => pruneOrphanPumpeDpsFromConfig(adapter))
             .then(() => pruneOrphanSchaltzeitDpsFromConfig(adapter))
             .then(() => ensureVentilsFromConfigEvents(adapter))
             .then(() => ensureSchaltzeitenFromConfigTimeEvents(adapter))
             .then(() => syncConfigToAdapter(adapter))
+            .then(() => syncKanalAnzeigenamen(adapter))
             .catch((e) =>
                 adapter.log.warn(`Config-Sync nach Speichern: ${e.message || e}`),
             );

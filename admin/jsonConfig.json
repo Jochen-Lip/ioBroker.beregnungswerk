@@ -24,7 +24,7 @@
             "items": {
                 "_tabLayoutCss": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1612",
+                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1613",
                     "sandbox":
                      "allow-same-origin allow-scripts",
                     "style": {
@@ -124,7 +124,7 @@
             "items": {
                 "_tabLayoutCss": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1530",
+                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1680",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "height": 0,
@@ -244,7 +244,7 @@
             "items": {
                 "_tabLayoutCss": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1637",
+                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1688",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "height": 0,
@@ -268,19 +268,10 @@
                 "_infoPumpe": {
                     "type": "staticText",
                     "text": {
-                        "de": "Der Stift öffnet die Pumpenart. Tankpumpe: untere und obere Schwelle, Timer, Schleife wartet. Brunnenpumpe: läuft mit Schleife und Wartung, danach Erholpause. Hauswasserwerk: Freigabe für den Druckschalter.",
-                        "en": "The pencil opens extra functions per pump: tank filling on high or low threshold, pause the loop while the tank fills, night quiet hours, invert on/off, pressure during maintenance and the loop, integrated pressure switch."
+                        "de": "Der Stift öffnet die Zusatzbedingungen. Zusätzliche Steuerung blendet Schwellen, Schalter, Durchfluss und Timer ein. Timer nutzen verzögert Ein und Aus für alle Ventile dieser Pumpe. Ist dort etwas gesetzt, bleibt der Schalter an. Ohne Ventilgesteuert folgt die erste Pumpe allen Ventilen.",
+                        "en": "The pencil opens the extra conditions. Thresholds, analog switch, flow and timer control the pump."
                     },
                     "sm": 12
-                },
-                "pumpModus": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Pumpensteuerung",
-                        "en": "Pump control"
-                    },
-                    "sm": 12,
-                    "default": false
                 },
                 "pumpEvents": {
                     "type": "table",
@@ -687,7 +678,7 @@
             "items": {
                 "_tabLayoutCss": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1671",
+                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1676",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "height": 0,
@@ -794,14 +785,14 @@
                 "_infoPlaceholder7": {
                     "type": "staticText",
                     "text": {
-                        "de": "Nur die Funktionen aus der Vis, als Bild. Unten die Seite wählen. Ohne Datenpunkte. Das Programm arbeitet nur mit inventwo für vis-2: vis-2-widgets-inventwo und vis-2-widgets-icontwo. Die alten Widgets für vis-1 erzeugen Fehler in der Visualisierung.",
-                        "en": "Only the functions from the visualization, as pictures. Choose the page at the bottom. No data points required. The program works only with inventwo for vis-2: vis-2-widgets-inventwo and vis-2-widgets-icontwo. The old widgets for vis-1 cause errors in the visualization."
+                        "de": "Die Ansicht ist ein brauchbares Muster. Unten die Seite wählen. Du kannst und sollst sie im Vis-Editor an den eigenen Garten anpassen: verschieben, weglassen oder eigene Bilder setzen.",
+                        "en": "The view is a usable pattern. Choose the page at the bottom. You can and should adapt it in the vis editor to your own garden: move parts, leave parts out, or use your own pictures."
                     },
                     "sm": 12
                 },
                 "_visAnsicht": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=19",
+                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=20",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "width": "100%",
@@ -832,7 +823,7 @@
                 },
                 "_hilfeAnleitung": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/hilfe.html?v=11",
+                    "url": "./adapter/beregnungswerk/hilfe.html?v=12",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "width": "100%",
