@@ -1,162 +1,171 @@
-# So gießt der Garten
+# Beregnungswerk
 
-Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe und den Tank ein. Jeder Schritt hat ein Bild der aktuellen Seite.
+Read the list first. Then set up the valves, the schedule, the pump and the tank. Each step has a picture of the current page.
 
-Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.
+The visualization is a usable pattern. Adapt it to your own garden. In the vis editor you move cards, leave out what you do not need, and put in your own pictures. The data points stay the same.
 
-## So kommt das Bewässerungswerk drauf
+## Install
 
-1. Links auf **Adapter** tippen.
-2. Den Expertenmodus einschalten.
-3. **Aus eigener URL installieren** öffnen.
-4. Diese Adresse eintragen: `https://github.com/Jochen-Lip/ioBroker.beregnungswerk`
-5. Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.
+Open **Adapters** in ioBroker. Search for Beregnungswerk, add an instance and start it. The dot next to the name must be green.
 
-Auf der Kommandozeile ist es derselbe Weg:
+## Add these adapters first
 
-`iobroker url https://github.com/Jochen-Lip/ioBroker.beregnungswerk`
+Beregnungswerk itself comes next. The programs below are extra. The garden picture stays empty unless Vis 2 is running. The sprinkler cards ship with Beregnungswerk, so no extra program is required for them. In the supplied pattern, `vis-timeandweather` draws the clock and the date, and `vis-2-widgets-gauges` draws the remaining-time ring. If you remove the clock or the ring from the view, you can skip that program. Restart Vis 2 once so the windows arrive.
 
-## Zuerst diese Zusatzprogramme
+### How to add a program
 
-Das Bewässerungswerk selbst steht danach. Die Programme hier kommen extra dazu. Ohne Vis-2 bleibt das Gartenbild leer. Die Karten der Regner bringt das Bewässerungswerk mit, ein extra Programm dafür ist nicht nötig. Für das Muster zeichnet `vis-timeandweather` Uhr und Datum, den Restzeit-Kreis zeichnet `vis-2-widgets-gauges`. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.
+1. Open **Adapters** on the left.
+2. Type the name from the list into the search field.
+3. Press the plus button and start the instance.
+4. The dot next to the name must be green.
 
-### So setzt du ein Programm dazu
+### These must be installed
 
-1. Links auf **Adapter** tippen.
-2. Den Namen aus der Liste ins Suchfeld schreiben.
-3. Auf das Plus tippen und die Instanz starten.
-4. Der Punkt neben dem Namen muss grün sein.
-
-### Diese müssen drauf sein
-
-| | Programm | |
+| | Program | |
 | --- | --- | --- |
-| ![Web-Server](admin/hilfe-bilder/web.png) | **Web-Server** | Zeigt die Seiten im Browser. Oft ist er schon da. Suchname `web`. |
-| ![Vis 2](admin/hilfe-bilder/vis-2.png) | **Vis 2** | Das große Bild vom Garten. Suchname `vis-2`. |
-| ![Karten der Regner](admin/hilfe-bilder/inventwo.png) | **Karten der Regner** | Kommen mit dem Bewässerungswerk. Ein extra Programm ist dafür nicht nötig. Die Wetterzeichen liegen im Bildordner des Adapters. |
-| ![Skriptausführung](admin/hilfe-bilder/javascript.png) | **Skriptausführung** | Macht die Ventile zur richtigen Zeit auf. Kommt mit dem Bewässerungswerk mit. Der Punkt muss grün sein. Suchname `javascript`. |
-| ![Feiertage](admin/hilfe-bilder/feiertage.png) | **Feiertage** | Damit an Feiertagen nicht gegossen wird. Gilt für Deutschland, Österreich, die Schweiz und Italien. Suchname `feiertage`. |
+| Web server | **Web server** | Shows the pages in the browser. It is often already there. Search name `web`. |
+| Vis 2 | **Vis 2** | The large picture of the garden. Search name `vis-2`. |
+| Sprinkler cards | **Sprinkler cards** | They ship with Beregnungswerk. No extra program is required. The weather symbols live in the adapter image folder. |
+| Script engine | **Script engine** | Opens the valves at the right time. It ships with Beregnungswerk. The dot must be green. Search name `javascript`. |
+| Holidays | **Holidays** | Stops watering on public holidays. Covers Germany, Austria, Switzerland and Italy. Search name `feiertage`. |
 
-### Für das mitgelieferte Muster
+### For the supplied pattern
 
-| | Programm | |
+| | Program | |
 | --- | --- | --- |
-| ![Zeit und Datum](admin/hilfe-bilder/zeit-wetter.png) | **Zeit und Datum** | Uhr und Datum im Muster. Suchname `vis-timeandweather`. Ohne die Uhr in der Ansicht kannst du es weglassen. |
-| ![Restzeit-Kreis](admin/hilfe-bilder/messanzeigen.svg) | **Restzeit-Kreis** | Der Kreis auf der laufenden Kachel. Suchname `vis-2-widgets-gauges`. Ohne den Kreis kannst du es weglassen. |
+| Time and date | **Time and date** | Clock and date in the pattern. Search name `vis-timeandweather`. You can skip it if the view has no clock. |
+| Remaining-time ring | **Remaining-time ring** | The ring on the running tile. Search name `vis-2-widgets-gauges`. You can skip it if the view has no ring. |
 
-## Damit Temperatur und Regen eine Zahl zeigen
+## So temperature and rain show a number
 
-Ein Wetterdienst reicht. Die einfache Wahl ist `open-meteo-weather`. Dafür brauchst du kein Konto. Hast du schon `daswetter` oder `weatherunderground`, nimmst du den.
+One weather service is enough. The simple choice is `open-meteo-weather`. It needs no account. If you already use `daswetter` or `weatherunderground`, keep that one.
 
-**Open-Meteo Wetter.** Temperatur, Feuchte und Regen. Suchname `open-meteo-weather`.
+**Open-Meteo Weather.** Temperature, humidity and rain. Search name `open-meteo-weather`.
 
-## Nur wenn du eine Nachricht aufs Handy willst
+## Only if you want a message on your phone
 
-Sonst lässt du den Reiter Nachrichten aus. Einen Dienst genügt.
+Otherwise leave the Messages tab alone. One service is enough.
 
-- **WhatsApp.** Suchname `whatsapp-cmb`. Der ältere Name ist `whatsapp`.
-- **Telegram.** Suchname `telegram`.
-- **E-Mail.** Suchname `email`.
-- **Pushover.** Suchname `pushover`.
+- **WhatsApp.** Search name `whatsapp-cmb`. The older name is `whatsapp`.
+- **Telegram.** Search name `telegram`.
+- **Email.** Search name `email`.
+- **Pushover.** Search name `pushover`.
 
-## Wenn dein Land bei Feiertage nicht dabei ist
+## If your country is missing from Holidays
 
-**Feiertage international.** Nimmst du statt Feiertage. Suchname `public-holidays`.
+**Holidays international.** Use this instead of Holidays. Search name `public-holidays`.
 
-Wenn die Punkte grün sind, startest du das Bewässerungswerk einmal neu. Das Gartenbild legt sich dann von selbst an.
+When the dots are green, restart Beregnungswerk once. The garden picture is created on its own.
 
-## So läuft die Bewässerung
+## How watering runs
 
-Zur eingestellten Uhrzeit geht es los. Die Ventile kommen der Reihe nach, zuerst die kleine Nummer. Ohne Parallelbetrieb läuft dabei ein Ventil, die anderen warten. Mit Parallelbetrieb laufen die angehakten Ventile zur gleichen Zeit. Der Rest der Reihe wartet, bis diese Gruppe fertig ist.
+It starts at the configured time. The valves run in order, lowest number first. With parallel mode off, one valve runs and the others wait. With parallel mode on, the selected valves run at the same time. The rest of the row waits until that group is finished.
 
-Jedes Ventil bleibt so viele Minuten auf, wie bei Dauer steht. In einer Runde bekommt jedes Ventil diese eine Dauer. Steht bei Wiederholungen mehr als 1, kommt dasselbe Ventil in der nächsten Runde noch einmal dran. Zwischen zwei Ventilen liegt eine kurze Pause. Am Ende sind alle Runden durch, dann ist Ruhe.
+Each valve stays open for the minutes set as duration. In one round every valve gets that single duration. If repeats is higher than 1, the same valve runs again in the next round. A short pause sits between two valves. When all rounds are done, the system stays quiet.
 
-Die Gesamtzeit eines Ventils ist Dauer mal Wiederholungen. Läuft das Ventil, zeigt der Kreis auf der Kachel, was davon noch übrig ist.
+The total time of a valve is duration times repeats. While the valve runs, the ring on the tile shows how much of that time is left.
 
-### Pause durch eine Schwelle
+### A threshold can pause a valve
 
-![Schwellen](admin/vis-bilder/seite-schwellen.png)
+Moisture, temperature or the water level can pause a run. The valve closes. The remaining time stays where it is. It continues only when the threshold is clear again.
 
-Feuchte, Temperatur oder der Wasserstand können mitten im Lauf Pause sagen. Dann geht das Ventil zu. Die Restzeit bleibt stehen. Sie läuft erst weiter, wenn die Schwelle wieder frei ist.
+If the level falls below the lower value, the tank switches the selected pump on until the upper value is reached. The same valve then continues at the same point. The other valves wait.
 
-Fällt der Pegel unter den unteren Wert, schaltet der Tank die gewählte Pumpe ein, bis der obere Wert erreicht ist. Danach macht dasselbe Ventil an derselben Stelle weiter. Die übrigen Ventile warten.
+If the threshold is already too high before the start, for example after too much rain, the whole round stays off. A single valve with a blocked threshold is skipped. The others keep running.
 
-Liegt die Schwelle schon vor dem Start darüber, zum Beispiel zu viel Regen, bleibt die ganze Runde aus. Ein einzelnes Ventil mit gesperrter Schwelle wird übersprungen. Die anderen laufen weiter.
+### What leaves a valve out
 
-### Was ein Ventil auslässt
+Repair: this valve stays closed and is skipped. The locked-valve list names it. Maintenance: the valve stays open so you can set the water jet and the angle. The time program skips it while that lasts. Night rest on the pump and the winter pause hold the start.
 
-![Gesperrte Ventile](admin/vis-bilder/seite-sperren.png)
+The Active switch on the pump lets the output follow the controller. With no watering, the output stays off. Invert on/off turns that signal around. The on-delay and the off-delay belong to the pump output and apply to the valves of that pump.
 
-Reparatur: dieses Ventil bleibt zu und kommt nicht dran. Die Liste Gesperrte Ventile nennt es. Wartung: das Ventil geht auf Dauer auf, damit du den Wasserstrahl und den Winkel einstellen kannst. Das Zeitprogramm lässt es dabei aus. Nachtruhe an der Pumpe und die Winterpause halten den Start an.
+## How to set it up
 
-Der Schalter Aktiv an der Pumpe lässt den Ausgang der Steuerung folgen. Ohne Bewässerung bleibt der Ausgang aus. Ein/Aus invertieren dreht dieses Signal. Die Einschalt- und Ausschaltverzögerung hängt am Pumpenausgang und gilt für die Ventile dieser Pumpe.
+Always press **Save** at the bottom left. Otherwise the next open shows the previous values again. In the pencil window, press **Apply** for the same reason.
 
-## So stellst du es ein
+### 1 The sprinklers
 
-Unten links immer auf **Speichern** tippen. Sonst ist beim nächsten Öffnen alles wieder wie vorher. Im Stift-Fenster gilt dasselbe für **Übernehmen**.
+Tab **Valve selection**. One row per sprinkler, with a name and an object id. The name is shown on the tile. The pencil opens duration, repeats and the thresholds. Green is watered, red is not, white has no threshold. Orange is repair, light orange is maintenance.
 
-### 1 Die Regner
+### 2 The schedule
 
-![Ventilauswahl](admin/vis-bilder/seite-einstellung-ventile.png)
+Tab **Schedule**. Leave the time-control switch on, or nothing waters on its own. The boxes are the weekdays. FT is the public holiday. Astro ties the time to sunrise or sunset. The winter pause holds the automatic run for the named period.
 
-Reiter **Ventilauswahl**. Für jeden Regner eine Zeile mit Name und Objekt-ID. Der Name steht auf der Kachel. Der Stift öffnet Dauer, Wiederholungen und die Schwellen. Grün wird bewässert, Rot nicht, Weiß ohne Schwelle. Orange ist Reparatur, Hellorange ist Wartung.
+### 3 The pump
 
-### 2 Die Uhrzeit
+Tab **Pump control**. Active turns automatic mode on, and the output then follows the controller. The pencil opens the conditions. Valve-controlled picks the valves of this pump. If the box is clear, the first pump follows every valve. Extra control shows thresholds, an analog switch, flow and the timers. Current shows the output. Rows with no value stay closed, and the output status stays visible.
 
-![Zeiteinstellung](admin/vis-bilder/seite-einstellung-zeiten.png)
+### 4 The message
 
-Reiter **Zeiteinstellung**. Den Schalter Zeitsteuerung anlassen, sonst gießt nichts von allein. Die Kästen sind die Wochentage. FT ist der Feiertag. Astro hängt die Zeit an Sonnenaufgang oder Sonnenuntergang. Die Winterpause hält die Automatik in dem genannten Zeitraum an.
+Tab **Messages**. Leave everything off if you want no message. Otherwise turn one switch on and press **Test**. If the message arrives, the setup is right. It names the next start, the valve and a fault. The email subject is Irrigation.
 
-### 3 Die Pumpe
+### 5 The tank
 
-![Pumpensteuerung](admin/vis-bilder/seite-einstellung-pumpen.png)
+Tab **Water tank**. Several tanks. The object id is the fill level. The pencil opens three cards. Control pump picks pumps from pump control; output and invert stay there. The lower value switches the pump on, the upper value switches it off. Display active places exactly one element into the vis editor: standard, own picture, water level or level gauge. The box then turns off again.
 
-Reiter **Pumpensteuerung**. Aktiv schaltet den Automatikbetrieb ein, der Ausgang folgt dann der Steuerung. Der Stift öffnet die Bedingungen. Ventilgesteuert wählt die Ventile dieser Pumpe. Ohne den Haken folgt die erste Pumpe allen Ventilen. Zusätzliche Steuerung blendet Schwellen, analogen Schalter, Durchfluss und die Timer ein. Aktuell zeigt den Ausgang. Zeilen ohne Wert bleiben zu, der Ausgangsstatus bleibt sichtbar.
+## How to read the garden picture
 
-### 4 Die Nachricht
+The picture is the pattern. Remove what you do not need in the vis editor. Put your own pictures in place of the supplied ones.
 
-![Nachrichten](admin/vis-bilder/seite-einstellung-nachrichten.png)
+### 6 The overview
 
-Reiter **Nachrichten**. Alles aus lassen, wenn du keine Nachricht willst. Sonst einen Schalter anmachen und auf **Test** tippen. Kommt die Nachricht an, ist es richtig. Sie nennt den nächsten Start, das Ventil und eine Störung. Der E-Mail-Betreff ist Bewässerung.
+The picture for each day. At the top, the valves with name, moisture and switch. The on/off switch at the top left holds watering. Weather and sun sit on the right. Short status is at the bottom left, tank, pipe and pumps at the bottom right. The two buttons at the bottom right open Quick change and the history.
 
-### 5 Der Tank
+### 7 Quick change
 
-![Wassertank](admin/vis-bilder/seite-einstellung-wassertank.png)
+Here you switch automatic mode, winter pause, the valve thresholds, and night rest plus invert for the pumps. The All box writes valve time and repeats into every valve.
 
-Reiter **Wassertank**. Mehrere Tanks. Die Objekt-ID ist der Füllstand. Der Stift öffnet drei Karten. Pumpe steuern wählt Pumpen aus der Pumpensteuerung, Ausgang und Invertieren bleiben dort. Unterer Wert schaltet die Pumpe ein, oberer Wert schaltet sie aus. Darstellung aktiv legt genau ein Element in den Vis-Editor: Standard, Eigenes Bild, Wasserstand oder Pegelanzeige. Danach geht der Haken aus.
+### 8 Times, thresholds and history
 
-## So liest du das Gartenbild
+Switch times lists the planned times and whether they are on or off. Thresholds shows weather, valves and pumps, and the list keeps scrolling. The history names the last runs and the pump messages.
 
-Das Bild ist das Muster. Was du nicht brauchst, nimmst du im Vis-Editor heraus. Eigene Bilder setzt du an die Stelle der mitgelieferten.
+## If something stays empty
 
-### 6 Die Übersicht
+Temperature or rain shows no number: the weather service is missing, or the dot is not green.
 
-![Übersicht](admin/vis-bilder/seite-uebersicht.png)
+The ring is missing while a valve runs: the remaining-time ring for vis-2 is missing, or you removed the ring from the pattern.
 
-Das Bild für jeden Tag. Oben die Ventile mit Namen, Feuchte und Schalter. Der Schalter Ein/Aus oben links hält die Bewässerung an. Rechts Wetter und Sonne. Unten links der Kurzstatus, unten rechts Tank, Leitung und Pumpen. Die zwei Knöpfe unten rechts öffnen Schnell ändern und die Historie.
+Clock or date is missing: Time and date is missing, or you removed the clock from the pattern.
 
-### 7 Schnell ändern
+A public holiday is skipped: Holidays is missing, or the dot is not green.
 
-![Schnell ändern](admin/vis-bilder/seite-schnell.png)
+The sprinkler cards are missing: restart Vis 2 once after the update.
 
-Hier schaltest du Automatik, Winterpause, die Schwellen der Ventile sowie Nachtruhe und Invertieren der Pumpen. Der Haken Alle schreibt Ventilzeit und Wiederholungen in jedes Ventil.
+A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
-### 8 Zeiten, Schwellen und Historie
+## Changelog
 
-![Schaltzeiten](admin/vis-bilder/seite-zeiten.png)
+### 0.2.25
 
-Schaltzeiten listet die geplanten Zeiten und ob sie an oder aus sind. Schwellen zeigt Wetter, Ventile und Pumpen, die Liste rollt weiter. Die Historie nennt die letzten Läufe und die Meldungen der Pumpen.
+- Stopping the adapter also switches configured pumps off. stopEngine is always available to the engine.
+- Startup no longer stops when a state subscription does not return a promise.
 
-## Wenn etwas leer bleibt
+### 0.2.24
 
-Temperatur oder Regen zeigt keine Zahl: der Wetterdienst fehlt oder der Punkt ist nicht grün.
+- The engine reads the instance configuration once at start. Runtime paths follow the current instance.
 
-Der Kreis fehlt, obwohl ein Ventil läuft: Restzeit-Kreis für vis-2 fehlt, oder du hast den Kreis aus dem Muster genommen.
+### 0.2.23
 
-Uhr oder Datum fehlt: Zeit und Datum fehlt, oder du hast die Uhr aus dem Muster genommen.
+- Messages can include every active valve. The mode switch says Manual, and the tank help text is corrected.
 
-Ein Feiertag wird übergangen: Feiertage fehlt, oder der Punkt ist nicht grün.
+### 0.2.22
 
-Die Karten der Regner fehlen: Vis-2 nach dem Update einmal neu starten.
+- A new install has no preset place or instance paths. The JavaScript adapter is optional. Loop membership comes from each valve.
 
-Eine gelöschte Pumpe steht noch im Bild: den Adapter einmal neu starten. Die Karte wird dann aus der Ansicht genommen.
+### 0.2.21
+
+- Installing the adapter replaces an older stock view, including the Winterpause name and the current valve header.
+
+### 0.2.20
+
+- The view uses the name Winterpause, the same name as the schedule tab.
+
+### 0.2.19
+
+- A new system gets the current view: on/off text, winter pause, pipe and valve states. The stock pattern is refreshed. Foreign inputs and outputs stay out.
+
+## License
+
+Copyright (c) 2026 Jochen-Lip
+
+MIT License. The full text is in [LICENSE](LICENSE).

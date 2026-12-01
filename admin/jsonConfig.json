@@ -1080,7 +1080,11 @@
 						"en": "Visualization"
 					},
 					"size": 4,
-					"sm": 12
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_infoVis": {
 					"type": "staticText",
@@ -1088,7 +1092,11 @@
 						"de": "Die Ansicht ist ein brauchbares Muster. Unten die Seite wählen. Du kannst und sollst sie im Vis-Editor an den eigenen Garten anpassen: verschieben, weglassen oder eigene Bilder setzen.",
 						"en": "The view is a usable pattern. Choose the page at the bottom. You can and should adapt it in the vis editor to your own garden: move parts, leave parts out, or use your own pictures."
 					},
-					"sm": 12
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_visAnsicht": {
 					"type": "iframe",
@@ -1100,7 +1108,11 @@
 						"border": "none",
 						"background": "#000"
 					},
-					"sm": 12
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		},
@@ -1119,7 +1131,11 @@
 						"en": "Guide"
 					},
 					"size": 4,
-					"sm": 12
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_hilfeAnleitung": {
 					"type": "iframe",
@@ -1131,7 +1147,11 @@
 						"border": "none",
 						"background": "#f4f7f4"
 					},
-					"sm": 12
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		}
