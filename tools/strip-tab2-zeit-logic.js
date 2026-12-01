@@ -6,8 +6,8 @@
  * Lokal ausführen: node tools/strip-tab2-zeit-logic.js
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 

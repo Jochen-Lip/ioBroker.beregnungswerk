@@ -2,8 +2,8 @@
 
 /* Beregnungswerk – ioBroker Adapter (Datenpunkte unter beregnungswerk.0) */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 const utils = require('@iobroker/adapter-core');
 const {
     syncConfigToAdapter,
@@ -421,7 +421,7 @@ async function deployScript(instance) {
         return false;
     }
 
-    await new Promise((r) => setTimeout(r, 800));
+    await new Promise((r) => adapter.setTimeout(r, 800));
     await enableScriptObject(adapter, instance, adapter.config.autoEnableScript !== false);
 
     await adapter.setStateAsync('info.scriptDeployed', true, true);
@@ -452,7 +452,7 @@ async function startBuiltinEngine() {
     await Promise.race([
         startEngine(adapter),
         new Promise((_, reject) => {
-            setTimeout(() => reject(new Error('Engine-Start Timeout (20s)')), 20000);
+            adapter.setTimeout(() => reject(new Error('Engine-Start Timeout (20s)')), 20000);
         }),
     ]);
     await adapter.setStateAsync('info.scriptDeployed', true, true);

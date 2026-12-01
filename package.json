@@ -41,7 +41,7 @@
     "@iobroker/adapter-react": "2.0.22",
     "@iobroker/dev-server": "^0.8.0",
     "@iobroker/eslint-config": "^2.3.4",
-    "@iobroker/testing": "^5.2.2",
+    "@iobroker/testing": "^6.3.4",
     "@material-ui/core": "^4.12.4",
     "@tsconfig/node20": "^20.1.9",
     "@types/iobroker": "npm:@iobroker/types@^7.2.2",
@@ -82,8 +82,7 @@
     "dev-server:setup": "dev-server setup && node tools/ensure-dev-dependencies.js",
     "dev-server:upload": "dev-server upload",
     "dev-server:run": "node tools/ensure-dev-dependencies.js && dev-server run",
-    "dev-server:watch": "node tools/ensure-dev-dependencies.js && dev-server watch",
-    "postinstall": "node lib/linkInstallDir.js && node lib/installCardFix.js"
+    "dev-server:watch": "node tools/ensure-dev-dependencies.js && dev-server watch"
   },
   "bugs": {
     "url": "https://github.com/Jochen-Lip/ioBroker.beregnungswerk/issues"

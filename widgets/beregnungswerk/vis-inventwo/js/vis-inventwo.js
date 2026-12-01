@@ -4,6 +4,8 @@
 	Copyright 2021 jkvarel jkvarel@inventwo.com
 */
 "use strict";
+const WIDGET_TIMEOUT = setTimeout;
+const WIDGET_INTERVAL = setInterval;
 if (window.vis && vis.binds && vis.binds["vis-inventwo"]) {
 /* bereits vom Adapter vis-inventwo geladen */
 } else {
@@ -1512,7 +1514,7 @@ vis.binds["vis-inventwo"] = {
 			timeoutVal = 0;
 		}
 
-		setTimeout(function () {
+		WIDGET_TIMEOUT(function () {
 
 			$(".isNavigation").each(function (el) {
 
@@ -1980,7 +1982,7 @@ vis.binds["vis-inventwo"] = {
 		}
 
 		if (data.iPopUpCloseAfterSeconds > 0) {
-			closeTimeout = setTimeout(function () {
+			closeTimeout = WIDGET_TIMEOUT(function () {
 				closePopUp();
 			}, data.iPopUpCloseAfterSeconds * 1000);
 		}
@@ -2178,7 +2180,7 @@ vis.binds["vis-inventwo"] = {
 						if (data.iTextTrue != undefined)
 							$this.find(".vis-inventwo-button-text").html(data.iTextTrue);
 
-						setTimeout(function () {
+						WIDGET_TIMEOUT(function () {
 							let border = data.iBorderSize + "px " + data.iBorderStyle + " " + data.iBorderColor;
 
 							elem.get(0).style.setProperty("--background", data.iButtonCol);
@@ -2261,7 +2263,7 @@ vis.binds["vis-inventwo"] = {
 						}
 
 						if (data.iStateResponseTime > 0) {
-							setTimeout(function () {
+							WIDGET_TIMEOUT(function () {
 
 								let backCol = data.iButtonCol;
 								let shadowCol = data.iShadowColor;
@@ -2325,7 +2327,7 @@ vis.binds["vis-inventwo"] = {
 				}
 
 				if (data.iStateResetValueTime > 0) {
-					setTimeout(function () {
+					WIDGET_TIMEOUT(function () {
 						vis.setValue(oid, oldValue);
 						delete vis.settings[data.wid];
 					}, data.iStateResetValueTime);
@@ -2391,7 +2393,7 @@ vis.binds["vis-inventwo"] = {
 						if (data.iTextTrue != undefined)
 							$this.find(".vis-inventwo-button-text").html(data.iTextTrue);
 
-						setTimeout(function () {
+						WIDGET_TIMEOUT(function () {
 							let border = data.iBorderSize + "px " + data.iBorderStyle + " " + data.iBorderColor;
 
 							elem.get(0).style.setProperty("--background", data.iButtonCol);
@@ -2474,7 +2476,7 @@ vis.binds["vis-inventwo"] = {
 						}
 
 						if (data.iStateResponseTime > 0) {
-							setTimeout(function () {
+							WIDGET_TIMEOUT(function () {
 
 								let backCol = data.iButtonCol;
 								let shadowCol = data.iShadowColor;
@@ -2921,7 +2923,7 @@ vis.binds["vis-inventwo"] = {
 				}
 
 				if (timeout == null) {
-					timeout = setTimeout(function () {
+					timeout = WIDGET_TIMEOUT(function () {
 						let val = vis.binds["vis-inventwo"].convertValue(data.value);
 						let oldValue = parseFloat(vis.states[oid + ".val"]);
 
@@ -2946,7 +2948,7 @@ vis.binds["vis-inventwo"] = {
 					if (data.iTextTrue != undefined)
 						$this.find(".vis-inventwo-button-text").html(data.iTextTrue);
 
-					setTimeout(function () {
+					WIDGET_TIMEOUT(function () {
 						let shadow = data.iShadowXOffset + "px " + data.iShadowYOffset + "px " + data.iShadowBlur + "px " + data.iShadowSpread + "px " + data.iShadowColor + ",inset " +
 							data.iShadowInnerXOffset + "px " + data.iShadowInnerYOffset + "px " + data.iShadowInnerBlur + "px " + data.iShadowInnerSpread + "px " + data.iShadowInnerColor;
 						let border = data.iBorderSize + "px " + data.iBorderStyle + " " + data.iBorderColor;
@@ -2972,7 +2974,7 @@ vis.binds["vis-inventwo"] = {
 					if (data.iTextTrue != undefined)
 						$this.find(".vis-inventwo-button-text").html(data.iTextTrue);
 
-					setTimeout(function () {
+					WIDGET_TIMEOUT(function () {
 
 						let backCol = data.iButtonCol;
 						let shadowCol = data.iShadowColor;
@@ -3066,12 +3068,12 @@ vis.binds["vis-inventwo"] = {
 		function create(el, data) {
 
 			if (vis.editMode) {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.binds["vis-inventwo"].updateJsonTableFields();
 				}, 100);
 
 				$(el).parent().on("mouseup click", function () {
-					setTimeout(function () {
+					WIDGET_TIMEOUT(function () {
 						vis.binds["vis-inventwo"].updateJsonTableFields();
 					}, 100);
 				});
@@ -3498,7 +3500,7 @@ vis.binds["vis-inventwo"] = {
 
 			if (data.iTableRefreshRate > 0 && !vis.editMode) {
 
-				setInterval(function () {
+				WIDGET_INTERVAL(function () {
 					create(el, data);
 				}, data.iTableRefreshRate * 1000);
 			}
@@ -4692,7 +4694,7 @@ vis.binds["vis-inventwo"] = {
 					pseudoElem.css('grid-row', dataNew.iGridRow + "/ span " + dataNew.iGridRowSpan);
 				}
 
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					let pElem = $('#' + pseudoElemId);
 
 					let offsetX = 0;
@@ -4720,7 +4722,7 @@ vis.binds["vis-inventwo"] = {
 
 			//Felder beim reinziehen eines Widgets aktualisieren
 			if (vis.editMode) {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.binds["vis-inventwo"].updateUniversalDataFields();
 				}, 100);
 			}
@@ -4764,14 +4766,14 @@ vis.binds["vis-inventwo"] = {
 
 				if (vis.editMode) {
 					$(el).parent().on("mouseup click", function () {
-						setTimeout(function () {
+						WIDGET_TIMEOUT(function () {
 							vis.binds["vis-inventwo"].updateUniversalDataFields();
 							//vis.binds["vis-inventwo"].hideImgFilterFields();
 						}, 100);
 					});
 
 					$(".group-control").on("mouseup click", function () {
-						setTimeout(function () {
+						WIDGET_TIMEOUT(function () {
 							vis.binds["vis-inventwo"].hideImgFilterFields();
 						}, 100);
 					});
@@ -4816,7 +4818,7 @@ vis.binds["vis-inventwo"] = {
 
 				if (dataNew.iContentType == "clock_analog") {
 
-					setTimeout(function () {
+					WIDGET_TIMEOUT(function () {
 
 						let date = getTime(dataNew.iClockTimezone);
 						let hour = date.hour;
@@ -4841,7 +4843,7 @@ vis.binds["vis-inventwo"] = {
 							handSec.css("display", "none");
 						}
 
-						setInterval(function () {
+						WIDGET_INTERVAL(function () {
 							date = getTime(dataNew.iClockTimezone);
 							hour = date.hour;
 							minutes = date.minutes;
@@ -4865,7 +4867,7 @@ vis.binds["vis-inventwo"] = {
 
 				} else if (dataNew.iContentType == "clock_digital") {
 
-					setTimeout(function () {
+					WIDGET_TIMEOUT(function () {
 
 						let date = getTime(dataNew.iClockTimezone);
 						let hour = date.hour;
@@ -4882,7 +4884,7 @@ vis.binds["vis-inventwo"] = {
 
 						timeContainer.text(fullTime);
 
-						setInterval(function () {
+						WIDGET_INTERVAL(function () {
 							date = date = getTime(dataNew.iClockTimezone);
 							hour = date.hour;
 							minutes = date.minutes;
@@ -5241,7 +5243,7 @@ vis.binds["vis-inventwo"] = {
 		});
 
 		colorPicker.on('input:end', function (){
-			setTimeout(function (){
+			WIDGET_TIMEOUT(function (){
 				isMoving = false;
 			},100);
 		});
@@ -5297,13 +5299,13 @@ vis.binds["vis-inventwo"] = {
 	updateColorPickerFieldsClick: function (el) {
 		if (vis.editMode) {
 			$(el).parent().on("mouseup click", function () {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.binds["vis-inventwo"].updateColorPickerFields();
 				}, 100);
 			});
 
 			$(".group-control").on("mouseup click", function () {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.binds["vis-inventwo"].updateColorPickerFields();
 				}, 100);
 			});
@@ -5796,7 +5798,7 @@ vis.binds["vis-inventwo"] = {
 
 		if (vis.editMode) {
 			$(e).parent().on("mouseup click", function () {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.activeWidgets.forEach(function (el) {
 						let data = vis.views[vis.activeView].widgets[el].data;
 
@@ -6150,7 +6152,7 @@ vis.binds["vis-inventwo"] = {
 			$(el).html(html);
 
 			//Bindings
-			setTimeout(function () {
+			WIDGET_TIMEOUT(function () {
 				if (createEvents) {
 					values.forEach((val, index) => {
 						vis.binds["vis-inventwo"].handleCheckbox(el, dataNew, index);
@@ -6349,7 +6351,7 @@ vis.binds["vis-inventwo"] = {
 			$(el).before($(s));
 
 			//Bindings
-			setTimeout(function () {
+			WIDGET_TIMEOUT(function () {
 				if (createEvents) {
 					values.forEach((val, index) => {
 						vis.binds["vis-inventwo"].handleCheckbox(el, dataNew, index);
@@ -6797,13 +6799,13 @@ vis.binds["vis-inventwo"] = {
 	updateColorSliderFieldsClick: function (el) {
 		if (vis.editMode) {
 			$(el).parent().on("mouseup click", function () {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.binds["vis-inventwo"].updateColorSliderFields();
 				}, 100);
 			});
 
 			$(".group-control").on("mouseup click", function () {
-				setTimeout(function () {
+				WIDGET_TIMEOUT(function () {
 					vis.binds["vis-inventwo"].updateColorSliderFields();
 				}, 100);
 			});
@@ -7074,7 +7076,7 @@ vis.binds["vis-inventwo"] = {
 		let $widget = $('#' + wid);
 
 		if (!$widget.length) {
-			return setTimeout(function () {
+			return WIDGET_TIMEOUT(function () {
 				vis.binds['vis-inventwo'].gridWidget(wid, data);
 			}, 100);
 		}

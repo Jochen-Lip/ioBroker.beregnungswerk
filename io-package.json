@@ -4,7 +4,16 @@
     "version": "0.2.25",
     "titleLang": {
       "en": "Beregnungswerk",
-      "de": "Beregnungswerk"
+      "de": "Beregnungswerk",
+      "ru": "Beregnungswerk",
+      "pt": "Beregnungswerk",
+      "nl": "Beregnungswerk",
+      "fr": "Beregnungswerk",
+      "it": "Beregnungswerk",
+      "es": "Beregnungswerk",
+      "pl": "Beregnungswerk",
+      "uk": "Beregnungswerk",
+      "zh-cn": "Beregnungswerk"
     },
     "authors": [
       "Jochen Lip <jochen.lip@gmail.com>"
@@ -12,116 +21,108 @@
     "news": {
       "0.2.25": {
         "en": "Stopping the adapter also switches configured pumps off. stopEngine is always available to the engine.",
-        "de": "Beim Stopp des Adapters gehen auch die konfigurierten Pumpen aus. stopEngine steht der Engine immer zur Verfügung."
+        "de": "Beim Stopp des Adapters gehen auch die konfigurierten Pumpen aus. stopEngine steht der Engine immer zur Verfügung.",
+        "ru": "Остановка адаптера также выключает настроенные насосы. stopEngine всегда доступен движку.",
+        "pt": "Parar o adaptador também desliga as bombas configuradas. stopEngine fica sempre disponível para o motor.",
+        "nl": "Het stoppen van de adapter schakelt ook de ingestelde pompen uit. stopEngine is altijd beschikbaar voor de engine.",
+        "fr": "L'arrêt de l'adaptateur éteint aussi les pompes configurées. stopEngine reste toujours disponible pour le moteur.",
+        "it": "L'arresto dell'adattatore spegne anche le pompe configurate. stopEngine è sempre disponibile per il motore.",
+        "es": "Detener el adaptador también apaga las bombas configuradas. stopEngine está siempre disponible para el motor.",
+        "pl": "Zatrzymanie adaptera wyłącza też skonfigurowane pompy. stopEngine jest zawsze dostępne dla silnika.",
+        "uk": "Зупинка адаптера також вимикає налаштовані насоси. stopEngine завжди доступний рушію.",
+        "zh-cn": "停止适配器时也会关闭已配置的水泵。stopEngine 始终可供引擎调用。"
       },
       "0.2.24": {
         "en": "The engine reads the instance configuration once at start. Runtime paths follow the current instance.",
-        "de": "Die Engine liest die Instanz-Konfiguration beim Start nur einmal. Die Laufzeitpfade folgen der aktuellen Instanz."
+        "de": "Die Engine liest die Instanz-Konfiguration beim Start nur einmal. Die Laufzeitpfade folgen der aktuellen Instanz.",
+        "ru": "Движок читает конфигурацию экземпляра один раз при запуске. Пути выполнения следуют текущему экземпляру.",
+        "pt": "O motor lê a configuração da instância uma vez no arranque. Os caminhos de execução seguem a instância atual.",
+        "nl": "De engine leest de instantieconfiguratie eenmaal bij de start. De runtimepaden volgen de huidige instantie.",
+        "fr": "Le moteur lit la configuration de l'instance une fois au démarrage. Les chemins d'exécution suivent l'instance actuelle.",
+        "it": "Il motore legge la configurazione dell'istanza una volta all'avvio. I percorsi di runtime seguono l'istanza attuale.",
+        "es": "El motor lee la configuración de la instancia una vez al iniciar. Las rutas de ejecución siguen la instancia actual.",
+        "pl": "Silnik odczytuje konfigurację instancji raz przy starcie. Ścieżki działania podążają za bieżącą instancją.",
+        "uk": "Рушій читає конфігурацію екземпляра один раз під час запуску. Шляхи виконання відповідають поточному екземпляру.",
+        "zh-cn": "引擎在启动时只读取一次实例配置。运行路径跟随当前实例。"
       },
       "0.2.23": {
         "en": "Messages can include every active valve. The mode switch says Manual, and the tank help text is corrected.",
-        "de": "Nachrichten können jedes aktive Ventil nennen. Der Modus-Schalter heißt Manuell, der Tank-Hilfetext ist korrigiert."
+        "de": "Nachrichten können jedes aktive Ventil nennen. Der Modus-Schalter heißt Manuell, der Tank-Hilfetext ist korrigiert.",
+        "ru": "Сообщения могут называть каждый активный клапан. Переключатель режима называется «Вручную», текст справки бака исправлен.",
+        "pt": "As mensagens podem incluir cada válvula ativa. O interruptor de modo diz Manual e o texto de ajuda do depósito foi corrigido.",
+        "nl": "Meldingen kunnen elke actieve klep noemen. De modusschakelaar heet Handmatig en de helptekst van de tank is gecorrigeerd.",
+        "fr": "Les messages peuvent citer chaque vanne active. Le commutateur de mode indique Manuel et le texte d'aide du réservoir est corrigé.",
+        "it": "I messaggi possono includere ogni valvola attiva. L'interruttore di modalità dice Manuale e il testo di aiuto del serbatoio è corretto.",
+        "es": "Los mensajes pueden incluir cada válvula activa. El interruptor de modo dice Manual y el texto de ayuda del depósito está corregido.",
+        "pl": "Komunikaty mogą wymieniać każdy aktywny zawór. Przełącznik trybu nazywa się Ręczny, a tekst pomocy zbiornika jest poprawiony.",
+        "uk": "Повідомлення можуть називати кожен активний клапан. Перемикач режиму називається «Вручну», текст довідки бака виправлено.",
+        "zh-cn": "消息可以列出每个正在工作的阀门。模式开关显示为手动，水箱的帮助文字已经更正。"
       },
       "0.2.22": {
         "en": "A new install has no preset place or instance paths. The JavaScript adapter is optional. Loop membership comes from each valve.",
-        "de": "Eine neue Installation hat keinen festen Ort und keine festen Instanzpfade. Der JavaScript-Adapter ist optional. Die Schleife gilt je Ventil."
+        "de": "Eine neue Installation hat keinen festen Ort und keine festen Instanzpfade. Der JavaScript-Adapter ist optional. Die Schleife gilt je Ventil.",
+        "ru": "Новая установка не задаёт место и пути экземпляра. Адаптер JavaScript необязателен. Участие в цикле задаётся для каждого клапана.",
+        "pt": "Uma instalação nova não tem local nem caminhos de instância predefinidos. O adaptador JavaScript é opcional. A participação no ciclo vem de cada válvula.",
+        "nl": "Een nieuwe installatie heeft geen vaste plaats of instantiepaden. De JavaScript-adapter is optioneel. De lus geldt per klep.",
+        "fr": "Une nouvelle installation n'a ni lieu ni chemins d'instance prédéfinis. L'adaptateur JavaScript est facultatif. L'appartenance à la boucle vient de chaque vanne.",
+        "it": "Una nuova installazione non ha luogo né percorsi di istanza preimpostati. L'adattatore JavaScript è facoltativo. L'appartenenza al ciclo dipende da ogni valvola.",
+        "es": "Una instalación nueva no tiene lugar ni rutas de instancia predefinidas. El adaptador JavaScript es opcional. La pertenencia al ciclo sale de cada válvula.",
+        "pl": "Nowa instalacja nie ma ustalonego miejsca ani ścieżek instancji. Adapter JavaScript jest opcjonalny. Przynależność do pętli wynika z każdego zaworu.",
+        "uk": "Нова інсталяція не задає місце й шляхи екземпляра. Адаптер JavaScript необов’язковий. Участь у циклі задається для кожного клапана.",
+        "zh-cn": "新安装没有预设地点，也没有固定的实例路径。JavaScript 适配器是可选的。是否加入循环由每个阀门单独决定。"
       },
       "0.2.21": {
         "en": "Installing the adapter replaces an older stock view, including the Winterpause name and the current valve header.",
-        "de": "Die Installation ersetzt eine ältere mitgelieferte Ansicht, einschließlich des Namens Winterpause und der aktuellen Ventilzeile."
+        "de": "Die Installation ersetzt eine ältere mitgelieferte Ansicht, einschließlich des Namens Winterpause und der aktuellen Ventilzeile.",
+        "ru": "Установка адаптера заменяет старый стандартный вид, включая имя Winterpause и текущий заголовок клапана.",
+        "pt": "A instalação do adaptador substitui uma vista padrão antiga, incluindo o nome Winterpause e o cabeçalho atual da válvula.",
+        "nl": "De installatie vervangt een oudere meegeleverde weergave, inclusief de naam Winterpause en de huidige klepkop.",
+        "fr": "L'installation remplace une vue fournie plus ancienne, y compris le nom Winterpause et l'en-tête actuel de la vanne.",
+        "it": "L'installazione sostituisce una vista inclusa più vecchia, compreso il nome Winterpause e l'intestazione attuale della valvola.",
+        "es": "La instalación sustituye una vista incluida más antigua, incluido el nombre Winterpause y la cabecera actual de la válvula.",
+        "pl": "Instalacja zastępuje starszy widok dostarczony z adapterem, w tym nazwę Winterpause i aktualny nagłówek zaworu.",
+        "uk": "Встановлення адаптера замінює старіший стандартний вигляд, включно з назвою Winterpause і поточним заголовком клапана.",
+        "zh-cn": "安装适配器会替换较旧的内置视图，包括名称 Winterpause 和当前的阀门标题行。"
       },
       "0.2.20": {
         "en": "The view uses the name Winterpause, the same name as the schedule tab.",
-        "de": "Die Ansicht verwendet den Namen Winterpause, denselben Namen wie die Zeiteinstellung."
+        "de": "Die Ansicht verwendet den Namen Winterpause, denselben Namen wie die Zeiteinstellung.",
+        "ru": "Вид использует имя Winterpause, то же имя, что и вкладка расписания.",
+        "pt": "A vista usa o nome Winterpause, o mesmo nome do separador de horários.",
+        "nl": "De weergave gebruikt de naam Winterpause, dezelfde naam als het tabblad tijdschema.",
+        "fr": "La vue utilise le nom Winterpause, le même nom que l'onglet des horaires.",
+        "it": "La vista usa il nome Winterpause, lo stesso nome della scheda orari.",
+        "es": "La vista usa el nombre Winterpause, el mismo nombre que la pestaña de horarios.",
+        "pl": "Widok używa nazwy Winterpause, tej samej co karta harmonogramu.",
+        "uk": "Вигляд використовує назву Winterpause, ту саму, що й вкладка розкладу.",
+        "zh-cn": "视图使用名称 Winterpause，与时间设置页使用的名称相同。"
       },
       "0.2.19": {
         "en": "A new system gets the current view: on/off text, winter pause, pipe and valve states. The stock pattern is refreshed. Foreign inputs and outputs stay out.",
-        "de": "Ein neues System bekommt die aktuelle Ansicht: Ein/Aus, Winterpause, Leitung und Ventilzustände. Das mitgelieferte Muster wird nachgezogen. Fremde Ein- und Ausgänge bleiben draußen."
-      },
-      "0.2.18": {
-        "en": "The visualization tab shows the valve states: ready, maintenance, repair, pause, remaining time, winter pause and the pipe.",
-        "de": "Der Reiter Visualisierung zeigt die Zustände der Ventile: Bereit, Wartung, Reparatur, Pause, Restzeit, Winterpause und die Leitung."
-      },
-      "0.2.17": {
-        "en": "Clean first install. The view binds no foreign inputs or outputs. Help and visualization match the current pattern for pump, tank and valves.",
-        "de": "Saubere Erstinstallation. Die Ansicht bindet keine fremden Ein- und Ausgänge. Hilfe und Visualisierung entsprechen dem aktuellen Muster für Pumpe, Tank und Ventile."
-      },
-      "0.2.16": {
-        "en": "First-install version. The visualization is the current garden view and is created with all pictures on a new system.",
-        "de": "Version für die Erstinstallation. Die Visualisierung ist die aktuelle Gartenansicht und wird auf einem neuen System mit allen Bildern angelegt."
-      },
-      "0.2.15": {
-        "en": "Weather rows use the adapter's own values and the same icons as the complete view. The schedule button stays visible.",
-        "de": "Die Wetterzeilen nutzen die eigenen Werte des Adapters und dieselben Icons wie die vollständige Ansicht. Der Zeiten-Knopf bleibt sichtbar."
-      },
-      "0.2.14": {
-        "en": "Weather and status icons come from the adapter picture folder. Each line stays on one row, and the autostart text no longer overlaps the next start time.",
-        "de": "Wetter- und Statusicons kommen aus dem Bildordner des Adapters. Jede Zeile bleibt in einer Reihe, und der Autostart-Satz liegt nicht mehr auf der nächsten Startzeit."
-      },
-      "0.2.13": {
-        "en": "The old vis-1 cards i-vis-universal are now normal vis-2 HTML widgets. The page no longer needs vis-inventwo.",
-        "de": "Die alten Vis-1-Karten i-vis-universal sind jetzt normale Vis-2-HTML-Widgets. Die Seite braucht dafür kein vis-inventwo mehr."
-      },
-      "0.2.12": {
-        "en": "The tested cards are drawn by the adapter itself, so the page matches the local view without the separate vis-inventwo adapter. The tank uses the adapter's own level.",
-        "de": "Die Karten der Testansicht zeichnet der Adapter selbst. Die Seite entspricht damit der lokalen Ansicht, auch ohne den Adapter vis-inventwo. Der Tank zeigt den eigenen Füllstand."
-      },
-      "0.2.11": {
-        "en": "On installation the whole picture folder is created and every picture is copied to vis-2.0/beregnungswerk/vis-bilder. Missing pictures are copied again on a later start.",
-        "de": "Bei der Installation wird der ganze Bildordner angelegt und jedes Bild nach vis-2.0/beregnungswerk/vis-bilder kopiert. Fehlende Bilder werden bei einem späteren Start nachgezogen."
-      },
-      "0.2.10": {
-        "en": "The tested view's cards are part of the adapter, so the page draws them without the separate vis-inventwo adapter.",
-        "de": "Die Karten der getesteten Ansicht gehören zum Adapter. Die Seite zeichnet sie ohne den separaten Adapter vis-inventwo."
-      },
-      "0.2.9": {
-        "en": "The adapter starts again without the gauge widget set. vis-inventwo and vis-2-widgets-gauges stay separate programs for the garden picture.",
-        "de": "Der Adapter startet wieder ohne das Messanzeigen-Widget. vis-inventwo und vis-2-widgets-gauges bleiben eigene Programme für das Gartenbild."
-      },
-      "0.2.8": {
-        "en": "The view is the tested garden page again, including cards, remaining-time ring, schedules, thresholds and the tank. vis-inventwo and vis-2-widgets-gauges are required.",
-        "de": "Die Ansicht ist wieder die getestete Gartenseite mit Karten, Restzeit-Kreis, Zeiten, Schwellen und Tank. Dafür werden vis-inventwo und vis-2-widgets-gauges gebraucht."
-      },
-      "0.2.7": {
-        "en": "The view shows the weather symbols, the schedule button and visible repair and maintenance switches. Valve buttons control the adapter.",
-        "de": "Die Ansicht zeigt die Wettersymbole, den Zeiten-Knopf und sichtbare Schalter für Reparatur und Wartung. Die Ventilknöpfe schalten den Adapter."
-      },
-      "0.2.6": {
-        "en": "The progress ring and the switches are drawn by the view itself, so a new system no longer needs the gauges widget set.",
-        "de": "Der Restzeit-Kreis und die Schalter zeichnet die Ansicht selbst. Ein neues System braucht dafür kein Messanzeigen-Widget mehr."
-      },
-      "0.2.5": {
-        "en": "The view uses the adapter's own values and draws the cards without the inventwo widget set.",
-        "de": "Die Ansicht nutzt die eigenen Werte des Adapters und zeichnet die Karten ohne das inventwo-Widget-Set."
-      },
-      "0.2.4": {
-        "en": "The tank and the other pictures are loaded from the adapter picture folder, so they appear on a new system.",
-        "de": "Der Tank und die übrigen Bilder kommen aus dem Bildordner des Adapters und erscheinen damit auf einem neuen System."
-      },
-      "0.2.3": {
-        "en": "The visualization pictures, including the png and gif folders, are part of the adapter and are copied onto a new system.",
-        "de": "Die Bilder der Ansicht, einschließlich der png- und gif-Ordner, gehören zum Adapter und werden auf einem neuen System angelegt."
-      },
-      "0.2.2": {
-        "en": "Help with the watering sequence, thresholds, maintenance and the ready tile. The visualization shows the functions as pictures.",
-        "de": "Hilfe mit Ablauf, Schwellen, Wartung und der Bereit-Kachel. Die Visualisierung zeigt die Funktionen als Bilder."
-      },
-      "0.2.1": {
-        "en": "Update without reinstall. Pump types tank, well and domestic waterworks with thresholds, switch, flow meter and timer. Maintenance and repair stay separate.",
-        "de": "Update ohne Neuinstallation. Pumpenarten Tank, Brunnen und Hauswasserwerk mit Schwellen, Schalter, Durchfluss und Timer. Wartung und Reparatur bleiben getrennt."
-      },
-      "0.2.0": {
-        "en": "Installable from GitHub. Messages can include pause, valve settings, astro, schedules, maintenance and a user-defined section.",
-        "de": "Direkt von GitHub installierbar. Nachrichten können Pause, Ventil-Einstellungen, Astro, Schaltzeiten, Wartung und eine eigene Anzeige enthalten."
-      },
-      "0.1.0": {
-        "en": "Fresh project: local dev-server, all data points under beregnungswerk.0, test hardware under beregnungswerk.0.Test",
-        "de": "Neues Projekt: lokaler Dev-Server, alle Datenpunkte unter beregnungswerk.0, Test-Hardware unter beregnungswerk.0.Test"
+        "de": "Ein neues System bekommt die aktuelle Ansicht: Ein/Aus, Winterpause, Leitung und Ventilzustände. Das mitgelieferte Muster wird nachgezogen. Fremde Ein- und Ausgänge bleiben draußen.",
+        "ru": "Новая система получает текущий вид: текст вкл/выкл, зимняя пауза, трубопровод и состояния клапанов. Стандартный шаблон обновляется. Чужие входы и выходы не используются.",
+        "pt": "Um sistema novo recebe a vista atual: texto ligar/desligar, pausa de inverno, tubagem e estados das válvulas. O modelo incluído é atualizado. Entradas e saídas alheias ficam de fora.",
+        "nl": "Een nieuw systeem krijgt de huidige weergave: aan/uit-tekst, winterpauze, leiding en klepstanden. Het meegeleverde patroon wordt bijgewerkt. Vreemde in- en uitgangen blijven buiten.",
+        "fr": "Un nouveau système reçoit la vue actuelle : texte marche/arrêt, pause hivernale, conduite et états des vannes. Le modèle fourni est mis à jour. Les entrées et sorties étrangères restent exclues.",
+        "it": "Un sistema nuovo riceve la vista attuale: testo on/off, pausa invernale, tubazione e stati delle valvole. Il modello incluso viene aggiornato. Ingressi e uscite esterni restano esclusi.",
+        "es": "Un sistema nuevo recibe la vista actual: texto de encendido/apagado, pausa de invierno, tubería y estados de las válvulas. El patrón incluido se actualiza. Las entradas y salidas ajenas quedan fuera.",
+        "pl": "Nowy system dostaje aktualny widok: tekst włącz/wyłącz, przerwa zimowa, rura i stany zaworów. Dostarczony wzorzec jest odświeżany. Obce wejścia i wyjścia pozostają poza nim.",
+        "uk": "Нова система отримує поточний вигляд: текст увімк./вимк., зимова пауза, трубопровід і стани клапанів. Стандартний шаблон оновлюється. Чужі входи й виходи не використовуються.",
+        "zh-cn": "新系统获得当前视图：开/关文字、冬季暂停、管道和阀门状态。内置样板会一并更新。外部输入和输出不会被绑定进来。"
       }
     },
     "desc": {
       "en": "Automatic irrigation: loop mode, weather data, cistern pump, notifications. The number of valves follows the setup.",
-      "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung."
+      "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung.",
+      "ru": "Автоматический полив: режим цикла, погодные данные, насос цистерны, уведомления. Число клапанов задаётся при настройке.",
+      "pt": "Rega automática: modo de ciclo, dados meteorológicos, bomba da cisterna, notificações. O número de válvulas segue a configuração.",
+      "nl": "Automatische beregening: lusmodus, weergegevens, cisternepomp, meldingen. Het aantal kleppen volgt de instelling.",
+      "fr": "Arrosage automatique : mode boucle, données météo, pompe de citerne, notifications. Le nombre de vannes suit la configuration.",
+      "it": "Irrigazione automatica: modalità ciclo, dati meteo, pompa della cisterna, notifiche. Il numero di valvole segue la configurazione.",
+      "es": "Riego automático: modo de ciclo, datos meteorológicos, bomba de cisterna, notificaciones. El número de válvulas sigue la configuración.",
+      "pl": "Automatyczne nawadnianie: tryb pętli, dane pogodowe, pompa cysterny, powiadomienia. Liczba zaworów wynika z konfiguracji.",
+      "uk": "Автоматичний полив: режим циклу, погодні дані, насос цистерни, сповіщення. Кількість клапанів задається під час налаштування.",
+      "zh-cn": "自动灌溉：循环模式、天气数据、水箱泵和通知。阀门数量随具体配置而定。"
     },
     "keywords": [
       "Bewässerung",
@@ -149,17 +150,12 @@
     "tier": 3,
     "dependencies": [
       {
-        "js-controller": ">=5.7.3"
-      }
-    ],
-    "optionalDependencies": [
-      {
-        "javascript": ">=5.0.0"
+        "js-controller": ">=6.0.11"
       }
     ],
     "globalDependencies": [
       {
-        "admin": ">=6.0.0"
+        "admin": ">=7.6.20"
       }
     ],
     "adminUI": {

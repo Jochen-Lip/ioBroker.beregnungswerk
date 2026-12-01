@@ -6,8 +6,8 @@
  * Tab-1-Funktionen bleiben unberührt.
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const file = path.join(ROOT, 'admin/tab-layout-inject.html');

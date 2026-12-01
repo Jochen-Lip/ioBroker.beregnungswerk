@@ -7,9 +7,9 @@
  * Installiert nur, wenn noch keine Instanz existiert (z. B. javascript.0).
  */
 
-const fs = require('fs');
-const path = require('path');
-const { execFileSync, execSync } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync, execSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
 const DEV_ROOT = path.join(ROOT, '.dev-server');
