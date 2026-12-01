@@ -1,861 +1,1139 @@
 {
-    "type": "tabs",
-    "i18n": true,
-    "iconPosition": "top",
-    "tabsStyle": {
-        "backgroundColor": "transparent",
-        "minHeight": 96,
-        "alignItems": "flex-end",
-        "boxSizing": "border-box",
-        "backgroundImage": "linear-gradient(180deg, rgba(0, 52, 26, 0.32) 0%, rgba(0, 28, 14, 0.08) 48%, rgba(0, 28, 14, 0.58) 82%, rgba(0, 28, 14, 0.72) 100%), url(adapter/beregnungswerk/gras-hintergrund.png)",
-        "backgroundSize": "cover",
-        "backgroundPosition": "center bottom",
-        "backgroundRepeat": "no-repeat",
-        "color": "#e0e0e0"
-    },
-    "items": {
-        "tabSettings": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
-            "label": {
-                "en": "Valve selection",
-                "de": "Ventilauswahl"
-            },
-            "items": {
-                "_tabLayoutCss": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1613",
-                    "sandbox":
-                     "allow-same-origin allow-scripts",
-                    "style": {
-                        "height": 0,
-                        "width": 0,
-                        "border": "none",
-                        "opacity": 0,
-                        "position": "absolute",
-                        "pointerEvents": "none"
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12
-                },
-                "_hVentile": {
-                    "type": "header",
-                    "text": {
-                        "de": "Ventilauswahl",
-                        "en": "Valve selection"
-                    },
-                    "size": 4,
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12
-                },
-                "_infoEventsDp": {
-                    "type": "staticText",
-                    "text": {
-                        "de": "Magnetventile und Aktoren per Objekt-ID zuordnen. Der Stift öffnet das Inline-Panel für Bewässerung und Schwellen je Ventil. Grün wird bewässert. Rot wird nicht bewässert. Weiß bewässert ohne Schwelle. Orange: Reparatur, Ventil gesperrt. Hellorange: Wartung, Ventil dauerhaft ein.",
-                        "en": "Assign solenoid valves and actuators by object ID. The pencil opens the inline panel for irrigation and thresholds per valve. Green is watered. Red is not watered. White waters without a threshold. Orange: repair, valve locked. Light orange: maintenance, valve stays on."
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12
-                },
-                "ventilModus": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Manuell/Zeitsteuerung",
-                        "en": "Manual / Time control"
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12,
-                    "default": false
-                },
-                "events": {
-                    "type": "table",
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12,
-                    "clone": true,
-                    "showSecondAddAt": 9999,
-                    "items": [
-                        {
-                            "type": "text",
-                            "attr": "_nr",
-                            "title": {
-                                "en": "No.",
-                                "de": "Nr"
-                            },
-                            "readOnly": true,
-                            "width": 44,
-                            "doNotSave": true,
-                            "defaultFunc": "return '';"
-                        },
-                        {
-                            "type": "checkbox",
-                            "attr": "enabled",
-                            "title": {
-                                "en": "Active",
-                                "de": "Aktiv"
-                            },
-                            "width": 56,
-                            "default": false
-                        },
-                        {
-                            "type": "text",
-                            "attr": "sprinkleName",
-                            "title": {
-                                "en": "Name",
-                                "de": "Name"
-                            },
-                            "width": "18%",
-                            "defaultFunc": "return 'Ventil' + (arrayIndex + 1);"
-                        },
-                        {
-                            "type": "objectId",
-                            "attr": "name",
-                            "title": {
-                                "en": "Object ID (output)",
-                                "de": "Objekt-ID (Ausgang)"
-                            },
-                            "defaultFunc": "return '';"
-                        }
-                    ]
-                }
-            }
-        },
-        "tabTimeSettings": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
-            "label": {
-                "de": "Zeiteinstellung",
-                "en": "Time settings"
-            },
-            "items": {
-                "_tabLayoutCss": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1680",
-                    "sandbox": "allow-same-origin allow-scripts",
-                    "style": {
-                        "height": 0,
-                        "width": 0,
-                        "border": "none",
-                        "opacity": 0,
-                        "position": "absolute",
-                        "pointerEvents": "none"
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12
-                },
-                "_hVentile": {
-                    "type": "header",
-                    "text": {
-                        "de": "Zeiteinstellung",
-                        "en": "Time settings"
-                    },
-                    "size": 4,
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12
-                },
-                "_infoEventsDp": {
-                    "type": "staticText",
-                    "text": {
-                        "de": "Zeitsteuerung für die automatische Bewässerung ein- und ausschalten.",
-                        "en": "Enable or disable timed automatic irrigation."
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12
-                },
-                "schleifeAktiv": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Zeitsteuerung",
-                        "en": "Time control"
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12,
-                    "default": false
-                },
-                "timeEvents": {
-                    "type": "table",
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12,
-                    "clone": true,
-                    "showSecondAddAt": 9999,
-                    "items": [
-                        {
-                            "type": "text",
-                            "attr": "_nr",
-                            "title": {
-                                "en": "No.",
-                                "de": "Nr"
-                            },
-                            "readOnly": true,
-                            "width": 40,
-                            "doNotSave": true,
-                            "defaultFunc": "return String(arrayIndex + 1);"
-                        },
-                        {
-                            "type": "checkbox",
-                            "attr": "enabled",
-                            "title": {
-                                "en": "Active",
-                                "de": "Aktiv"
-                            },
-                            "width": 56,
-                            "default": false
-                        },
-                        {
-                            "type": "text",
-                            "attr": "zeit",
-                            "title": {
-                                "en": "Next switch",
-                                "de": "Nächste Zeitschalt"
-                            },
-                            "width": 170,
-                            "defaultFunc": "return '';"
-                        },
-                        {
-                            "type": "text",
-                            "attr": "wochentag",
-                            "title": {
-                                "en": "Weekdays/Holidays",
-                                "de": "Wochentage/Feiertage"
-                            },
-                            "width": 380,
-                            "default": ""
-                        },
-                        {
-                            "type": "checkbox",
-                            "attr": "astroEin",
-                            "title": {
-                                "en": "Active",
-                                "de": "Aktiv"
-                            },
-                            "width": 56,
-                            "default": false
-                        },
-                        {
-                            "type": "text",
-                            "attr": "astro",
-                            "title": {
-                                "en": "Astro time switch",
-                                "de": "Astrozeitschaltuhr"
-                            },
-                            "width": 0,
-                            "default": ""
-                        }
-                    ]
-                }
-            }
-        },
-        "tabPumpe": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxyZWN0IHg9IjYuMiIgeT0iOC4yIiB3aWR0aD0iOS4yIiBoZWlnaHQ9IjcuNiIgcng9IjEuNiIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMC42IDguMlY1LjJoNS4yIiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNS44IiBjeT0iNS4yIiByPSIxLjM1IiBmaWxsPSIjNDA5MTZjIi8+PC9zdmc+",
-            "label": {
-                "de": "Pumpensteuerung",
-                "en": "Pump control"
-            },
-            "items": {
-                "_tabLayoutCss": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1688",
-                    "sandbox": "allow-same-origin allow-scripts",
-                    "style": {
-                        "height": 0,
-                        "width": 0,
-                        "border": "none",
-                        "opacity": 0,
-                        "position": "absolute",
-                        "pointerEvents": "none"
-                    },
-                    "sm": 12
-                },
-                "_hPumpe": {
-                    "type": "header",
-                    "text": {
-                        "de": "Pumpensteuerung",
-                        "en": "Pump control"
-                    },
-                    "size": 4,
-                    "sm": 12
-                },
-                "_infoPumpe": {
-                    "type": "staticText",
-                    "text": {
-                        "de": "Der Stift öffnet die Zusatzbedingungen. Zusätzliche Steuerung blendet Schwellen, Schalter, Durchfluss und Timer ein. Timer nutzen verzögert Ein und Aus für alle Ventile dieser Pumpe. Ist dort etwas gesetzt, bleibt der Schalter an. Ohne Ventilgesteuert folgt die erste Pumpe allen Ventilen.",
-                        "en": "The pencil opens the extra conditions. Thresholds, analog switch, flow and timer control the pump."
-                    },
-                    "sm": 12
-                },
-                "pumpEvents": {
-                    "type": "table",
-                    "sm": 12,
-                    "clone": true,
-                    "showSecondAddAt": 9999,
-                    "default": [
-                        {
-                            "enabled": false,
-                            "sprinkleName": "Pumpe1",
-                            "name": ""
-                        }
-                    ],
-                    "items": [
-                        {
-                            "type": "text",
-                            "attr": "_nr",
-                            "title": {
-                                "en": "No.",
-                                "de": "Nr"
-                            },
-                            "readOnly": true,
-                            "width": 44,
-                            "doNotSave": true,
-                            "defaultFunc": "return '';"
-                        },
-                        {
-                            "type": "checkbox",
-                            "attr": "enabled",
-                            "title": {
-                                "en": "Active",
-                                "de": "Aktiv"
-                            },
-                            "width": 56,
-                            "default": false
-                        },
-                        {
-                            "type": "text",
-                            "attr": "sprinkleName",
-                            "title": {
-                                "en": "Name",
-                                "de": "Name"
-                            },
-                            "width": "18%",
-                            "defaultFunc": "return 'Pumpe' + (arrayIndex + 1);"
-                        },
-                        {
-                            "type": "objectId",
-                            "attr": "name",
-                            "title": {
-                                "en": "Object ID (output)",
-                                "de": "Objekt-ID (Ausgang)"
-                            },
-                            "defaultFunc": "return '';"
-                        }
-                    ]
-                }
-            }
-        },
-        "tabMessages": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwYXRoIGQ9Ik01IDguMmgxNGExIDEgMCAwIDEgMSAxdjcuNmExIDEgMCAwIDEtMSAxSDVhMSAxIDAgMCAxLTEtMVY5LjJhMSAxIDAgMCAxIDEtMXoiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNC42IDkuMSAxMiAxMy40IDE5LjQgOS4xIiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=",
-            "label": {
-                "de": "Nachrichten",
-                "en": "Messages"
-            },
-            "items": {
-                "_tabLayoutCss": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1553",
-                    "sandbox": "allow-same-origin allow-scripts",
-                    "style": {
-                        "height": 0,
-                        "width": 0,
-                        "border": "none",
-                        "opacity": 0,
-                        "position": "absolute",
-                        "pointerEvents": "none"
-                    },
-                    "sm": 12
-                },
-                "_hNachrichten": {
-                    "type": "header",
-                    "text": {
-                        "de": "Nachrichten",
-                        "en": "Messages"
-                    },
-                    "size": 4,
-                    "sm": 12
-                },
-                "_infoNachrichten": {
-                    "type": "staticText",
-                    "text": {
-                        "de": "Die Nachricht nennt den nächsten Start und das Ventil, das gerade angesteuert wird. Gesperrte Ventile und nicht erfüllte Parameter werden vermerkt. E-Mail-Betreff: Bewässerung.",
-                        "en": "The message names the next start and the valve that is currently active. Locked valves and unmet parameters are noted. Email subject: Bewässerung."
-                    },
-                    "sm": 12
-                },
-                "nachrichtenWhatsAppAktiv": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "WhatsApp",
-                        "en": "WhatsApp"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenWhatsAppInstanz": {
-                    "type": "text",
-                    "label": {
-                        "de": "WhatsApp-Adapter",
-                        "en": "WhatsApp adapter"
-                    },
-                    "placeholder": "whatsapp.0",
-                    "sm": 8,
-                    "default": ""
-                },
-                "nachrichtenTelegramAktiv": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Telegram",
-                        "en": "Telegram"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenTelegramInstanz": {
-                    "type": "text",
-                    "label": {
-                        "de": "Telegram-Adapter",
-                        "en": "Telegram adapter"
-                    },
-                    "placeholder": "telegram.0",
-                    "sm": 8,
-                    "default": ""
-                },
-                "nachrichtenTelegramUser": {
-                    "type": "text",
-                    "label": {
-                        "de": "Telegram-Empfänger",
-                        "en": "Telegram recipient"
-                    },
-                    "placeholder": "Name oder @user",
-                    "sm": 6,
-                    "default": ""
-                },
-                "nachrichtenTelegramChatId": {
-                    "type": "text",
-                    "label": {
-                        "de": "Telegram-Chat-ID",
-                        "en": "Telegram chat ID"
-                    },
-                    "sm": 6,
-                    "default": ""
-                },
-                "nachrichtenEmailAktiv": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "E-Mail",
-                        "en": "Email"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenEmailInstanz": {
-                    "type": "text",
-                    "label": {
-                        "de": "E-Mail-Instanz",
-                        "en": "Email instance"
-                    },
-                    "placeholder": "email.0",
-                    "sm": 4,
-                    "default": ""
-                },
-                "nachrichtenEmailAdresse": {
-                    "type": "text",
-                    "label": {
-                        "de": "E-Mail-Adresse",
-                        "en": "Email address"
-                    },
-                    "placeholder": "name@example.com",
-                    "sm": 4,
-                    "default": ""
-                },
-                "nachrichtenPushoverAktiv": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Pushover",
-                        "en": "Pushover"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenPushoverInstanz": {
-                    "type": "text",
-                    "label": {
-                        "de": "Pushover-Instanz",
-                        "en": "Pushover instance"
-                    },
-                    "placeholder": "pushover.0",
-                    "sm": 8,
-                    "default": ""
-                },
-                "nachrichtenStil": {
-                    "type": "select",
-                    "label": {
-                        "de": "Benachrichtigungsstil",
-                        "en": "Notification style"
-                    },
-                    "options": [
-                        { "label": "Normal", "value": "normal" },
-                        { "label": "Kurz", "value": "kurz" },
-                        { "label": "Ausführlich", "value": "ausfuehrlich" },
-                        { "label": "Eigene Auswahl", "value": "auswahl" }
-                    ],
-                    "sm": 4,
-                    "default": "normal"
-                },
-                "nachrichtenWartenSekunden": {
-                    "type": "number",
-                    "label": {
-                        "de": "Warten auf den Versand (Sekunden)",
-                        "en": "Wait before sending (seconds)"
-                    },
-                    "min": 0,
-                    "max": 300,
-                    "sm": 4,
-                    "default": 0
-                },
-                "nachrichtenStill": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Stille Nachricht",
-                        "en": "Silent message"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenNurFehler": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Nachricht nur bei Fehler",
-                        "en": "Message only on error"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeNaechster": {
-                    "type": "checkbox",
-                    "label": { "de": "Nächster Start", "en": "Next start" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeAktuell": {
-                    "type": "checkbox",
-                    "label": { "de": "Gerade angesteuert", "en": "Currently running" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeStart": {
-                    "type": "checkbox",
-                    "label": { "de": "Start", "en": "Start" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeStopp": {
-                    "type": "checkbox",
-                    "label": { "de": "Stopp", "en": "Stop" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeUhrzeit": {
-                    "type": "checkbox",
-                    "label": { "de": "Uhrzeit", "en": "Time" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeTank": {
-                    "type": "checkbox",
-                    "label": { "de": "Wassertank", "en": "Water tank" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeVentile": {
-                    "type": "checkbox",
-                    "label": { "de": "Alle aktiven Ventile", "en": "All active valves" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeDauer": {
-                    "type": "checkbox",
-                    "label": { "de": "Eingestellte Dauer", "en": "Set duration" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeWiederholungen": {
-                    "type": "checkbox",
-                    "label": { "de": "Schleife Wiederholungen", "en": "Loop repetitions" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeTankanzeige": {
-                    "type": "checkbox",
-                    "label": { "de": "Tankanzeige", "en": "Tank display" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigePumpe": {
-                    "type": "checkbox",
-                    "label": { "de": "Pumpenstatus", "en": "Pump status" },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigePause": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Zeitraum ohne Bewässerung",
-                        "en": "Period without irrigation"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeVentil": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Ventil-Einstellungen",
-                        "en": "Valve settings"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeAstro": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Astro",
-                        "en": "Astro"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeSchaltzeit": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Schaltzeiten",
-                        "en": "Switch times"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeWartung": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Wartung",
-                        "en": "Maintenance"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeFreiAktiv": {
-                    "type": "checkbox",
-                    "label": {
-                        "de": "Eigene Anzeige",
-                        "en": "Custom display"
-                    },
-                    "sm": 4,
-                    "default": false
-                },
-                "nachrichtenAnzeigeFrei": {
-                    "type": "text",
-                    "label": {
-                        "de": "Eigene Anzeige Text",
-                        "en": "Custom display text"
-                    },
-                    "sm": 12,
-                    "default": ""
-                }
-            }
-        },
-        "tabWassertank": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwYXRoIGQ9Ik03LjIgNi4yaDkuNnYxMi4ySDcuMnoiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNy4yIDEzLjJoOS42IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTEyIDYuMlY0LjIiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==",
-            "label": {
-                "de": "Wassertank",
-                "en": "Water tank"
-            },
-            "items": {
-                "_tabLayoutCss": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1676",
-                    "sandbox": "allow-same-origin allow-scripts",
-                    "style": {
-                        "height": 0,
-                        "width": 0,
-                        "border": "none",
-                        "opacity": 0,
-                        "position": "absolute",
-                        "pointerEvents": "none"
-                    },
-                    "sm": 12
-                },
-                "_hWassertank": {
-                    "type": "header",
-                    "text": {
-                        "de": "Wassertank",
-                        "en": "Water tank"
-                    },
-                    "size": 4,
-                    "sm": 12
-                },
-                "_infoWassertank": {
-                    "type": "staticText",
-                    "text": {
-                        "de": "Mehrere Tanks. Die Spalte Objekt-ID (Füllstand) ist der Füllstand für Wasserstand und Pegelanzeige. Unter Darstellung setzt du aktiv, wählst Standard, Eigenes Bild, Wasserstand oder Pegelanzeige und tippst auf Übernehmen. Das legt genau dieses eine Element in den Vis-Editor. Danach geht der Haken aus.",
-                        "en": "Several tanks. The column Object ID (level) is the level for the water bar and the percent display. Under Appearance, turn on Active, choose Standard, Own picture, Water level or Level display, and press Apply. That places exactly this one element in the vis editor. The check then turns off."
-                    },
-                    "sm": 12
-                },
-                "tankEvents": {
-                    "type": "table",
-                    "sm": 12,
-                    "clone": true,
-                    "showSecondAddAt": 9999,
-                    "default": [
-                        {
-                            "enabled": false,
-                            "sprinkleName": "Tank1",
-                            "name": ""
-                        }
-                    ],
-                    "items": [
-                        {
-                            "type": "text",
-                            "attr": "_nr",
-                            "title": {
-                                "en": "No.",
-                                "de": "Nr"
-                            },
-                            "readOnly": true,
-                            "width": 44,
-                            "doNotSave": true,
-                            "defaultFunc": "return '';"
-                        },
-                        {
-                            "type": "checkbox",
-                            "attr": "enabled",
-                            "title": {
-                                "en": "Active",
-                                "de": "Aktiv"
-                            },
-                            "width": 56,
-                            "default": false
-                        },
-                        {
-                            "type": "text",
-                            "attr": "sprinkleName",
-                            "title": {
-                                "en": "Name",
-                                "de": "Name"
-                            },
-                            "width": "18%",
-                            "defaultFunc": "return 'Tank' + (arrayIndex + 1);"
-                        },
-                        {
-                            "type": "objectId",
-                            "attr": "name",
-                            "title": {
-                                "en": "Object ID (level)",
-                                "de": "Objekt-ID (Füllstand)"
-                            },
-                            "defaultFunc": "return '';"
-                        }
-                    ]
-                }
-            }
-        },
-        "tabVis": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
-            "label": {
-                "de": "Visualisierung",
-                "en": "Visualization"
-            },
-            "items": {
-                "_hVis": {
-                    "type": "header",
-                    "text": {
-                        "de": "Visualisierung",
-                        "en": "Visualization"
-                    },
-                    "size": 4,
-                    "sm": 12
-                },
-                "_infoVis": {
-                    "type": "staticText",
-                    "text": {
-                        "de": "Die Ansicht ist ein brauchbares Muster. Unten die Seite wählen. Du kannst und sollst sie im Vis-Editor an den eigenen Garten anpassen: verschieben, weglassen oder eigene Bilder setzen.",
-                        "en": "The view is a usable pattern. Choose the page at the bottom. You can and should adapt it in the vis editor to your own garden: move parts, leave parts out, or use your own pictures."
-                    },
-                    "sm": 12
-                },
-                "_visAnsicht": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=21",
-                    "sandbox": "allow-same-origin allow-scripts",
-                    "style": {
-                        "width": "100%",
-                        "height": "840px",
-                        "border": "none",
-                        "background": "#000"
-                    },
-                    "sm": 12
-                }
-            }
-        },
-        "tabHelp": {
-            "type": "panel",
-            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
-            "label": {
-                "de": "Hilfe",
-                "en": "Help"
-            },
-            "items": {
-                "_hHelp": {
-                    "type": "header",
-                    "text": {
-                        "de": "Bedienungsanleitung",
-                        "en": "Guide"
-                    },
-                    "size": 4,
-                    "sm": 12
-                },
-                "_hilfeAnleitung": {
-                    "type": "iframe",
-                    "url": "./adapter/beregnungswerk/hilfe.html?v=15",
-                    "sandbox": "allow-same-origin allow-scripts",
-                    "style": {
-                        "width": "100%",
-                        "height": "920px",
-                        "border": "none",
-                        "background": "#f4f7f4"
-                    },
-                    "sm": 12
-                }
-            }
-        }
-    }
+	"type": "tabs",
+	"i18n": true,
+	"iconPosition": "top",
+	"tabsStyle": {
+		"backgroundColor": "transparent",
+		"minHeight": 96,
+		"alignItems": "flex-end",
+		"boxSizing": "border-box",
+		"backgroundImage": "linear-gradient(180deg, rgba(0, 52, 26, 0.32) 0%, rgba(0, 28, 14, 0.08) 48%, rgba(0, 28, 14, 0.58) 82%, rgba(0, 28, 14, 0.72) 100%), url(adapter/beregnungswerk/gras-hintergrund.png)",
+		"backgroundSize": "cover",
+		"backgroundPosition": "center bottom",
+		"backgroundRepeat": "no-repeat",
+		"color": "#e0e0e0"
+	},
+	"items": {
+		"tabSettings": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
+			"label": {
+				"en": "Valve selection",
+				"de": "Ventilauswahl"
+			},
+			"items": {
+				"_tabLayoutCss": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1613",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"height": 0,
+						"width": 0,
+						"border": "none",
+						"opacity": 0,
+						"position": "absolute",
+						"pointerEvents": "none"
+					},
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_hVentile": {
+					"type": "header",
+					"text": {
+						"de": "Ventilauswahl",
+						"en": "Valve selection"
+					},
+					"size": 4,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_infoEventsDp": {
+					"type": "staticText",
+					"text": {
+						"de": "Magnetventile und Aktoren per Objekt-ID zuordnen. Der Stift öffnet das Inline-Panel für Bewässerung und Schwellen je Ventil. Grün wird bewässert. Rot wird nicht bewässert. Weiß bewässert ohne Schwelle. Orange: Reparatur, Ventil gesperrt. Hellorange: Wartung, Ventil dauerhaft ein.",
+						"en": "Assign solenoid valves and actuators by object ID. The pencil opens the inline panel for irrigation and thresholds per valve. Green is watered. Red is not watered. White waters without a threshold. Orange: repair, valve locked. Light orange: maintenance, valve stays on."
+					},
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"ventilModus": {
+					"type": "checkbox",
+					"label": {
+						"de": "Manuell/Zeitsteuerung",
+						"en": "Manual / Time control"
+					},
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12,
+					"default": false
+				},
+				"events": {
+					"type": "table",
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12,
+					"clone": true,
+					"showSecondAddAt": 9999,
+					"items": [
+						{
+							"type": "text",
+							"attr": "_nr",
+							"title": {
+								"en": "No.",
+								"de": "Nr"
+							},
+							"readOnly": true,
+							"width": 44,
+							"doNotSave": true,
+							"defaultFunc": "return '';"
+						},
+						{
+							"type": "checkbox",
+							"attr": "enabled",
+							"title": {
+								"en": "Active",
+								"de": "Aktiv"
+							},
+							"width": 56,
+							"default": false
+						},
+						{
+							"type": "text",
+							"attr": "sprinkleName",
+							"title": {
+								"en": "Name",
+								"de": "Name"
+							},
+							"width": "18%",
+							"defaultFunc": "return 'Ventil' + (arrayIndex + 1);"
+						},
+						{
+							"type": "objectId",
+							"attr": "name",
+							"title": {
+								"en": "Object ID (output)",
+								"de": "Objekt-ID (Ausgang)"
+							},
+							"defaultFunc": "return '';"
+						}
+					]
+				}
+			}
+		},
+		"tabTimeSettings": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
+			"label": {
+				"de": "Zeiteinstellung",
+				"en": "Time settings"
+			},
+			"items": {
+				"_tabLayoutCss": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1680",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"height": 0,
+						"width": 0,
+						"border": "none",
+						"opacity": 0,
+						"position": "absolute",
+						"pointerEvents": "none"
+					},
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_hVentile": {
+					"type": "header",
+					"text": {
+						"de": "Zeiteinstellung",
+						"en": "Time settings"
+					},
+					"size": 4,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_infoEventsDp": {
+					"type": "staticText",
+					"text": {
+						"de": "Zeitsteuerung für die automatische Bewässerung ein- und ausschalten.",
+						"en": "Enable or disable timed automatic irrigation."
+					},
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"schleifeAktiv": {
+					"type": "checkbox",
+					"label": {
+						"de": "Zeitsteuerung",
+						"en": "Time control"
+					},
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12,
+					"default": false
+				},
+				"timeEvents": {
+					"type": "table",
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12,
+					"clone": true,
+					"showSecondAddAt": 9999,
+					"items": [
+						{
+							"type": "text",
+							"attr": "_nr",
+							"title": {
+								"en": "No.",
+								"de": "Nr"
+							},
+							"readOnly": true,
+							"width": 40,
+							"doNotSave": true,
+							"defaultFunc": "return String(arrayIndex + 1);"
+						},
+						{
+							"type": "checkbox",
+							"attr": "enabled",
+							"title": {
+								"en": "Active",
+								"de": "Aktiv"
+							},
+							"width": 56,
+							"default": false
+						},
+						{
+							"type": "text",
+							"attr": "zeit",
+							"title": {
+								"en": "Next switch",
+								"de": "Nächste Zeitschalt"
+							},
+							"width": 170,
+							"defaultFunc": "return '';"
+						},
+						{
+							"type": "text",
+							"attr": "wochentag",
+							"title": {
+								"en": "Weekdays/Holidays",
+								"de": "Wochentage/Feiertage"
+							},
+							"width": 380,
+							"default": ""
+						},
+						{
+							"type": "checkbox",
+							"attr": "astroEin",
+							"title": {
+								"en": "Active",
+								"de": "Aktiv"
+							},
+							"width": 56,
+							"default": false
+						},
+						{
+							"type": "text",
+							"attr": "astro",
+							"title": {
+								"en": "Astro time switch",
+								"de": "Astrozeitschaltuhr"
+							},
+							"width": 0,
+							"default": ""
+						}
+					]
+				}
+			}
+		},
+		"tabPumpe": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxyZWN0IHg9IjYuMiIgeT0iOC4yIiB3aWR0aD0iOS4yIiBoZWlnaHQ9IjcuNiIgcng9IjEuNiIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMC42IDguMlY1LjJoNS4yIiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNS44IiBjeT0iNS4yIiByPSIxLjM1IiBmaWxsPSIjNDA5MTZjIi8+PC9zdmc+",
+			"label": {
+				"de": "Pumpensteuerung",
+				"en": "Pump control"
+			},
+			"items": {
+				"_tabLayoutCss": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1688",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"height": 0,
+						"width": 0,
+						"border": "none",
+						"opacity": 0,
+						"position": "absolute",
+						"pointerEvents": "none"
+					},
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_hPumpe": {
+					"type": "header",
+					"text": {
+						"de": "Pumpensteuerung",
+						"en": "Pump control"
+					},
+					"size": 4,
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_infoPumpe": {
+					"type": "staticText",
+					"text": {
+						"de": "Der Stift öffnet die Zusatzbedingungen. Zusätzliche Steuerung blendet Schwellen, Schalter, Durchfluss und Timer ein. Timer nutzen verzögert Ein und Aus für alle Ventile dieser Pumpe. Ist dort etwas gesetzt, bleibt der Schalter an. Ohne Ventilgesteuert folgt die erste Pumpe allen Ventilen.",
+						"en": "The pencil opens the extra conditions. Thresholds, analog switch, flow and timer control the pump."
+					},
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"pumpEvents": {
+					"type": "table",
+					"sm": 12,
+					"clone": true,
+					"showSecondAddAt": 9999,
+					"default": [
+						{
+							"enabled": false,
+							"sprinkleName": "Pumpe1",
+							"name": ""
+						}
+					],
+					"items": [
+						{
+							"type": "text",
+							"attr": "_nr",
+							"title": {
+								"en": "No.",
+								"de": "Nr"
+							},
+							"readOnly": true,
+							"width": 44,
+							"doNotSave": true,
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
+						{
+							"type": "checkbox",
+							"attr": "enabled",
+							"title": {
+								"en": "Active",
+								"de": "Aktiv"
+							},
+							"width": 56,
+							"default": false,
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
+						{
+							"type": "text",
+							"attr": "sprinkleName",
+							"title": {
+								"en": "Name",
+								"de": "Name"
+							},
+							"width": "18%",
+							"defaultFunc": "return 'Pumpe' + (arrayIndex + 1);",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
+						{
+							"type": "objectId",
+							"attr": "name",
+							"title": {
+								"en": "Object ID (output)",
+								"de": "Objekt-ID (Ausgang)"
+							},
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						}
+					],
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				}
+			}
+		},
+		"tabMessages": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwYXRoIGQ9Ik01IDguMmgxNGExIDEgMCAwIDEgMSAxdjcuNmExIDEgMCAwIDEtMSAxSDVhMSAxIDAgMCAxLTEtMVY5LjJhMSAxIDAgMCAxIDEtMXoiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNC42IDkuMSAxMiAxMy40IDE5LjQgOS4xIiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=",
+			"label": {
+				"de": "Nachrichten",
+				"en": "Messages"
+			},
+			"items": {
+				"_tabLayoutCss": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1553",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"height": 0,
+						"width": 0,
+						"border": "none",
+						"opacity": 0,
+						"position": "absolute",
+						"pointerEvents": "none"
+					},
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_hNachrichten": {
+					"type": "header",
+					"text": {
+						"de": "Nachrichten",
+						"en": "Messages"
+					},
+					"size": 4,
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_infoNachrichten": {
+					"type": "staticText",
+					"text": {
+						"de": "Die Nachricht nennt den nächsten Start und das Ventil, das gerade angesteuert wird. Gesperrte Ventile und nicht erfüllte Parameter werden vermerkt. E-Mail-Betreff: Bewässerung.",
+						"en": "The message names the next start and the valve that is currently active. Locked valves and unmet parameters are noted. Email subject: Bewässerung."
+					},
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"nachrichtenWhatsAppAktiv": {
+					"type": "checkbox",
+					"label": {
+						"de": "WhatsApp",
+						"en": "WhatsApp"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenWhatsAppInstanz": {
+					"type": "text",
+					"label": {
+						"de": "WhatsApp-Adapter",
+						"en": "WhatsApp adapter"
+					},
+					"placeholder": {
+						"de": "whatsapp.0",
+						"en": "whatsapp.0"
+					},
+					"sm": 8,
+					"default": "",
+					"xs": 8,
+					"md": 8,
+					"lg": 8,
+					"xl": 8
+				},
+				"nachrichtenTelegramAktiv": {
+					"type": "checkbox",
+					"label": {
+						"de": "Telegram",
+						"en": "Telegram"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenTelegramInstanz": {
+					"type": "text",
+					"label": {
+						"de": "Telegram-Adapter",
+						"en": "Telegram adapter"
+					},
+					"placeholder": {
+						"de": "telegram.0",
+						"en": "telegram.0"
+					},
+					"sm": 8,
+					"default": "",
+					"xs": 8,
+					"md": 8,
+					"lg": 8,
+					"xl": 8
+				},
+				"nachrichtenTelegramUser": {
+					"type": "text",
+					"label": {
+						"de": "Telegram-Empfänger",
+						"en": "Telegram recipient"
+					},
+					"placeholder": {
+						"de": "Name oder @user",
+						"en": "Name or @user"
+					},
+					"sm": 6,
+					"default": "",
+					"xs": 6,
+					"md": 6,
+					"lg": 6,
+					"xl": 6
+				},
+				"nachrichtenTelegramChatId": {
+					"type": "text",
+					"label": {
+						"de": "Telegram-Chat-ID",
+						"en": "Telegram chat ID"
+					},
+					"sm": 6,
+					"default": "",
+					"xs": 6,
+					"md": 6,
+					"lg": 6,
+					"xl": 6
+				},
+				"nachrichtenEmailAktiv": {
+					"type": "checkbox",
+					"label": {
+						"de": "E-Mail",
+						"en": "Email"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenEmailInstanz": {
+					"type": "text",
+					"label": {
+						"de": "E-Mail-Instanz",
+						"en": "Email instance"
+					},
+					"placeholder": {
+						"de": "email.0",
+						"en": "email.0"
+					},
+					"sm": 4,
+					"default": "",
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenEmailAdresse": {
+					"type": "text",
+					"label": {
+						"de": "E-Mail-Adresse",
+						"en": "Email address"
+					},
+					"placeholder": {
+						"de": "name@example.com",
+						"en": "name@example.com"
+					},
+					"sm": 4,
+					"default": "",
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenPushoverAktiv": {
+					"type": "checkbox",
+					"label": {
+						"de": "Pushover",
+						"en": "Pushover"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenPushoverInstanz": {
+					"type": "text",
+					"label": {
+						"de": "Pushover-Instanz",
+						"en": "Pushover instance"
+					},
+					"placeholder": {
+						"de": "pushover.0",
+						"en": "pushover.0"
+					},
+					"sm": 8,
+					"default": "",
+					"xs": 8,
+					"md": 8,
+					"lg": 8,
+					"xl": 8
+				},
+				"nachrichtenStil": {
+					"type": "select",
+					"label": {
+						"de": "Benachrichtigungsstil",
+						"en": "Notification style"
+					},
+					"options": [
+						{
+							"label": "Normal",
+							"value": "normal"
+						},
+						{
+							"label": "Kurz",
+							"value": "kurz"
+						},
+						{
+							"label": "Ausführlich",
+							"value": "ausfuehrlich"
+						},
+						{
+							"label": "Eigene Auswahl",
+							"value": "auswahl"
+						}
+					],
+					"sm": 4,
+					"default": "normal",
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenWartenSekunden": {
+					"type": "number",
+					"label": {
+						"de": "Warten auf den Versand (Sekunden)",
+						"en": "Wait before sending (seconds)"
+					},
+					"min": 0,
+					"max": 300,
+					"sm": 4,
+					"default": 0,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenStill": {
+					"type": "checkbox",
+					"label": {
+						"de": "Stille Nachricht",
+						"en": "Silent message"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenNurFehler": {
+					"type": "checkbox",
+					"label": {
+						"de": "Nachricht nur bei Fehler",
+						"en": "Message only on error"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeNaechster": {
+					"type": "checkbox",
+					"label": {
+						"de": "Nächster Start",
+						"en": "Next start"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeAktuell": {
+					"type": "checkbox",
+					"label": {
+						"de": "Gerade angesteuert",
+						"en": "Currently running"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeStart": {
+					"type": "checkbox",
+					"label": {
+						"de": "Start",
+						"en": "Start"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeStopp": {
+					"type": "checkbox",
+					"label": {
+						"de": "Stopp",
+						"en": "Stop"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeUhrzeit": {
+					"type": "checkbox",
+					"label": {
+						"de": "Uhrzeit",
+						"en": "Time"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeTank": {
+					"type": "checkbox",
+					"label": {
+						"de": "Wassertank",
+						"en": "Water tank"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeVentile": {
+					"type": "checkbox",
+					"label": {
+						"de": "Alle aktiven Ventile",
+						"en": "All active valves"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeDauer": {
+					"type": "checkbox",
+					"label": {
+						"de": "Eingestellte Dauer",
+						"en": "Set duration"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeWiederholungen": {
+					"type": "checkbox",
+					"label": {
+						"de": "Schleife Wiederholungen",
+						"en": "Loop repetitions"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeTankanzeige": {
+					"type": "checkbox",
+					"label": {
+						"de": "Tankanzeige",
+						"en": "Tank display"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigePumpe": {
+					"type": "checkbox",
+					"label": {
+						"de": "Pumpenstatus",
+						"en": "Pump status"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigePause": {
+					"type": "checkbox",
+					"label": {
+						"de": "Zeitraum ohne Bewässerung",
+						"en": "Period without irrigation"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeVentil": {
+					"type": "checkbox",
+					"label": {
+						"de": "Ventil-Einstellungen",
+						"en": "Valve settings"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeAstro": {
+					"type": "checkbox",
+					"label": {
+						"de": "Astro",
+						"en": "Astro"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeSchaltzeit": {
+					"type": "checkbox",
+					"label": {
+						"de": "Schaltzeiten",
+						"en": "Switch times"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeWartung": {
+					"type": "checkbox",
+					"label": {
+						"de": "Wartung",
+						"en": "Maintenance"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeFreiAktiv": {
+					"type": "checkbox",
+					"label": {
+						"de": "Eigene Anzeige",
+						"en": "Custom display"
+					},
+					"sm": 4,
+					"default": false,
+					"xs": 4,
+					"md": 4,
+					"lg": 4,
+					"xl": 4
+				},
+				"nachrichtenAnzeigeFrei": {
+					"type": "text",
+					"label": {
+						"de": "Eigene Anzeige Text",
+						"en": "Custom display text"
+					},
+					"sm": 12,
+					"default": "",
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				}
+			}
+		},
+		"tabWassertank": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwYXRoIGQ9Ik03LjIgNi4yaDkuNnYxMi4ySDcuMnoiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNy4yIDEzLjJoOS42IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTEyIDYuMlY0LjIiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==",
+			"label": {
+				"de": "Wassertank",
+				"en": "Water tank"
+			},
+			"items": {
+				"_tabLayoutCss": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/tab-layout-inject.html?v=1676",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"height": 0,
+						"width": 0,
+						"border": "none",
+						"opacity": 0,
+						"position": "absolute",
+						"pointerEvents": "none"
+					},
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_hWassertank": {
+					"type": "header",
+					"text": {
+						"de": "Wassertank",
+						"en": "Water tank"
+					},
+					"size": 4,
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_infoWassertank": {
+					"type": "staticText",
+					"text": {
+						"de": "Mehrere Tanks. Die Spalte Objekt-ID (Füllstand) ist der Füllstand für Wasserstand und Pegelanzeige. Unter Darstellung setzt du aktiv, wählst Standard, Eigenes Bild, Wasserstand oder Pegelanzeige und tippst auf Übernehmen. Das legt genau dieses eine Element in den Vis-Editor. Danach geht der Haken aus.",
+						"en": "Several tanks. The column Object ID (level) is the level for the water bar and the percent display. Under Appearance, turn on Active, choose Standard, Own picture, Water level or Level display, and press Apply. That places exactly this one element in the vis editor. The check then turns off."
+					},
+					"sm": 12,
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"tankEvents": {
+					"type": "table",
+					"sm": 12,
+					"clone": true,
+					"showSecondAddAt": 9999,
+					"default": [
+						{
+							"enabled": false,
+							"sprinkleName": "Tank1",
+							"name": ""
+						}
+					],
+					"items": [
+						{
+							"type": "text",
+							"attr": "_nr",
+							"title": {
+								"en": "No.",
+								"de": "Nr"
+							},
+							"readOnly": true,
+							"width": 44,
+							"doNotSave": true,
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
+						{
+							"type": "checkbox",
+							"attr": "enabled",
+							"title": {
+								"en": "Active",
+								"de": "Aktiv"
+							},
+							"width": 56,
+							"default": false,
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
+						{
+							"type": "text",
+							"attr": "sprinkleName",
+							"title": {
+								"en": "Name",
+								"de": "Name"
+							},
+							"width": "18%",
+							"defaultFunc": "return 'Tank' + (arrayIndex + 1);",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						},
+						{
+							"type": "objectId",
+							"attr": "name",
+							"title": {
+								"en": "Object ID (level)",
+								"de": "Objekt-ID (Füllstand)"
+							},
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
+						}
+					],
+					"xs": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				}
+			}
+		},
+		"tabVis": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
+			"label": {
+				"de": "Visualisierung",
+				"en": "Visualization"
+			},
+			"items": {
+				"_hVis": {
+					"type": "header",
+					"text": {
+						"de": "Visualisierung",
+						"en": "Visualization"
+					},
+					"size": 4,
+					"sm": 12
+				},
+				"_infoVis": {
+					"type": "staticText",
+					"text": {
+						"de": "Die Ansicht ist ein brauchbares Muster. Unten die Seite wählen. Du kannst und sollst sie im Vis-Editor an den eigenen Garten anpassen: verschieben, weglassen oder eigene Bilder setzen.",
+						"en": "The view is a usable pattern. Choose the page at the bottom. You can and should adapt it in the vis editor to your own garden: move parts, leave parts out, or use your own pictures."
+					},
+					"sm": 12
+				},
+				"_visAnsicht": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/vis-galerie.html?v=21",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"width": "100%",
+						"height": "840px",
+						"border": "none",
+						"background": "#000"
+					},
+					"sm": 12
+				}
+			}
+		},
+		"tabHelp": {
+			"type": "panel",
+			"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIgMTJoMjAiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxnPjxwYXRoIGQ9Ik01IDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjciIGN5PSIxMiIgcj0iMi44IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTcgOS4yVjdNNS44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTIiIHI9IjEiIGZpbGw9IiM0MDkxNmMiLz48L2c+PGc+PHBhdGggZD0iTTEwIDEyaDQiIHN0cm9rZT0iIzQwOTE2YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuOCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMiA5LjJWN00xMC44IDdoMi40IiBzdHJva2U9IiMyZDZhNGYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxIiBmaWxsPSIjNDA5MTZjIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNSAxMmg0IiBzdHJva2U9IiM0MDkxNmMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjEyIiByPSIyLjgiIHN0cm9rZT0iIzJkNmE0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMTcgOS4yVjdNMTUuOCA3aDIuNCIgc3Ryb2tlPSIjMmQ2YTRmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMiIgcj0iMSIgZmlsbD0iIzQwOTE2YyIvPjwvZz48L3N2Zz4=",
+			"label": {
+				"de": "Hilfe",
+				"en": "Help"
+			},
+			"items": {
+				"_hHelp": {
+					"type": "header",
+					"text": {
+						"de": "Bedienungsanleitung",
+						"en": "Guide"
+					},
+					"size": 4,
+					"sm": 12
+				},
+				"_hilfeAnleitung": {
+					"type": "iframe",
+					"url": "./adapter/beregnungswerk/hilfe.html?v=15",
+					"sandbox": "allow-same-origin allow-scripts",
+					"style": {
+						"width": "100%",
+						"height": "920px",
+						"border": "none",
+						"background": "#f4f7f4"
+					},
+					"sm": 12
+				}
+			}
+		}
+	}
 }
