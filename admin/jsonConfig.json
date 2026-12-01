@@ -792,7 +792,7 @@
                 },
                 "_visAnsicht": {
                     "type": "iframe",
-                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=20",
+                    "url": "./adapter/beregnungswerk/vis-galerie.html?v=21",
                     "sandbox": "allow-same-origin allow-scripts",
                     "style": {
                         "width": "100%",
