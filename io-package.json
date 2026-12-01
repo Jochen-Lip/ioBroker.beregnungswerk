@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "beregnungswerk",
-    "version": "0.2.24",
+    "version": "0.2.25",
     "titleLang": {
       "en": "Beregnungswerk",
       "de": "Beregnungswerk"
@@ -10,6 +10,10 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.25": {
+        "en": "Stopping the adapter also switches configured pumps off. stopEngine is always available to the engine.",
+        "de": "Beim Stopp des Adapters gehen auch die konfigurierten Pumpen aus. stopEngine steht der Engine immer zur Verfügung."
+      },
       "0.2.24": {
         "en": "The engine reads the instance configuration once at start. Runtime paths follow the current instance.",
         "de": "Die Engine liest die Instanz-Konfiguration beim Start nur einmal. Die Laufzeitpfade folgen der aktuellen Instanz."
