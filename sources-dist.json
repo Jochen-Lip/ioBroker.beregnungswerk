@@ -1,7 +1,7 @@
 {
   "beregnungswerk": {
     "name": "beregnungswerk",
-    "version": "0.2.19",
+    "version": "0.2.20",
     "title": "Beregnungswerk",
     "titleLang": {
       "en": "Beregnungswerk",
@@ -12,6 +12,10 @@
       "de": "Automatische Bewässerung für bis zu 4 Ventile: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten."
     },
     "news": {
+      "0.2.20": {
+        "en": "The view uses the name Winterpause, the same name as the schedule tab.",
+        "de": "Die Ansicht verwendet den Namen Winterpause, denselben Namen wie die Zeiteinstellung."
+      },
       "0.2.19": {
         "en": "A new system gets the current view: on/off text, winter pause, pipe and valve states. The stock pattern is refreshed. Foreign inputs and outputs stay out.",
         "de": "Ein neues System bekommt die aktuelle Ansicht: Ein/Aus, Winterpause, Leitung und Ventilzustände. Das mitgelieferte Muster wird nachgezogen. Fremde Ein- und Ausgänge bleiben draußen."
