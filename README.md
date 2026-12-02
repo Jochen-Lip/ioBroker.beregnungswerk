@@ -121,6 +121,14 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.2.30 (2026-12-02)
+
+- The changelog lists the published npm version.
+
+### 0.2.29
+
+- The notes list only the current releases, and the local sources-dist.json is removed.
+
 ### 0.2.28
 
 - Titles, logs and the supplied script use the name smart-watering.
