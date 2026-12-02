@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.2.30",
+    "version": "0.2.31",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.31": {
+        "en": "The supplied view reads the instance smart-watering.0.",
+        "de": "Die mitgelieferte Ansicht lautet Smart-Watering.0.",
+        "ru": "В представленном представлении отображается экземпляр smart-watering.0.",
+        "pt": "A visão fornecida lê a instância smart-watering.0.",
+        "nl": "In de bijgeleverde weergave wordt de instance smart-watering.0 gelezen.",
+        "fr": "La vue fournie indique l'instance smart-watering.0.",
+        "it": "La vista fornita legge l'istanza smart-watering.0.",
+        "es": "La vista proporcionada dice la instancia smart-water.0.",
+        "pl": "Dostarczony widok odczytuje instancję smart-watering.0.",
+        "uk": "Наданий вид зчитує екземпляр smart-watering.0.",
+        "zh-cn": "提供的视图读取实例 smart-watering.0。"
+      },
       "0.2.30": {
         "en": "The changelog lists the published npm version.",
         "de": "Im Changelog ist die NPM-Version aufgeführt.",

@@ -6,7 +6,7 @@ Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe un
 
 Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.
 
-## So kommt das Bewässerungswerk drauf
+## So kommt smart-watering drauf
 
 1. Links auf **Adapter** tippen.
 2. Nach **smart-watering** suchen.
