@@ -120,6 +120,10 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+### 0.2.32 (2026-12-02)
+
+- After installation the garden pump stays off in VIS (`Anzeigen.Gartenpumpe` = false) when night quiet is disabled.
+
 ### 0.2.31 (2026-12-02)
 
 - The supplied view reads the instance smart-watering.0.
