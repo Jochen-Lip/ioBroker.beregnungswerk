@@ -1,6 +1,6 @@
 'use strict';
 
-/* Beregnungswerk – ioBroker Adapter (Datenpunkte unter smart-watering.0) */
+/* smart-watering – ioBroker Adapter (Datenpunkte unter smart-watering.0) */
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -36,7 +36,7 @@ const { preferBuiltinEngineStartup } = require('./lib/startupEnv');
 const { publishAdapterCatalog, watchAdapterCatalog } = require('./lib/adapterCatalog');
 const { ensureVis2Project } = require('./lib/ensureVis2');
 
-const SCRIPT_FILE = 'Beregnungswerk.js';
+const SCRIPT_FILE = 'smart-watering.js';
 const JS_RELOAD_TIMEOUT_MS = 8000;
 
 let adapter;
@@ -275,7 +275,7 @@ function startAdapter(options) {
 					.catch(e => adapter.log.warn(`Beenden: ${e.message || e}`))
 					.then(() => {
 						try {
-							adapter.log.info('Beregnungswerk-Adapter beendet.');
+							adapter.log.info('smart-watering-Adapter beendet.');
 						} catch {
 							/* Log beim Beenden ist optional */
 						}
@@ -304,7 +304,7 @@ function readPackagedScript() {
 	if (!fs.existsSync(src)) {
 		throw new Error(`Paket-Skript fehlt: ${src}`);
 	}
-	const banner = `// Beregnungswerk – bereitgestellt durch ioBroker.smart-watering@${adapter.version}\n`;
+	const banner = `// smart-watering – bereitgestellt durch ioBroker.smart-watering@${adapter.version}\n`;
 	let source = fs.readFileSync(src, 'utf8');
 	const instanz = String(adapter.namespace || '').trim();
 	if (!/^[A-Za-z0-9_-]+\.\d+$/.test(instanz)) {
@@ -323,7 +323,7 @@ function readPackagedScript() {
 		source = banner + source;
 	} else {
 		source = source.replace(
-			/^\/\/ Beregnungswerk – bereitgestellt durch ioBroker\.smart-watering@[^\n]*\n/,
+			/^\/\/ (?:Beregnungswerk|smart-watering) – bereitgestellt durch ioBroker\.smart-watering@[^\n]*\n/,
 			banner,
 		);
 	}
@@ -417,6 +417,21 @@ async function deployScript(instance) {
 		adapter.log.info(`Skript unverändert: ${dest}`);
 	}
 
+	const legacyFile = path.join(destDir, 'Beregnungswerk.js');
+	if (legacyFile !== dest && fs.existsSync(legacyFile)) {
+		const oldText = fs.readFileSync(legacyFile, 'utf8');
+		if (oldText.includes('bereitgestellt durch ioBroker.smart-watering@')) {
+			fs.unlinkSync(legacyFile);
+			adapter.log.info(`Altes Skript entfernt: ${legacyFile}`);
+		}
+	}
+	const legacyId = `${instance}.script.js.common.Beregnungswerk`;
+	const legacyObj = await adapter.getObjectAsync(legacyId);
+	if (legacyObj && legacyObj.common && legacyObj.common.enabled === true) {
+		await adapter.extendObjectAsync(legacyId, { common: { enabled: false } });
+		adapter.log.info(`Altes Skript deaktiviert: ${legacyId}`);
+	}
+
 	const reloaded = await reloadJavascriptInstance(instance);
 	if (!reloaded) {
 		return false;
@@ -475,7 +490,7 @@ async function startLogic(statesOk) {
 }
 
 async function main() {
-	adapter.log.info(`Beregnungswerk-Adapter v${adapter.version} gestartet`);
+	adapter.log.info(`smart-watering-Adapter v${adapter.version} gestartet`);
 	watchAdapterCatalog(adapter);
 	await publishAdapterCatalog(adapter).catch(e => adapter.log.warn(`Adapterkarte: ${e.message || e}`));
 
@@ -522,7 +537,7 @@ async function main() {
 		await ensureVis2Project(adapter).catch(e => adapter.log.warn(`Vis-2: ${e.message || e}`));
 
 		adapter.log.info(
-			`Beregnungswerk bereit – ${stats.total} Definitionen, ` +
+			`smart-watering bereit – ${stats.total} Definitionen, ` +
 				`${stats.created + stats.skipped} unter ${adapter.namespace}${
 					logicMode === 'javascript'
 						? `, Skript auf ${jsInstance} aktiv`

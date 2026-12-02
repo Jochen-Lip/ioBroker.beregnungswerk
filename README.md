@@ -1,4 +1,4 @@
-# Beregnungswerk
+# smart-watering
 
 The adapter name is smart-watering. The package is `iobroker.smart-watering`.
 
@@ -120,6 +120,10 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+
+### 0.2.28
+
+- Titles, logs and the supplied script use the name smart-watering.
 
 ### 0.2.27
 

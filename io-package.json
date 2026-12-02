@@ -1,24 +1,37 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.2.27",
+    "version": "0.2.28",
     "titleLang": {
       "en": "smart-watering",
-      "de": "Beregnungswerk",
-      "ru": "Beregnungswerk",
-      "pt": "Beregnungswerk",
-      "nl": "Beregnungswerk",
-      "fr": "Beregnungswerk",
-      "it": "Beregnungswerk",
-      "es": "Beregnungswerk",
-      "pl": "Beregnungswerk",
-      "uk": "Beregnungswerk",
-      "zh-cn": "Beregnungswerk"
+      "de": "smart-watering",
+      "ru": "smart-watering",
+      "pt": "smart-watering",
+      "nl": "smart-watering",
+      "fr": "smart-watering",
+      "it": "smart-watering",
+      "es": "smart-watering",
+      "pl": "smart-watering",
+      "uk": "smart-watering",
+      "zh-cn": "smart-watering"
     },
     "authors": [
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.28": {
+        "en": "The visible name is smart-watering in titles, logs and the supplied script.",
+        "de": "Der sichtbare Name ist smart-watering, in Titeln, Protokollen und im mitgelieferten Skript.",
+        "ru": "Видимое имя — smart-watering: в заголовках, журнале и поставляемом скрипте.",
+        "pt": "O nome visível é smart-watering, nos títulos, nos registos e no script fornecido.",
+        "nl": "De zichtbare naam is smart-watering, in titels, logboeken en het meegeleverde script.",
+        "fr": "Le nom visible est smart-watering, dans les titres, les journaux et le script fourni.",
+        "it": "Il nome visibile è smart-watering, nei titoli, nei registri e nello script fornito.",
+        "es": "El nombre visible es smart-watering, en los títulos, los registros y el script incluido.",
+        "pl": "Widoczna nazwa to smart-watering, w tytułach, dziennikach i dołączonym skrypcie.",
+        "uk": "Видима назва — smart-watering, у заголовках, журналах і доданому скрипті.",
+        "zh-cn": "可见名称统一为 smart-watering，包括标题、日志和随附脚本。"
+      },
       "0.2.27": {
         "en": "The adapter name is smart-watering. New instances use smart-watering.0.",
         "de": "Der Adaptername ist smart-watering. Neue Instanzen heißen smart-watering.0.",

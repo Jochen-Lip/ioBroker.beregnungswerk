@@ -527,7 +527,7 @@
     }
 
     /** Adapter-Config-Dokument (Tabs/Toolbar), auch in verschachtelten iframes. */
-    function getBeregnungswerkConfigDoc(fallbackDoc) {
+    function getSmartWateringConfigDoc(fallbackDoc) {
         var seen = {};
         function searchDoc(d) {
             if (!d || seen[d]) {
@@ -2609,7 +2609,7 @@
     function alertVentilErr(hostDoc, err) {
         if (isTimeoutError(err)) {
             try {
-                console.warn('Beregnungswerk Admin: Zeitüberschreitung – Seite neu laden oder kurz warten.');
+                console.warn('smart-watering Admin: Zeitüberschreitung – Seite neu laden oder kurz warten.');
             } catch (eLog) {}
             return;
         }
@@ -6412,7 +6412,7 @@
     }
 
     function findJsonConfigSaveOwner(doc) {
-        var configDoc = getBeregnungswerkConfigDoc(doc);
+        var configDoc = getSmartWateringConfigDoc(doc);
         if (!configDoc) {
             return null;
         }
@@ -6543,7 +6543,7 @@
                 bwVentilModusPushed = null;
                 bwVentilModusGespeichertBis = Date.now() + 2500;
                 storeVentilModus(soll);
-                var liveDoc = getBeregnungswerkConfigDoc(document);
+                var liveDoc = getSmartWateringConfigDoc(document);
                 if (liveDoc) {
                     syncGespeichertenVentilModus(liveDoc);
                 }
@@ -8598,7 +8598,7 @@
     var BW_ADAPTER_NS = 'smart-watering.0';
 
     function resolveBwAdapterInstanceId(doc) {
-        var configDoc = getBeregnungswerkConfigDoc(doc || parentDoc());
+        var configDoc = getSmartWateringConfigDoc(doc || parentDoc());
         var comp = configDoc ? findAdminConfigPublishTarget(configDoc) : null;
         var inst = null;
         if (comp && comp.props) {
@@ -12465,7 +12465,7 @@
             setStateViaAdmin(socket, schaltzeitWochentagPickerStateId(n, suffix), next, function (setErr) {
                 if (setErr) {
                     try {
-                        console.warn('Beregnungswerk Wochentag setState:', schaltzeitWochentagPickerStateId(n, suffix), setErr);
+                        console.warn('smart-watering Wochentag setState:', schaltzeitWochentagPickerStateId(n, suffix), setErr);
                     } catch (eLog) {}
                 }
                 refreshAllTab2WochentagPickers(hostDoc, true);
@@ -12586,7 +12586,7 @@
     }
 
     function getAdapterConfigWindow(doc) {
-        var configDoc = getBeregnungswerkConfigDoc(doc);
+        var configDoc = getSmartWateringConfigDoc(doc);
         if (configDoc && configDoc.defaultView) {
             return configDoc.defaultView;
         }
@@ -12685,7 +12685,7 @@
     }
 
     function findAdminConfigPublishTarget(doc) {
-        var configDoc = getBeregnungswerkConfigDoc(doc);
+        var configDoc = getSmartWateringConfigDoc(doc);
         if (!configDoc) {
             return null;
         }
@@ -12974,7 +12974,7 @@
     }
 
     function wireTab2SaveHook(doc) {
-        var configDoc = getBeregnungswerkConfigDoc(doc || parentDoc());
+        var configDoc = getSmartWateringConfigDoc(doc || parentDoc());
         if (!configDoc) {
             return;
         }

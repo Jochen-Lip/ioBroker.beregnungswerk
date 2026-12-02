@@ -1,17 +1,21 @@
 {
   "smart-watering": {
     "name": "smart-watering",
-    "version": "0.2.27",
+    "version": "0.2.28",
     "title": "smart-watering",
     "titleLang": {
       "en": "smart-watering",
-      "de": "Beregnungswerk"
+      "de": "smart-watering"
     },
     "desc": {
       "en": "Automatic irrigation: loop mode, weather data, cistern pump, notifications. The number of valves follows the setup.",
       "de": "Automatische Bewässerung: Schleifenmodus, Wetterdaten, Brunnenpumpe, Nachrichten. Die Anzahl der Ventile folgt der Einrichtung."
     },
     "news": {
+      "0.2.28": {
+        "en": "The visible name is smart-watering in titles, logs and the supplied script.",
+        "de": "Der sichtbare Name ist smart-watering, in Titeln, Protokollen und im mitgelieferten Skript."
+      },
       "0.2.27": {
         "en": "The adapter name is smart-watering. New instances use smart-watering.0.",
         "de": "Der Adaptername ist smart-watering. Neue Instanzen heißen smart-watering.0."
@@ -154,6 +158,6 @@
     "connectionType": "local",
     "dataSource": "push",
     "tier": 3,
-    "meta": "https://raw.githubusercontent.com/Jochen-Lip/Beregnungswerk/main/io-package.json"
+    "meta": "https://raw.githubusercontent.com/Jochen-Lip/ioBroker.smart-watering/main/io-package.json"
   }
 }
