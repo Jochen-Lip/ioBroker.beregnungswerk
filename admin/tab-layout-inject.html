@@ -737,6 +737,11 @@
             '[data-bw-parallel-mark="1"] svg{display:block!important;width:30px!important;height:30px!important;}',
             '[data-bw-parallel-mark="1"]{display:inline-flex!important;position:static!important;transform:none!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:' + ERASER_BTN_SIZE + 'px!important;height:' + ERASER_BTN_SIZE + 'px!important;min-width:' + ERASER_BTN_SIZE + 'px!important;max-width:' + ERASER_BTN_SIZE + 'px!important;min-height:' + ERASER_BTN_SIZE + 'px!important;max-height:' + ERASER_BTN_SIZE + 'px!important;margin:0 0 0 4px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:#9e9e9e!important;line-height:1!important;pointer-events:none!important;flex:0 0 ' + ERASER_BTN_SIZE + 'px!important;vertical-align:middle!important;}',
             '[data-bw-saison-row="1"]{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:nowrap!important;width:auto!important;max-width:100%!important;margin:0 0 0 auto!important;padding:0!important;flex:0 0 auto!important;}',
+            '[data-bw-nacht-row="1"]{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important;width:auto!important;max-width:100%!important;margin:0 0 0 18px!important;padding:0!important;flex:0 0 auto!important;}',
+            '[data-bw-nacht-toggle="1"]{cursor:pointer!important;}',
+            '[data-bw-nacht-name="1"]{font-size:16px!important;font-weight:700!important;line-height:1.35!important;}',
+            '[data-bw-nacht-von="1"],[data-bw-nacht-bis="1"]{width:112px!important;min-width:112px!important;height:34px!important;border:1px solid #90caf9!important;border-radius:6px!important;padding:2px 6px!important;font-size:14px!important;font-weight:700!important;color:#1565c0!important;background:#fff!important;}',
+            '[data-bw-nacht-zeit="1"]{font-size:14px!important;font-weight:700!important;color:#1565c0!important;}',
             '[data-bw-saison-toggle="1"]{cursor:pointer!important;}',
             '[data-bw-saison-name="1"]{font-weight:700!important;font-size:16px!important;color:#424242!important;}',
             '[data-bw-saison-zeit="1"]{font-size:14px!important;font-weight:700!important;color:#1565c0!important;}',
@@ -1003,6 +1008,28 @@
             '.bw-ventil-inline-panel .bw-vip-card-pegel .bw-vip-threshold-head-line{white-space:normal!important}',
             '.bw-ventil-inline-panel .bw-vip-bew-row{margin:0!important}',
             '.bw-ventil-inline-panel .bw-vip-sensor-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}',
+            '.bw-ventil-inline-panel .bw-vip-sicher-spuel-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important;margin-top:8px!important;width:100%!important}',
+            '.bw-ventil-inline-panel .bw-vip-card-trockenlauf,.bw-ventil-inline-panel .bw-vip-card-spuel{flex:1 1 340px!important;min-width:0!important;overflow:visible!important;border:1px solid #90caf9!important;border-radius:10px!important;background:rgba(227,242,253,.72)!important;padding:10px 12px!important}',
+            '.bw-ventil-inline-panel .bw-vip-card-trockenlauf .bw-vip-card-title,.bw-ventil-inline-panel .bw-vip-card-spuel .bw-vip-card-title{color:#1565c0!important}',
+            '.bw-ventil-inline-panel .bw-vip-card-trockenlauf[hidden],.bw-ventil-inline-panel .bw-vip-card-spuel[hidden]{display:none!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack{max-height:none!important;overflow:visible!important;height:auto!important;display:grid!important;grid-template-columns:minmax(100px,120px) minmax(180px,1.6fr) minmax(110px,140px) minmax(70px,90px) minmax(130px,160px)!important;gap:10px 12px!important;align-items:start!important;flex-direction:unset!important;flex-wrap:unset!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field{flex:none!important;min-width:0!important;max-width:none!important;width:auto!important;padding-left:0!important;gap:4px!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field.bw-vip-field-threshold{padding-left:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-col-head{margin:0 0 4px!important;white-space:normal!important;line-height:1.2!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-check-inline-head{margin-top:18px!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Konfig.WasserArt"]{grid-column:1!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Konfig.WasserSensor"]{grid-column:2!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Konfig.WasserZustand"]{grid-column:3!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserZeit"]{grid-column:4!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{grid-column:5!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserUnten"]{grid-column:3!important;grid-row:2!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserOben"]{grid-column:4!important;grid-row:2!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserVergleich"]{grid-column:5!important;grid-row:2!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack{max-height:none!important;overflow:visible!important;height:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px 18px!important;align-items:flex-end!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack > .bw-vip-field{flex:0 0 auto!important;min-width:90px!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack .bw-vip-input-with-unit{display:flex!important;align-items:center!important;gap:6px!important}',
+            '.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerung"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerungAus"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserSensor"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserArt"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserZustand"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeit"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{display:flex!important;visibility:visible!important;opacity:1!important;max-height:none!important;overflow:visible!important}',
+            '.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-sensor"],.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-lage"],.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-zeit"]{display:flex!important}',
             '.bw-ventil-inline-panel .bw-vip-card{min-width:0!important;border:1px solid rgba(45,106,79,.22)!important;border-radius:8px!important;padding:8px 10px!important;background:rgba(255,255,255,.35)!important}',
             '.bw-ventil-inline-panel .bw-vip-card-bew{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:18px!important;flex-wrap:wrap!important;border:2px solid #1b4332!important;background:#fff8e1!important;background-color:#fff8e1!important;border-radius:10px!important;padding:10px 14px 12px!important;box-shadow:0 2px 0 rgba(27,67,50,.18)!important}',
             '.bw-ventil-inline-panel .bw-vip-alle-punkt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;margin:0!important;cursor:pointer!important}',
@@ -1011,6 +1038,8 @@
             '.bw-ventil-inline-panel .bw-vip-card-note{margin:0 0 6px!important;font-size:12px!important;line-height:1.35!important;color:#546e7a!important}',
             '.bw-ventil-inline-panel [data-bw-tank-darstellung="1"][hidden]{display:none!important}',
             '.bw-ventil-inline-panel .bw-vip-field[hidden]{display:none!important}',
+            '.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerung"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerungAus"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserSensor"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserArt"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserZustand"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeit"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{display:flex!important;visibility:visible!important;opacity:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-sensor"]:not([hidden]),.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-lage"]:not([hidden]),.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-zeit"]:not([hidden]){display:flex!important}',
             '.bw-ventil-inline-panel .bw-vip-live-label{white-space:normal!important}',
             '.bw-ventil-inline-panel .bw-vip-live-val{font-weight:700!important;text-align:right!important}',
             '.bw-ventil-inline-panel .bw-vip-inline-settings{flex:1 1 auto!important;min-width:0!important}',
@@ -5458,6 +5487,7 @@
         syncTab2ZeitToggle(btn, showZeit);
         wireActionPressAnimation(btn);
         applyTab2Saison(doc, row);
+        applyTab2Nachtruhe(doc, row);
         refreshTab2Zeitmodus(doc);
     }
 
@@ -6056,6 +6086,207 @@
             loadPause(doc, function () {
                 if (zeitRow.isConnected) {
                     applyTab2Saison(doc, zeitRow);
+                }
+            });
+        }
+        applyTab2Nachtruhe(doc, zeitRow);
+    }
+
+    var bwNacht = { aktiv: false, von: '22:00', bis: '06:00', loading: false, loaded: false, at: 0 };
+    var BW_NACHT_AKTIV = '.GartenpumpeSteuerung.Konfig.NachtruheAktiv';
+    var BW_NACHT_VON = '.GartenpumpeSteuerung.Konfig.NachtruheVon';
+    var BW_NACHT_BIS = '.GartenpumpeSteuerung.Konfig.NachtruheBis';
+
+    function nachtruheNorm(raw, fallback) {
+        var m = String(raw || '').trim().match(/^(\d{1,2}):(\d{2})/);
+        if (!m) {
+            return fallback || '22:00';
+        }
+        var h = Math.max(0, Math.min(23, parseInt(m[1], 10)));
+        var min = Math.max(0, Math.min(59, parseInt(m[2], 10)));
+        return (h < 10 ? '0' : '') + h + ':' + (min < 10 ? '0' : '') + min;
+    }
+
+    function loadNacht(doc, done) {
+        if (bwNacht.loading) {
+            if (done) {
+                done();
+            }
+            return;
+        }
+        bwNacht.loading = true;
+        bwNacht.at = Date.now();
+        getAdminSocketAsync(doc, function (err, socket) {
+            if (err || !socket) {
+                bwNacht.loading = false;
+                if (done) {
+                    done();
+                }
+                return;
+            }
+            var left = 3;
+            function fin() {
+                left -= 1;
+                if (left > 0) {
+                    return;
+                }
+                bwNacht.loaded = true;
+                bwNacht.loading = false;
+                if (done) {
+                    done();
+                }
+            }
+            getStateViaAdmin(socket, BW_ADAPTER_NS + BW_NACHT_AKTIV, function (e, state) {
+                if (!e && state && Object.prototype.hasOwnProperty.call(state, 'val')) {
+                    bwNacht.aktiv = state.val === true || state.val === 1 || String(state.val).toLowerCase() === 'true';
+                }
+                fin();
+            });
+            getStateViaAdmin(socket, BW_ADAPTER_NS + BW_NACHT_VON, function (e, state) {
+                if (!e && state && state.val) {
+                    bwNacht.von = nachtruheNorm(state.val, '22:00');
+                }
+                fin();
+            });
+            getStateViaAdmin(socket, BW_ADAPTER_NS + BW_NACHT_BIS, function (e, state) {
+                if (!e && state && state.val) {
+                    bwNacht.bis = nachtruheNorm(state.val, '06:00');
+                }
+                fin();
+            });
+        });
+    }
+
+    function writeNacht(doc, werte, done) {
+        if (werte.von) {
+            bwNacht.von = nachtruheNorm(werte.von, bwNacht.von);
+        }
+        if (werte.bis) {
+            bwNacht.bis = nachtruheNorm(werte.bis, bwNacht.bis);
+        }
+        if (typeof werte.aktiv === 'boolean') {
+            bwNacht.aktiv = werte.aktiv;
+        }
+        getAdminSocketAsync(doc, function (err, socket) {
+            if (err || !socket) {
+                if (done) {
+                    done(err || 'keine Verbindung');
+                }
+                return;
+            }
+            function setMany(ids, val, next) {
+                var i = 0;
+                function step(e) {
+                    if (e || i >= ids.length) {
+                        next(e || null);
+                        return;
+                    }
+                    setStateViaAdmin(socket, ids[i], val, function (err2) {
+                        i += 1;
+                        step(err2);
+                    });
+                }
+                step(null);
+            }
+            setMany([BW_ADAPTER_NS + BW_NACHT_VON, BW_ADAPTER_NS + '.Pumpen.Pumpe1.Konfig.NachtruheVon'], bwNacht.von || '22:00', function () {
+                setMany([BW_ADAPTER_NS + BW_NACHT_BIS, BW_ADAPTER_NS + '.Pumpen.Pumpe1.Konfig.NachtruheBis'], bwNacht.bis || '06:00', function () {
+                    setMany([BW_ADAPTER_NS + BW_NACHT_AKTIV, BW_ADAPTER_NS + '.Pumpen.Pumpe1.Konfig.NachtruheAktiv'], !!bwNacht.aktiv, function () {
+                        if (done) {
+                            done(null);
+                        }
+                    });
+                });
+            });
+        });
+    }
+
+    function applyTab2Nachtruhe(doc, zeitRow) {
+        if (!isTab2ZeiteinstellungActive(doc) || !zeitRow || !zeitRow.parentElement) {
+            return;
+        }
+        var row = zeitRow.querySelector('[data-bw-nacht-row="1"]');
+        if (!row && zeitRow.parentElement) {
+            row = zeitRow.parentElement.querySelector('[data-bw-nacht-row="1"]');
+        }
+        if (!row) {
+            row = doc.createElement('div');
+            row.setAttribute('data-bw-nacht-row', '1');
+        }
+        if (row.parentElement !== zeitRow) {
+            zeitRow.appendChild(row);
+        }
+        var btn = row.querySelector('[data-bw-nacht-toggle="1"]');
+        if (!btn) {
+            btn = doc.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-bw-nacht-toggle', '1');
+            btn.setAttribute('data-bw-active-toggle', '1');
+            ensureActiveKnob(btn);
+            row.appendChild(btn);
+        }
+        if (btn.getAttribute('data-bw-nacht-click') !== '1') {
+            btn.setAttribute('data-bw-nacht-click', '1');
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var next = btn.getAttribute('data-bw-active') !== '1';
+                writeNacht(doc, { aktiv: next }, function () {
+                    applyTab2Nachtruhe(doc, zeitRow);
+                });
+            }, true);
+        }
+        var name = row.querySelector('[data-bw-nacht-name="1"]');
+        if (!name) {
+            name = doc.createElement('span');
+            name.setAttribute('data-bw-nacht-name', '1');
+            row.appendChild(name);
+        }
+        name.textContent = 'Nachtruhe';
+        var von = row.querySelector('[data-bw-nacht-von="1"]');
+        if (!von) {
+            von = doc.createElement('input');
+            von.type = 'time';
+            von.setAttribute('data-bw-nacht-von', '1');
+            row.appendChild(von);
+            von.addEventListener('change', function () {
+                writeNacht(doc, { von: von.value }, function () {
+                    applyTab2Nachtruhe(doc, zeitRow);
+                });
+            });
+        }
+        var bis = row.querySelector('[data-bw-nacht-bis="1"]');
+        if (!bis) {
+            bis = doc.createElement('input');
+            bis.type = 'time';
+            bis.setAttribute('data-bw-nacht-bis', '1');
+            row.appendChild(bis);
+            bis.addEventListener('change', function () {
+                writeNacht(doc, { bis: bis.value }, function () {
+                    applyTab2Nachtruhe(doc, zeitRow);
+                });
+            });
+        }
+        var zeit = row.querySelector('[data-bw-nacht-zeit="1"]');
+        if (!zeit) {
+            zeit = doc.createElement('span');
+            zeit.setAttribute('data-bw-nacht-zeit', '1');
+            row.appendChild(zeit);
+        }
+        von.value = nachtruheNorm(bwNacht.von, '22:00');
+        bis.value = nachtruheNorm(bwNacht.bis, '06:00');
+        zeit.textContent = von.value + '–' + bis.value;
+        styleActiveToggle(btn);
+        syncActiveKnobPosition(btn, !!bwNacht.aktiv);
+        btn.setAttribute('data-bw-active', bwNacht.aktiv ? '1' : '0');
+        btn.style.setProperty('background', bwNacht.aktiv ? '#1565c0' : BW_SWITCH_OFF, 'important');
+        btn.style.setProperty('background-color', bwNacht.aktiv ? '#1565c0' : BW_SWITCH_OFF, 'important');
+        btn.setAttribute('aria-checked', bwNacht.aktiv ? 'true' : 'false');
+        setTooltip(btn, bwNacht.aktiv ? 'Nachtruhe ausschalten' : 'Nachtruhe einschalten');
+        name.style.setProperty('color', bwNacht.aktiv ? '#1565c0' : '#616161', 'important');
+        if (!bwNacht.loading && (!bwNacht.loaded || Date.now() - bwNacht.at > 8000)) {
+            loadNacht(doc, function () {
+                if (zeitRow.isConnected) {
+                    applyTab2Nachtruhe(doc, zeitRow);
                 }
             });
         }
@@ -7080,25 +7311,75 @@
         });
     }
 
+    var bwSpuelCache = {};
+
+    function spuelStateId(nr) {
+        return ventilDpId(nr, 'Konfig.Spuelbetrieb');
+    }
+
+    function sicherheitStateId(nr) {
+        return ventilDpId(nr, 'Schwelle.WasserAktiv');
+    }
+
+    function ensureSpuelState(socket, nr, done) {
+        var id = spuelStateId(nr);
+        getObjectViaAdmin(socket, id, function (err, existing) {
+            if (existing && existing.type === 'state') {
+                done(null, id);
+                return;
+            }
+            setObjectViaAdmin(socket, id, {
+                type: 'state',
+                common: {
+                    name: 'Ventil ' + nr + ' Spülbetrieb',
+                    type: 'boolean',
+                    role: 'switch',
+                    read: true,
+                    write: true,
+                    def: false
+                },
+                native: {}
+            }, function (setErr) {
+                done(setErr || null, id);
+            });
+        });
+    }
+
     function bindWartungControl(panel, hostDoc, socket, nr, row, table) {
         if (!panel || !socket || !nr) {
             return;
         }
         var box = panel.querySelector('[data-bw-vip-wartung="1"]');
+        var inWart = panel.querySelector('[data-bw-vip-inwartung="1"]');
         var pruef = panel.querySelector('[data-bw-vip-pruefung="1"]');
+        var sicher = panel.querySelector('[data-bw-vip-sicherheit="1"]');
         if (!box || box.getAttribute('data-bw-wartung-wired') === '1') {
             return;
         }
         box.setAttribute('data-bw-wartung-wired', '1');
+        if (inWart) {
+            inWart.setAttribute('data-bw-inwartung-wired', '1');
+        }
         if (pruef) {
             pruef.setAttribute('data-bw-pruefung-wired', '1');
         }
+        if (sicher) {
+            sicher.setAttribute('data-bw-sicherheit-wired', '1');
+        }
         function male() {
             box.checked = !!bwWartungCache[nr] && !bwWartungTabCache[nr];
+            if (inWart) {
+                inWart.checked = !!bwWartungTabCache[nr];
+            }
             if (pruef) {
-                pruef.checked = !!bwWartungTabCache[nr];
+                pruef.checked = !!bwSpuelCache[nr];
             }
             zeigeAktuellNachAktiv(panel);
+            if (typeof zeigeSicherSpuelBloecke === 'function') {
+                zeigeSicherSpuelBloecke(panel);
+            } else if (typeof zeigeWasserQuelle === 'function') {
+                zeigeWasserQuelle(panel);
+            }
             var live = livePanelRow(panel, row, table);
             if (live.row && live.table) {
                 applyWartungRow(live.row, live.table, wartungArt(nr));
@@ -7158,6 +7439,26 @@
                 paint(!!bwWartungCache[nr]);
             });
         });
+        ensureSpuelState(socket, nr, function () {
+            getStateViaAdmin(socket, spuelStateId(nr), function (err, state) {
+                if (!pruef || !pruef.isConnected) {
+                    return;
+                }
+                bwSpuelCache[nr] = !err && stateIstAn(state);
+                male();
+            });
+        });
+        if (sicher) {
+            getStateViaAdmin(socket, sicherheitStateId(nr), function (err, state) {
+                if (!sicher.isConnected) {
+                    return;
+                }
+                sicher.checked = !err && stateIstAn(state);
+                if (typeof zeigeWasserQuelle === 'function') {
+                    zeigeWasserQuelle(panel);
+                }
+            });
+        }
         box.addEventListener('change', function () {
             var next = !!box.checked;
             if (next) {
@@ -7184,9 +7485,9 @@
                 schreibeReparatur();
             });
         });
-        if (pruef) {
-            pruef.addEventListener('change', function () {
-                var next = !!pruef.checked;
+        if (inWart) {
+            inWart.addEventListener('change', function () {
+                var next = !!inWart.checked;
                 if (next) {
                     bwWartungCache[nr] = false;
                 }
@@ -7201,6 +7502,48 @@
                         bwWartungTabCache[nr] = !next;
                         male();
                     }
+                });
+            });
+        }
+        if (pruef) {
+            pruef.addEventListener('change', function () {
+                var next = !!pruef.checked;
+                bwSpuelCache[nr] = next;
+                male();
+                ensureSpuelState(socket, nr, function (ensureErr) {
+                    if (ensureErr) {
+                        alertVentilErr(hostDoc, ensureErr);
+                        bwSpuelCache[nr] = !next;
+                        male();
+                        return;
+                    }
+                    setStateViaAdmin(socket, spuelStateId(nr), next, function (setErr) {
+                        if (setErr) {
+                            alertVentilErr(hostDoc, setErr);
+                            bwSpuelCache[nr] = !next;
+                            male();
+                        }
+                    });
+                });
+            });
+        }
+        if (sicher) {
+            sicher.addEventListener('change', function () {
+                var next = !!sicher.checked;
+                if (typeof zeigeWasserQuelle === 'function') {
+                    zeigeWasserQuelle(panel);
+                }
+                setStateViaAdmin(socket, sicherheitStateId(nr), next, function (setErr) {
+                    if (setErr) {
+                        alertVentilErr(hostDoc, setErr);
+                        sicher.checked = !next;
+                        if (typeof zeigeWasserQuelle === 'function') {
+                            zeigeWasserQuelle(panel);
+                        }
+                        return;
+                    }
+                    zeigeAktuellNachAktiv(panel);
+                    refreshVentilLivePanel(panel, socket, nr);
                 });
             });
         }
@@ -8654,34 +8997,38 @@
         { path: 'Schwelle.TemperaturUnten', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
         { path: 'Schwelle.TemperaturWert', label: 'Obere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
         { path: 'Schwelle.TemperaturVergleich', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-temp', def: true, hideLabel: true },
-        { path: 'Schwelle.WasserAktiv', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
-        { path: 'Konfig.WasserArt', label: 'Quelle', type: 'wahl', group: 'obj-wasser', def: 'tank', options: [
-            { value: 'tank', label: 'Digital' },
-            { value: 'analog', label: 'Analog' }
+        { path: 'Konfig.WasserArt', label: 'Art', type: 'wahl', group: 'obj-wasser', def: 'analog', options: [
+            { value: 'analog', label: 'Schalter' },
+            { value: 'tank', label: 'Digital' }
         ] },
-        { path: 'Konfig.WasserSensor', label: 'Füllstand', type: 'oid', group: 'obj-wasser' },
+        { path: 'Konfig.WasserSensor', label: 'Kontakt', type: 'oid', group: 'obj-wasser' },
+        { path: 'Konfig.WasserZustand', label: 'Zustand', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
+            { value: 'ein', label: 'Ein sperrt' },
+            { value: 'aus', label: 'Aus sperrt' }
+        ] },
+        { path: 'Schwelle.WasserZeit', label: 'Zeit', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
+        { path: 'Schwelle.WasserZeitInvertieren', label: 'Zeit invertieren', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
         { path: 'Schwelle.WasserUnten', label: 'Untere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
         { path: 'Schwelle.WasserOben', label: 'Obere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
         { path: 'Schwelle.WasserVergleich', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-wasser', nur: 'tank', def: true, hideLabel: true },
-        { path: 'Schwelle.WasserVerzoegerung', label: 'Verzögerung Ein', labelMeta: 'Sek.', type: 'number', min: 0, step: 1, group: 'obj-wasser', nur: 'analog', pair: true },
-        { path: 'Schwelle.WasserVerzoegerungAus', label: 'Verzögerung Aus', labelMeta: 'Sek.', type: 'number', min: 0, step: 1, group: 'obj-wasser', nur: 'analog', pair: true },
-        { path: 'Konfig.PumpeSteuern', label: 'Pumpe steuern', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
-        { path: 'Konfig.PumpeAusgang', label: 'Ausgang', type: 'oid', group: 'obj-wasser', nur: 'pumpe' }
+        { path: 'Schwelle.WasserVerzoegerung', label: 'Ein-Dauer', type: 'number', min: 0, step: 1, group: 'obj-spuel', unit: 's', def: 3 },
+        { path: 'Schwelle.WasserVerzoegerungAus', label: 'Aus-Dauer', type: 'number', min: 0, step: 1, group: 'obj-spuel', unit: 's', def: 3 }
     ];
 
-    var BW_VENTIL_GROUP_KEYS = ['water', 'obj-feucht', 'obj-temp', 'obj-wasser'];
+    var BW_VENTIL_GROUP_KEYS = ['water', 'obj-feucht', 'obj-temp', 'obj-wasser', 'obj-spuel'];
 
     var BW_VENTIL_LIVE_ROWS = [
-        { key: 'wasser-sensor', sensorPath: 'Konfig.WasserSensor', label: 'Füllstand', meta: '', type: 'sensor', unit: '' },
-        { key: 'wasser-lage', label: 'Füllstand', meta: 'Schwelle', type: 'lage', quelle: 'wasser' },
-        { key: 'pumpe-ausgang', label: 'Pumpe', meta: 'Ausgang', type: 'pumpe' },
+        { key: 'wasser-sensor', sensorPath: 'Konfig.WasserSensor', label: 'Trockenlauf-Kontakt', meta: '', type: 'sensor', unit: '' },
+        { key: 'wasser-lage', label: 'Zustand', meta: 'Ein/Aus', type: 'lage', quelle: 'wasser' },
+        { key: 'wasser-zeit', label: 'Zeit / Takt', meta: 'Sek.', type: 'zeit', quelle: 'wasser' },
         { key: 'feucht-sensor', sensorPath: 'Konfig.FeuchtigkeitSensor', label: 'Feuchtigkeit', meta: '', type: 'sensor', unit: '%' },
         { key: 'feucht-lage', label: 'Feuchtigkeit', meta: 'Bereich', type: 'lage', quelle: 'feucht' },
         { key: 'temp-sensor', sensorPath: 'Konfig.Temperatursensor', label: 'Temperatur', meta: '', type: 'sensor', unit: '\u00B0C' },
         { key: 'temp-lage', label: 'Temperatur', meta: 'Bereich', type: 'lage', quelle: 'temp' },
         { key: 'gesamtzeit', label: 'Gesamtzeit', meta: '', type: 'gesamt' },
         { key: 'reparatur', label: 'Reparatur', meta: '', type: 'hinweis' },
-        { key: 'pruefung', label: 'Wartung', meta: '', type: 'hinweis' },
+        { key: 'wartung', label: 'Wartung', meta: '', type: 'hinweis' },
+        { key: 'pruefung', label: 'Spülbetrieb', meta: '', type: 'hinweis' },
         { key: 'parallel', label: 'Parallelbetrieb', meta: '', type: 'hinweis' },
         { key: 'wetter-Feuchte', label: 'Wetter Feuchte', meta: '', type: 'wetter', mess: 'Steuerung.Wetterdaten.Messwerte.Luftfeuchtigkeit', unit: '%' },
         { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'Schwelle', type: 'wetter-lage' },
@@ -8971,12 +9318,20 @@
             '<span>Reparatur</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
-            '<input type="checkbox" data-bw-vip-pruefung="1">' +
+            '<input type="checkbox" data-bw-vip-inwartung="1">' +
             '<span>Wartung</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-vip-parallel="1">' +
             '<span>Parallelbetrieb</span>' +
+            '</label>' +
+            '<label class="bw-vip-wartung-point">' +
+            '<input type="checkbox" data-bw-vip-sicherheit="1">' +
+            '<span>Sicherheit</span>' +
+            '</label>' +
+            '<label class="bw-vip-wartung-point">' +
+            '<input type="checkbox" data-bw-vip-pruefung="1">' +
+            '<span>Spülbetrieb</span>' +
             '</label>' +
             '</div>' +
             '<div class="bw-vip-parallel-pick" data-bw-vip-parallel-pick="1">' +
@@ -9011,6 +9366,18 @@
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '</div>' +
+                '<div class="bw-vip-sicher-spuel-grid">' +
+                '<section class="bw-vip-card bw-vip-card-trockenlauf" data-bw-vip-block="sicherheit" hidden>' +
+                '<h4 class="bw-vip-card-title">Sicherheit gegen Trockenlauf</h4>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Schalter: Ein sperrt.</p>' +
+                '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack bw-vip-trocken-stack"></div>' +
+                '</section>' +
+                '<section class="bw-vip-card bw-vip-card-spuel" data-bw-vip-block="spuel" hidden>' +
+                '<h4 class="bw-vip-card-title">Spülbetrieb, Takt</h4>' +
+                '<p class="bw-vip-card-note">Ein-Dauer auf, Aus-Dauer zu. In der Wartung taktet es, solange Wartung an ist. Bei Manuell und Automatik taktet es, solange das Ventil läuft.</p>' +
+                '<div data-bw-vip-group="obj-spuel" class="bw-vip-obj-stack bw-vip-spuel-stack"></div>' +
+                '</section>' +
+                '</div>' +
                 bwWetterSchwelleHtml() +
                 '</div>' +
                 '</div>' +
@@ -9039,9 +9406,14 @@
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-wasser">' +
-                '<h5 class="bw-vip-subgroup-title">Pegelsteuerung</h5>' +
-                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Unter der oberen Schwelle pausiert die Schleife, die Pumpe füllt bis zur oberen Schwelle.</p>' +
+                '<h5 class="bw-vip-subgroup-title">Sicherheit gegen Trockenlauf</h5>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Schalter: Ein sperrt.</p>' +
                 '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack"></div>' +
+                '</div>' +
+                '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-spuel">' +
+                '<h5 class="bw-vip-subgroup-title">Spülbetrieb, Takt</h5>' +
+                '<p class="bw-vip-card-note">Ein-Dauer auf, Aus-Dauer zu.</p>' +
+                '<div data-bw-vip-group="obj-spuel" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '</div>' +
                 '</div>' +
@@ -14105,12 +14477,13 @@
             cb.checked = !!val;
             cb.addEventListener('change', function () {
                 var panel = wrap.closest('.bw-ventil-inline-panel');
-                if (field.path === 'Konfig.PumpeSteuern' && panel) {
+                if (panel && (field.path === 'Konfig.PumpeSteuern' || field.path === 'Schwelle.WasserAktiv')) {
                     zeigeWasserQuelle(panel);
                 }
                 if (panel) {
                     zeigeSchwellenVergleich(panel);
                     aktualisiereLiveLagen(panel);
+                    zeigeAktuellNachAktiv(panel);
                 }
                 setStateViaAdmin(socket, sid, cb.checked, function (err) {
                     if (err) {
@@ -14218,14 +14591,18 @@
                 option.selected = String(val || field.def || '') === opt.value;
                 sel.appendChild(option);
             });
-            if (field.path === 'Konfig.WasserArt' && String(val) !== 'analog') {
-                sel.value = 'tank';
+            if (field.path === 'Konfig.WasserArt') {
+                sel.value = String(val) === 'tank' ? 'tank' : 'analog';
+            }
+            if (field.path === 'Konfig.WasserZustand') {
+                sel.value = String(val) === 'aus' ? 'aus' : 'ein';
             }
             sel.addEventListener('change', function () {
                 var panel = wrap.closest('.bw-ventil-inline-panel');
                 zeigeWasserQuelle(panel);
                 if (panel) {
                     aktualisiereLiveLagen(panel);
+                    zeigeAktuellNachAktiv(panel);
                 }
                 setStateViaAdmin(socket, sid, sel.value, function (err) {
                     if (err) {
@@ -14233,6 +14610,9 @@
                         return;
                     }
                     refreshLiveIfSchwelle();
+                    if (panel) {
+                        refreshVentilLivePanel(panel, socket, nr);
+                    }
                 });
             });
             wrap.appendChild(sel);
@@ -14319,6 +14699,7 @@
         zeigeWasserQuelle(panelRoot);
         zeigeSchwellenVergleich(panelRoot);
         zeigeAktuellNachAktiv(panelRoot);
+        aktualisiereLiveLagen(panelRoot);
     }
 
     function zeigeSchwellenVergleich(panel) {
@@ -14342,34 +14723,95 @@
         });
     }
 
+    function leseModeCheck(panel, attr) {
+        var box = panel && panel.querySelector('[' + attr + '="1"]');
+        return !!(box && box.checked);
+    }
+
+    function zeigeSicherSpuelBloecke(panel) {
+        if (!panel) {
+            return;
+        }
+        var sicherAn = leseModeCheck(panel, 'data-bw-vip-sicherheit') || lesePanelCheck(panel, 'Schwelle.WasserAktiv');
+        var spuelAn = leseModeCheck(panel, 'data-bw-vip-pruefung');
+        var sicherCard = panel.querySelector('[data-bw-vip-block="sicherheit"]');
+        var spuelCard = panel.querySelector('[data-bw-vip-block="spuel"]');
+        if (sicherCard) {
+            if (sicherAn) {
+                sicherCard.hidden = false;
+                sicherCard.removeAttribute('hidden');
+            } else {
+                sicherCard.hidden = true;
+                sicherCard.setAttribute('hidden', '');
+            }
+        }
+        if (spuelCard) {
+            if (spuelAn) {
+                spuelCard.hidden = false;
+                spuelCard.removeAttribute('hidden');
+            } else {
+                spuelCard.hidden = true;
+                spuelCard.setAttribute('hidden', '');
+            }
+        }
+    }
+
     function zeigeWasserQuelle(panel) {
         if (!panel) {
             return;
         }
+        zeigeSicherSpuelBloecke(panel);
         var sel = panel.querySelector('[data-bw-vip-path="Konfig.WasserArt"] select');
-        var art = sel && sel.value === 'analog' ? 'analog' : 'tank';
-        var pumpeAn = lesePanelCheck(panel, 'Konfig.PumpeSteuern');
+        if (sel && sel.value !== 'tank' && sel.value !== 'analog') {
+            sel.value = 'analog';
+        }
+        var art = sel && sel.value === 'tank' ? 'tank' : 'analog';
+        var zustandSel = panel.querySelector('[data-bw-vip-path="Konfig.WasserZustand"] select');
+        var zustand = zustandSel ? String(zustandSel.value || 'ein') : 'ein';
         panel.querySelectorAll('[data-bw-wasser-nur]').forEach(function (el) {
             var nur = el.getAttribute('data-bw-wasser-nur');
-            el.hidden = nur === 'pumpe' ? !pumpeAn : nur !== art;
+            el.hidden = nur !== art;
+            if (!el.hidden) {
+                el.removeAttribute('hidden');
+                el.style.removeProperty('display');
+            }
+        });
+        [
+            'Konfig.WasserSensor',
+            'Konfig.WasserArt',
+            'Konfig.WasserZustand',
+            'Schwelle.WasserZeit',
+            'Schwelle.WasserZeitInvertieren',
+            'Schwelle.WasserVerzoegerung',
+            'Schwelle.WasserVerzoegerungAus'
+        ].forEach(function (path) {
+            var el = panel.querySelector('[data-bw-vip-path="' + path + '"]');
+            if (!el) {
+                return;
+            }
+            el.hidden = false;
+            el.removeAttribute('hidden');
+            el.style.setProperty('display', 'flex', 'important');
+            el.style.setProperty('visibility', 'visible', 'important');
+            el.style.setProperty('opacity', '1', 'important');
+            el.style.setProperty('max-height', 'none', 'important');
+            el.style.setProperty('overflow', 'visible', 'important');
         });
         var note = panel.querySelector('[data-bw-wasser-note]');
         if (note) {
             if (art === 'analog') {
-                note.textContent = 'Ein gibt frei, Aus sperrt. Verzögerung Ein und Aus stehen nebeneinander, in Sekunden.';
+                note.textContent = zustand === 'aus'
+                    ? 'Schalter: Aus sperrt.'
+                    : 'Schalter: Ein sperrt.';
             } else if (leseVergleichObenAusPanel(panel, 'Schwelle.WasserVergleich')) {
                 note.textContent = 'Unter der oberen Schwelle pausiert die Schleife, die Pumpe füllt bis zur oberen Schwelle.';
             } else {
                 note.textContent = 'Unter der unteren Schwelle pausiert die Schleife, die Pumpe füllt bis zur unteren Schwelle.';
             }
         }
-        var checkTxt = panel.querySelector('[data-bw-vip-path="Schwelle.WasserAktiv"] .bw-vip-check-text');
-        if (checkTxt) {
-            checkTxt.textContent = art === 'analog' ? 'Schalter nutzen' : 'Schwellen nutzen';
-        }
         var sensorHead = panel.querySelector('[data-bw-vip-path="Konfig.WasserSensor"] .bw-vip-col-head');
         if (sensorHead) {
-            sensorHead.textContent = art === 'analog' ? 'Ein/Aus' : 'Füllstand';
+            sensorHead.textContent = art === 'analog' ? 'Kontakt' : 'Füllstand';
         }
     }
 
@@ -14531,7 +14973,7 @@
             });
             return;
         }
-        if (row.type === 'lage' || row.type === 'wetter-lage' || row.type === 'gesamt' || row.type === 'hinweis') {
+        if (row.type === 'lage' || row.type === 'zeit' || row.type === 'wetter-lage' || row.type === 'gesamt' || row.type === 'hinweis') {
             if (typeof done === 'function') {
                 done();
             }
@@ -14711,16 +15153,19 @@
             return;
         }
         var wartung = panel.querySelector('[data-bw-vip-wartung="1"]');
+        var inWartung = panel.querySelector('[data-bw-vip-inwartung="1"]');
         var pruefung = panel.querySelector('[data-bw-vip-pruefung="1"]');
+        var sicher = panel.querySelector('[data-bw-vip-sicherheit="1"]');
         var parallel = panel.querySelector('[data-bw-vip-parallel="1"]');
+        var sicherAn = sicher ? !!sicher.checked : lesePanelCheck(panel, 'Schwelle.WasserAktiv');
         var immer = ['wasser-sensor', 'feucht-sensor', 'temp-sensor', 'gesamtzeit'];
         var gruppen = [
             { keys: immer, an: true },
-            { keys: ['wasser-lage'], an: lesePanelCheck(panel, 'Schwelle.WasserAktiv') },
+            { keys: ['wasser-lage', 'wasser-zeit'], an: sicherAn },
             { keys: ['feucht-lage'], an: lesePanelCheck(panel, 'Schwelle.FeuchtigkeitAktiv') },
             { keys: ['temp-lage'], an: lesePanelCheck(panel, 'Schwelle.TemperaturAktiv') },
-            { keys: ['pumpe-ausgang'], an: lesePanelCheck(panel, 'Konfig.PumpeSteuern') },
             { keys: ['reparatur'], an: !!(wartung && wartung.checked) },
+            { keys: ['wartung'], an: !!(inWartung && inWartung.checked) },
             { keys: ['pruefung'], an: !!(pruefung && pruefung.checked) },
             { keys: ['parallel'], an: !!(parallel && parallel.checked) }
         ];
@@ -14856,14 +15301,17 @@
             lesePanelZahl(panel, 'Schwelle.TemperaturWert'),
             leseVergleichObenAusPanel(panel, 'Schwelle.TemperaturVergleich')
         ));
-        var wasserAktiv = lesePanelCheck(panel, 'Schwelle.WasserAktiv');
+        var sicherBox = panel.querySelector('[data-bw-vip-sicherheit="1"]');
+        var wasserAktiv = sicherBox ? !!sicherBox.checked : lesePanelCheck(panel, 'Schwelle.WasserAktiv');
         var wasserSel = panel.querySelector('[data-bw-vip-path="Konfig.WasserArt"] select');
         var wasserArt = wasserSel && wasserSel.value === 'analog' ? 'analog' : 'tank';
+        var zustandSel = panel.querySelector('[data-bw-vip-path="Konfig.WasserZustand"] select');
+        var einSperrt = !zustandSel || String(zustandSel.value || 'ein') !== 'aus';
         var wasserText = 'aus';
         if (wasserAktiv && wasserArt === 'analog') {
             var roh = panel.querySelector('[data-bw-live-key="wasser-sensor"] [data-bw-live-val]');
             var ein = analogEinAusText(roh ? roh.textContent : '');
-            wasserText = ein === null ? '—' : textSchwelleLage(!ein);
+            wasserText = ein === null ? '—' : textSchwelleLage(einSperrt ? !!ein : !ein);
         } else if (wasserAktiv) {
             var pegelWert = leseLiveZahl(panel, 'wasser-sensor');
             var pegelUnten = lesePanelZahl(panel, 'Schwelle.WasserUnten');
@@ -14891,17 +15339,35 @@
             setze('wetter-' + name + '-lage', text);
         });
         setze('wasser-lage', wasserText);
+        var zeitSek = lesePanelZahl(panel, 'Schwelle.WasserZeit');
+        var einSek = lesePanelZahl(panel, 'Schwelle.WasserVerzoegerung');
+        var ausSek = lesePanelZahl(panel, 'Schwelle.WasserVerzoegerungAus');
+        var spuelAn = !!((panel.querySelector('[data-bw-vip-pruefung="1"]') || {}).checked);
+        var zeitText = 'aus';
+        if (wasserAktiv) {
+            zeitText = (zeitSek == null ? '—' : String(zeitSek)) + ' s';
+        }
+        if (spuelAn) {
+            zeitText = (zeitText === 'aus' ? '' : zeitText + ' · ') +
+                (einSek == null ? '—' : String(einSek)) + '/' + (ausSek == null ? '—' : String(ausSek)) + ' s';
+        }
+        setze('wasser-zeit', zeitText);
         setze('gesamtzeit', gesamtzeitText(panel));
         setze('reparatur', (panel.querySelector('[data-bw-vip-wartung="1"]') || {}).checked ? 'Ein' : '');
-        setze('pruefung', (panel.querySelector('[data-bw-vip-pruefung="1"]') || {}).checked ? 'Ein' : '');
+        setze('wartung', (panel.querySelector('[data-bw-vip-inwartung="1"]') || {}).checked ? 'Ein' : '');
+        setze('pruefung', spuelAn ? 'Ein' : '');
         var parallelAn = !!((panel.querySelector('[data-bw-vip-parallel="1"]') || {}).checked);
         var parallelText = parallelAn ? parallelKurztext(panel) : '';
         setze('parallel', parallelText);
         var reparaturEl = panel.querySelector('[data-bw-live-key="reparatur"] [data-bw-live-val]');
+        var wartungEl = panel.querySelector('[data-bw-live-key="wartung"] [data-bw-live-val]');
         var pruefungEl = panel.querySelector('[data-bw-live-key="pruefung"] [data-bw-live-val]');
         var parallelEl = panel.querySelector('[data-bw-live-key="parallel"] [data-bw-live-val]');
         if (reparaturEl && reparaturEl.textContent === 'Ein') {
             reparaturEl.classList.add('bw-live-on');
+        }
+        if (wartungEl && wartungEl.textContent === 'Ein') {
+            wartungEl.classList.add('bw-live-on');
         }
         if (pruefungEl && pruefungEl.textContent === 'Ein') {
             pruefungEl.classList.add('bw-live-on');
@@ -15097,7 +15563,8 @@
         'TankPauseSchleife', 'BeiSchleife', 'BeiWartung', 'ErholSekunden',
         'NachtruheAktiv', 'NachtruheVon', 'NachtruheBis', 'Invertieren',
         'Reparatur', 'Wartung',
-        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'Ventile'
+        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'Ventile',
+        'Sicherheit', 'SicherheitVerzoegerung', 'SicherheitVerzoegerungAus'
     ];
 
     function pumpVergleichOben(val) {
@@ -15373,8 +15840,8 @@
             '<span>Ventilgesteuert</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
-            '<input type="checkbox" data-bw-pump-zusatz-schalter="1">' +
-            '<span>Zusätzliche Steuerung</span>' +
+            '<input type="checkbox" data-bw-pump="Sicherheit">' +
+            '<span>Sicherheit</span>' +
             '</label></div>' +
             '<div class="bw-vip-parallel-pick" data-bw-pump-parallel-pick="1">' +
             '<div class="bw-vip-parallel-pick-title">Pumpen für den Parallelbetrieb</div>' +
@@ -15384,6 +15851,28 @@
             '<div class="bw-vip-parallel-pick-title">Ventile für die Pumpe</div>' +
             '<div class="bw-vip-parallel-list" data-bw-pump-ventile-list="1"></div>' +
             '</div>' +
+            '<section class="bw-vip-card bw-pump-rest">' +
+            '<div class="bw-vip-checks">' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="TankPauseSchleife" checked><span>Schleife pausieren, bis die Befüllung stoppt</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-checks" data-bw-pump-for="brunnen" hidden>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiSchleife" checked><span>Bei Schleife</span></label>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiWartung" checked><span>Bei Wartung</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-fields" data-bw-pump-for="brunnen" hidden>' +
+            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Erholpause</span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="ErholSekunden" min="0" step="1" value="30"></div>' +
+            '</div>' +
+            '<div class="bw-vip-checks bw-pump-nacht-kopf">' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="NachtruheAktiv"><span>Nachtruhe, Pumpe bleibt aus</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-fields bw-pump-nacht-zeiten">' +
+            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">von</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheVon" value="22:00"></div>' +
+            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">bis</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheBis" value="06:00"></div>' +
+            '</div>' +
+            '<div class="bw-vip-checks bw-pump-nacht-invert">' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="Invertieren"><span>Ein/Aus invertieren</span></label>' +
+            '</div></section>' +
             '<div data-bw-pump-zusatz="1" hidden>' +
             '<div class="bw-pump-paar">' +
             '<section class="bw-vip-card bw-pump-spalte">' +
@@ -15406,16 +15895,20 @@
             '</div></section>' +
             '<section class="bw-vip-card bw-pump-spalte">' +
             '<h4 class="bw-vip-card-title">Analoger Schalter</h4>' +
-            '<p class="bw-vip-card-note">Ein schaltet ein, Aus schaltet aus.</p>' +
+            '<p class="bw-vip-card-note">Trockenlauf-Kontakt: Ein gibt frei, Aus sperrt. Ein/Aus-Dauer in Sekunden.</p>' +
             '<div class="bw-vip-checks">' +
             '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="SchalterAktiv"><span>Analogen Schalter nutzen</span></label>' +
             '</div>' +
             '<div class="bw-vip-fields">' +
-            '<div class="bw-vip-field"><span class="bw-vip-col-head">Schalter</span>' +
+            '<div class="bw-vip-field"><span class="bw-vip-col-head">Trockenlauf-Kontakt</span>' +
             '<div class="bw-vip-oid-wrap">' +
-            '<input class="bw-vip-oid" type="text" data-bw-pump="SchalterSensor" placeholder="analoger Ein/Aus-Schalter">' +
+            '<input class="bw-vip-oid" type="text" data-bw-pump="SchalterSensor" placeholder="Trockenlauf-Kontakt">' +
             '<button type="button" class="bw-vip-picker" data-bw-pump-pick="SchalterSensor">…</button>' +
             '</div></div>' +
+            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Ein/Aus-Dauer&nbsp;<span class="bw-vip-subgroup-meta">(Ein Sek.)</span></span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="SicherheitVerzoegerung" min="0" step="1" value="3"></div>' +
+            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Ein/Aus-Dauer&nbsp;<span class="bw-vip-subgroup-meta">(Aus Sek.)</span></span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="SicherheitVerzoegerungAus" min="0" step="1" value="3"></div>' +
             '</div></section></div>' +
             '<div class="bw-pump-paar bw-pump-paar-gleich">' +
             '<section class="bw-vip-card bw-pump-spalte">' +
@@ -15455,29 +15948,7 @@
             '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="AusschaltMinuten" min="0" step="1" value="10"></div>' +
             '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Sekunden</span>' +
             '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="AusschaltSekunden" min="0" max="59" step="1" value="0"></div>' +
-            '</div></div></div></section></div></div>' +
-            '<section class="bw-vip-card bw-pump-rest">' +
-            '<div class="bw-vip-checks">' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="TankPauseSchleife" checked><span>Schleife pausieren, bis die Befüllung stoppt</span></label>' +
-            '</div>' +
-            '<div class="bw-vip-checks" data-bw-pump-for="brunnen" hidden>' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiSchleife" checked><span>Bei Schleife</span></label>' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiWartung" checked><span>Bei Wartung</span></label>' +
-            '</div>' +
-            '<div class="bw-vip-fields" data-bw-pump-for="brunnen" hidden>' +
-            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Erholpause</span>' +
-            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="ErholSekunden" min="0" step="1" value="30"></div>' +
-            '</div>' +
-            '<div class="bw-vip-checks bw-pump-nacht-kopf">' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="NachtruheAktiv"><span>Nachtruhe, Pumpe bleibt aus</span></label>' +
-            '</div>' +
-            '<div class="bw-vip-fields bw-pump-nacht-zeiten">' +
-            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">von</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheVon" value="22:00"></div>' +
-            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">bis</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheBis" value="06:00"></div>' +
-            '</div>' +
-            '<div class="bw-vip-checks bw-pump-nacht-invert">' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="Invertieren"><span>Ein/Aus invertieren</span></label>' +
-            '</div></section></div></div>' +
+            '</div></div></div></section></div></div></div></div>' +
             '<aside class="bw-vip-live-aside" data-bw-vip-live-panel="1" aria-label="Aktuelle Pumpeneinstellungen">' +
             '<div class="bw-vip-col-head bw-vip-live-head">Aktuell&nbsp;<span class="bw-vip-subgroup-meta">(live)</span></div>' +
             '<div class="bw-vip-live-list">' +
@@ -15516,6 +15987,12 @@
             '<div class="bw-vip-live-row" data-bw-live-key="wartung"><span class="bw-vip-live-label">Wartung</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
             '<div class="bw-vip-live-row" data-bw-live-key="parallel"><span class="bw-vip-live-label">Parallelbetrieb</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
             '<div class="bw-vip-live-row" data-bw-live-key="ventile"><span class="bw-vip-live-label">Ventilgesteuert</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '</div>' +
+            '<div data-bw-pump-live-group="sicherheit">' +
+            '<div class="bw-tank-group-title">Sicherheit</div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="sicherheit"><span class="bw-vip-live-label">Sicherheit</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="trockenlauf"><span class="bw-vip-live-label">Trockenlauf-Kontakt</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
+            '<div class="bw-vip-live-row" data-bw-live-key="sicherheit-dauer"><span class="bw-vip-live-label">Ein/Aus-Dauer</span><span class="bw-vip-live-val" data-bw-live-val="1">—</span></div>' +
             '</div>' +
             '<div data-bw-pump-live-group="zusatz">' +
             '<div class="bw-tank-group-title">Zusatz</div>' +
@@ -15645,6 +16122,16 @@
         if (ventilAn) ventilText = ventilNums.length ? ventilNums.map(function (n) { return 'Nr.' + n; }).join(';') : 'Ein';
         else if (ventilPumpNr === 1) ventilText = 'alle Ventile';
         setze('ventile', ventilText, ventilAn || ventilPumpNr === 1);
+        var sicherAn = an('Sicherheit');
+        var sicherSensor = panel.querySelector('[data-bw-pump="SchalterSensor"]');
+        var sicherOid = sicherSensor ? String(sicherSensor.value || '').trim() : '';
+        var einSek = pumpLiveZahl(panel, 'SicherheitVerzoegerung');
+        var ausSek = pumpLiveZahl(panel, 'SicherheitVerzoegerungAus');
+        setze('sicherheit', einAus('Sicherheit'), sicherAn);
+        setze('trockenlauf', sicherOid ? (sicherOid.split('.').pop() || sicherOid) : '—', sicherAn && an('SchalterAktiv'));
+        setze('sicherheit-dauer', sicherAn
+            ? ((einSek == null ? '—' : String(einSek)) + '/' + (ausSek == null ? '—' : String(ausSek)) + ' s')
+            : 'aus', sicherAn);
         setze('erhol', pumpLiveKurz(pumpLiveZahl(panel, 'ErholSekunden')) + ' s', brunnenAn);
         setze('bei-schleife', einAus('BeiSchleife'), brunnenAn && an('BeiSchleife'));
         setze('bei-wartung', einAus('BeiWartung'), brunnenAn && an('BeiWartung'));
@@ -15808,6 +16295,30 @@
         next(null);
     }
 
+    function pumpZusatzHatInhalt(panel) {
+        function an(key) {
+            var el = panel.querySelector('[data-bw-pump="' + key + '"]');
+            return !!(el && el.checked);
+        }
+        return an('TankAktiv') || an('SchalterAktiv') || an('FlussAktiv') || an('TimerAktiv') || an('EinschaltAktiv') || an('AusschaltAktiv');
+    }
+
+    function zeigePumpZusatz(panel) {
+        if (!panel) return;
+        var box = panel.querySelector('[data-bw-pump="Sicherheit"]');
+        var block = panel.querySelector('[data-bw-pump-zusatz="1"]');
+        if (!box || !block) return;
+        if (pumpZusatzHatInhalt(panel)) box.checked = true;
+        var sichtbar = !!box.checked;
+        block.hidden = !sichtbar;
+        if (sichtbar) {
+            block.style.removeProperty('display');
+            block.removeAttribute('hidden');
+        } else {
+            block.style.setProperty('display', 'none', 'important');
+        }
+    }
+
     function zeigePumpArt(panel) {
         if (!panel) return;
         var schwelleNote = panel.querySelector('[data-bw-pump-schwelle-note="1"]');
@@ -15819,27 +16330,6 @@
         if (schwelleNote) schwelleNote.textContent = grenzeSatz + ' Schwelle invertieren nutzt die untere Schwelle.';
         zeigePumpZusatz(panel);
         aktualisierePumpAktuell(panel);
-    }
-
-    function pumpZusatzHatInhalt(panel) {
-        function an(key) {
-            var el = panel.querySelector('[data-bw-pump="' + key + '"]');
-            return !!(el && el.checked);
-        }
-        return an('TankAktiv') || an('SchalterAktiv') || an('FlussAktiv') || an('TimerAktiv') || an('EinschaltAktiv') || an('AusschaltAktiv');
-    }
-
-    function zeigePumpZusatz(panel) {
-        if (!panel) return;
-        var box = panel.querySelector('[data-bw-pump-zusatz-schalter="1"]');
-        var block = panel.querySelector('[data-bw-pump-zusatz="1"]');
-        if (!box || !block) return;
-        box.disabled = false;
-        if (pumpZusatzHatInhalt(panel)) box.checked = true;
-        var sichtbar = !!box.checked;
-        block.hidden = !sichtbar;
-        if (sichtbar) block.style.removeProperty('display');
-        else block.style.setProperty('display', 'none', 'important');
     }
 
     function fuellePumpPanel(panel, werte) {
@@ -15905,10 +16395,10 @@
                     if (andereBox) andereBox.checked = false;
                 });
             });
-            var zusatzBox = panel.querySelector('[data-bw-pump-zusatz-schalter="1"]');
-            if (zusatzBox) {
-                zusatzBox.addEventListener('change', function () {
-                    if (zusatzBox.checked) return;
+            var sicherBox = panel.querySelector('[data-bw-pump="Sicherheit"]');
+            if (sicherBox) {
+                sicherBox.addEventListener('change', function () {
+                    if (sicherBox.checked) return;
                     ['TankAktiv', 'SchalterAktiv', 'FlussAktiv', 'TimerAktiv', 'EinschaltAktiv', 'AusschaltAktiv'].forEach(function (key) {
                         var el = panel.querySelector('[data-bw-pump="' + key + '"]');
                         if (el) el.checked = false;
