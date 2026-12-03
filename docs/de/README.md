@@ -71,6 +71,16 @@ Reparatur: dieses Ventil bleibt zu und kommt nicht dran. Die Liste Gesperrte Ven
 
 Der Schalter Aktiv an der Pumpe lässt den Ausgang der Steuerung folgen. Ohne Bewässerung bleibt der Ausgang aus. Ein/Aus invertieren dreht dieses Signal. Die Einschalt- und Ausschaltverzögerung hängt am Pumpenausgang und gilt für die Ventile dieser Pumpe.
 
+## Wenn das Programm hängt oder neu startet
+
+Das ist die Absicherung.
+
+Hängt der Adapter fest, läuft seine Uhr nicht mehr. Er kann Ventile und Pumpen dann nicht selbst schließen. Die Ausgänge bleiben so, wie sie zuletzt geschaltet waren. Starte den Adapter neu. Solange er hängt und Wasser weiterläuft, schließe das Ventil oder die Pumpe am Gerät.
+
+Beim Beenden und beim nächsten Start gehen offene Ventile zu. Ein Ventil in Wartung bleibt auf. Die Pumpen gehen beim Beenden aus. Die angefangene Runde läuft nicht weiter. Restzeit und Wiederholung dieser Runde sind vorbei. Uhrzeiten, Zeitsteuerung und Winterpause bleiben, wie du sie gestellt hast. Der nächste Lauf ist der nächste geplante Start. Steht in der Ventilauswahl kein Ventil, startet die Bewässerung nicht.
+
+Wird der Prozess so hart beendet, dass das Beenden nicht mehr läuft, schließt der nächste Start die Ventile, die noch an sind. Die Pumpen schaltet erst ein sauberes Beenden aus. Ist eine Pumpe danach noch an, den Adapter einmal stoppen und wieder starten, oder den Ausgang von Hand ausmachen.
+
 ## So stellst du es ein
 
 Unten links immer auf **Speichern** tippen. Sonst ist beim nächsten Öffnen alles wieder wie vorher. Im Stift-Fenster gilt dasselbe für **Übernehmen**.
