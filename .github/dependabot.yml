@@ -5,7 +5,7 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
-      time: "00:05"
+      time: "00:06"
       timezone: Europe/Berlin
     open-pull-requests-limit: 5
     assignees:
@@ -21,7 +21,7 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
-      time: "00:05"
+      time: "00:06"
       timezone: Europe/Berlin
     open-pull-requests-limit: 5
     assignees:
