@@ -369,7 +369,7 @@
             return;
         }
         var link = doc.getElementById('smart-watering-tab-css');
-        var href = '/adapter/smart-watering/style.css?v=' + BW_CSS_VER; var href2 = '/adapter/smart-watering/style_v202.css?v=202';
+        var href = '/adapter/smart-watering/tab-layout.css?v=' + BW_CSS_VER; var href2 = '/adapter/smart-watering/style_v202.css?v=202';
         if (!link) {
             link = doc.createElement('link');
             link.id = 'smart-watering-tab-css';

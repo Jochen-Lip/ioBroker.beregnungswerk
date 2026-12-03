@@ -71,19 +71,6 @@
         "uk": "Наданий вид зчитує екземпляр smart-watering.0.",
         "zh-cn": "提供的视图读取实例 smart-watering.0。"
       },
-      "0.2.30": {
-        "en": "The changelog lists the published npm version.",
-        "de": "Im Changelog ist die NPM-Version aufgeführt.",
-        "ru": "В журнале изменений указана опубликованная версия npm.",
-        "pt": "O changelog lista a versão npm publicada.",
-        "nl": "De changelog bevat de gepubliceerde npm-versie.",
-        "fr": "Le changelog répertorie la version publiée de npm.",
-        "it": "Il changelog elenca la versione pubblicata di npm.",
-        "es": "La lista de cambios muestra la versión npm publicada.",
-        "pl": "Dziennik zmian zawiera listę opublikowanej wersji npm.",
-        "uk": "У журналі змін перелічено опубліковану версію npm.",
-        "zh-cn": "变更日志列出了已发布的 npm 版本。"
-      },
       "0.2.29": {
         "en": "The notes list only the current releases, and the local sources-dist.json is removed.",
         "de": "Die Hinweise nennen nur die aktuellen Versionen, und die lokale sources-dist.json ist entfernt.",

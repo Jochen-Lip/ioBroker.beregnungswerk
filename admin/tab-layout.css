@@ -92,7 +92,7 @@ label > i[title] {
 	margin: 0 2px !important;
 }
 
-/* Tab-Leiste: Beschriftung über der blauen Linie (jsonConfig + style.css via tab-layout-inject.html) */
+/* Tab-Leiste: Beschriftung über der blauen Linie (jsonConfig + tab-layout.css via tab-layout-inject.html) */
 .MuiTabs-root[style*="gras-hintergrund"],
 .m.adapter-smart-watering .MuiTabs-root,
 .adapter-smart-watering .MuiTabs-root {
