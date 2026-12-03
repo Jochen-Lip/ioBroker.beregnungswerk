@@ -131,6 +131,10 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.2.34 (2026-12-03)
+
+- Same setup as 0.2.33. The package check is clean, so this version can be installed from npm.
+
 ### 0.2.33 (2026-12-03)
 
 - The supplied view, its pictures and admin tabs 1 to 7 match the current setup for a new installation.
