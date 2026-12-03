@@ -471,7 +471,7 @@
         "desc": "Schleife sofort starten",
         "type": "boolean",
         "role": "button",
-        "read": true,
+        "read": false,
         "write": true,
         "def": false,
         "states": {
@@ -488,7 +488,7 @@
         "desc": "Schleife sofort beenden",
         "type": "boolean",
         "role": "button",
-        "read": true,
+        "read": false,
         "write": true,
         "def": false,
         "states": {
@@ -505,7 +505,7 @@
         "desc": "Bewässerung am aktiven Ventil fortsetzen",
         "type": "boolean",
         "role": "button",
-        "read": true,
+        "read": false,
         "write": true,
         "def": false,
         "states": {
@@ -522,7 +522,7 @@
         "desc": "Aktives Ventil pausieren",
         "type": "boolean",
         "role": "button",
-        "read": true,
+        "read": false,
         "write": true,
         "def": false,
         "states": {

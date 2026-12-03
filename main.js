@@ -388,12 +388,27 @@ async function checkStates() {
 		},
 		native: {},
 	});
+	await adapter.setObjectNotExistsAsync('info.startGesperrt', {
+		type: 'state',
+		common: {
+			name: 'Start gesperrt',
+			desc: 'true = kein Ventil in der Ventilauswahl → Bewässerungslogik startet nicht',
+			type: 'boolean',
+			role: 'indicator',
+			read: true,
+			write: false,
+			def: false,
+			states: { false: 'frei', true: 'gesperrt – kein Ventil' },
+		},
+		native: {},
+	});
 	await adapter.setStateAsync('info.scriptDeployed', false, true);
 	await adapter.setStateAsync('info.scriptPath', '', true);
 	await adapter.setStateAsync('info.scriptVersion', String(adapter.version || ''), true);
 	await adapter.setStateAsync('info.dataNamespace', adapter.namespace, true);
 	await adapter.setStateAsync('info.statesTotal', 0, true);
 	await adapter.setStateAsync('info.statesCreated', 0, true);
+	await adapter.setStateAsync('info.startGesperrt', false, true);
 }
 
 async function deployScript(instance) {
@@ -438,7 +453,12 @@ async function deployScript(instance) {
 	}
 
 	await new Promise(r => adapter.setTimeout(r, 800));
-	await enableScriptObject(adapter, instance, adapter.config.autoEnableScript !== false);
+	const scriptBereit = await enableScriptObject(adapter, instance, adapter.config.autoEnableScript !== false);
+	if (!scriptBereit) {
+		await adapter.setStateAsync('info.scriptDeployed', false, true);
+		await adapter.setStateAsync('info.scriptPath', dest, true);
+		return false;
+	}
 
 	await adapter.setStateAsync('info.scriptDeployed', true, true);
 	await adapter.setStateAsync('info.scriptPath', dest, true);
@@ -458,12 +478,32 @@ async function startBuiltinEngine() {
 	await adapter.setStateAsync('info.scriptVersion', String(adapter.version || ''), true);
 }
 
+function hatMindestensEinVentil(config) {
+	const events = config && Array.isArray(config.events) ? config.events : [];
+	return events.length >= 1;
+}
+
 async function startLogic(statesOk) {
 	if (!statesOk) {
 		adapter.log.error('Bewässerungslogik aus – zu wenige Datenpunkte');
 		await adapter.setStateAsync('info.scriptDeployed', false, true);
 		await adapter.setStateAsync('info.scriptPath', '', true);
+		await adapter.setStateAsync('info.startGesperrt', true, true).catch(() => {});
 		return { logicMode: 'none', jsInstance: null };
+	}
+
+	if (!hatMindestensEinVentil(adapter.config)) {
+		adapter.log.error('Kein Ventil in der Ventilauswahl – Start gesperrt');
+		await adapter.setStateAsync('info.startGesperrt', true, true);
+		await adapter.setStateAsync('info.setupError', 'Kein Ventil – Start gesperrt', true);
+		await adapter.setStateAsync('info.scriptDeployed', false, true);
+		await adapter.setStateAsync('info.scriptPath', '', true);
+		return { logicMode: 'none', jsInstance: null };
+	}
+
+	await adapter.setStateAsync('info.startGesperrt', false, true);
+	if ((await adapter.getStateAsync('info.setupError').catch(() => null))?.val === 'Kein Ventil – Start gesperrt') {
+		await adapter.setStateAsync('info.setupError', '', true);
 	}
 
 	const devServer = preferBuiltinEngineStartup(adapter);

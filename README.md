@@ -65,6 +65,16 @@ Repair: this valve stays closed and is skipped. The locked-valve list names it. 
 
 The Active switch on the pump lets the output follow the controller. With no watering, the output stays off. Invert on/off turns that signal around. The on-delay and the off-delay belong to the pump output and apply to the valves of that pump.
 
+## If the program hangs or has to restart
+
+This is the safeguard.
+
+If the adapter freezes, its clock stops. It cannot close valves or switch pumps off by itself. The outputs stay as they were last set. Restart the adapter. While it is frozen and water keeps running, close the valve or the pump at the device.
+
+On a stop and on the next start, open valves close. A valve in maintenance stays open. The pumps switch off when the adapter stops. The interrupted round does not continue. The remaining time and the repeat of that round are over. Clock times, time control and the winter pause stay as you set them. The next run is the next planned start. With no valve in the valve list, watering does not start.
+
+If the process is killed so hard that the stop never runs, the next start still closes valves that are still on. Pumps switch off only on a clean stop. If a pump is still on afterwards, stop and start the adapter once, or switch that output off by hand.
+
 ## How to set it up
 
 Always press **Save** at the bottom left. Otherwise the next open shows the previous values again. In the pencil window, press **Apply** for the same reason.
@@ -120,6 +130,17 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+
+### 0.2.34 (2026-12-03)
+
+- Same setup as 0.2.33. The package check is clean, so this version can be installed from npm.
+
+### 0.2.33 (2026-12-03)
+
+- The supplied view, its pictures and admin tabs 1 to 7 match the current setup for a new installation.
+- Every valve from 1 to N needs an output. Without one, switch-on, maintenance and repair stay off.
+- Without a fill-level source the tank shows no level.
+
 ### 0.2.32 (2026-12-02)
 
 - After installation the garden pump stays off in VIS (`Anzeigen.Gartenpumpe` = false) when night quiet is disabled.

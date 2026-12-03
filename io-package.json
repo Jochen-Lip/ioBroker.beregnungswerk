@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.2.32",
+    "version": "0.2.34",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,32 @@
       "Jochen Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.2.34": {
+        "en": "The supplied view, its pictures and admin tabs 1 to 7 match the current setup. Every valve from 1 to N needs an output, otherwise switch-on, maintenance and repair stay off. Without a fill-level source the tank shows no level.",
+        "de": "Die mitgelieferte Ansicht, die Bilder und die Reiter 1 bis 7 entsprechen dem aktuellen Stand. Jedes Ventil von 1 bis N braucht einen Ausgang, sonst bleiben Einschalten, Wartung und Reparatur aus. Ohne Füllstandsquelle zeigt der Tank keinen Pegel.",
+        "ru": "Поставляемый вид, картинки и вкладки 1–7 соответствуют текущей настройке. Каждому вентилю с 1 по N нужен выход, иначе включение, обслуживание и ремонт остаются выключенными. Без источника уровня бак не показывает уровень.",
+        "pt": "A vista fornecida, as imagens e os separadores 1 a 7 correspondem à configuração atual. Cada válvula de 1 a N precisa de uma saída; sem ela, ligar, manutenção e reparação ficam desligados. Sem fonte de nível o depósito não mostra nível.",
+        "nl": "De meegeleverde weergave, de plaatjes en de tabbladen 1 tot 7 komen overeen met de huidige instelling. Elke klep van 1 tot N heeft een uitgang nodig, anders blijven inschakelen, onderhoud en reparatie uit. Zonder niveau-bron toont de tank geen peil.",
+        "fr": "La vue fournie, les images et les onglets 1 à 7 correspondent à l'état actuel. Chaque vanne de 1 à N a besoin d'une sortie, sinon la mise en marche, la maintenance et la réparation restent arrêtées. Sans source de niveau, le réservoir n'affiche pas de niveau.",
+        "it": "La vista fornita, le immagini e le schede da 1 a 7 corrispondono allo stato attuale. Ogni valvola da 1 a N richiede un'uscita, altrimenti accensione, manutenzione e riparazione restano spente. Senza una sorgente di livello il serbatoio non mostra il livello.",
+        "es": "La vista incluida, las imágenes y las pestañas 1 a 7 corresponden al estado actual. Cada válvula de 1 a N necesita una salida; si no, el encendido, el mantenimiento y la reparación permanecen apagados. Sin fuente de nivel, el depósito no muestra nivel.",
+        "pl": "Dostarczony widok, obrazy i karty 1 do 7 odpowiadają bieżącemu stanowi. Każdy zawór od 1 do N potrzebuje wyjścia, w przeciwnym razie włączenie, konserwacja i naprawa pozostają wyłączone. Bez źródła poziomu zbiornik nie pokazuje poziomu.",
+        "uk": "Наданий вигляд, зображення і вкладки 1–7 відповідають поточному стану. Кожному вентилю від 1 до N потрібен вихід, інакше увімкнення, обслуговування і ремонт лишаються вимкненими. Без джерела рівня бак не показує рівень.",
+        "zh-cn": "随附的视图、图片和管理页 1 至 7 与当前设置一致。从 1 到 N 的每个阀门都需要一个输出，否则开启、维护和修理保持关闭。没有液位来源时，水箱不显示液位。"
+      },
+      "0.2.33": {
+        "en": "The supplied view, its pictures and admin tabs 1 to 7 match the current setup. Every valve from 1 to N needs an output, otherwise switch-on, maintenance and repair stay off. Without a fill-level source the tank shows no level.",
+        "de": "Die mitgelieferte Ansicht, die Bilder und die Reiter 1 bis 7 entsprechen dem aktuellen Stand. Jedes Ventil von 1 bis N braucht einen Ausgang, sonst bleiben Einschalten, Wartung und Reparatur aus. Ohne Füllstandsquelle zeigt der Tank keinen Pegel.",
+        "ru": "Поставляемый вид, картинки и вкладки 1–7 соответствуют текущей настройке. Каждому вентилю с 1 по N нужен выход, иначе включение, обслуживание и ремонт остаются выключенными. Без источника уровня бак не показывает уровень.",
+        "pt": "A vista fornecida, as imagens e os separadores 1 a 7 correspondem à configuração atual. Cada válvula de 1 a N precisa de uma saída; sem ela, ligar, manutenção e reparação ficam desligados. Sem fonte de nível o depósito não mostra nível.",
+        "nl": "De meegeleverde weergave, de plaatjes en de tabbladen 1 tot 7 komen overeen met de huidige instelling. Elke klep van 1 tot N heeft een uitgang nodig, anders blijven inschakelen, onderhoud en reparatie uit. Zonder niveau-bron toont de tank geen peil.",
+        "fr": "La vue fournie, les images et les onglets 1 à 7 correspondent à l'état actuel. Chaque vanne de 1 à N a besoin d'une sortie, sinon la mise en marche, la maintenance et la réparation restent arrêtées. Sans source de niveau, le réservoir n'affiche pas de niveau.",
+        "it": "La vista fornita, le immagini e le schede da 1 a 7 corrispondono allo stato attuale. Ogni valvola da 1 a N richiede un'uscita, altrimenti accensione, manutenzione e riparazione restano spente. Senza una sorgente di livello il serbatoio non mostra il livello.",
+        "es": "La vista incluida, las imágenes y las pestañas 1 a 7 corresponden al estado actual. Cada válvula de 1 a N necesita una salida; si no, el encendido, el mantenimiento y la reparación permanecen apagados. Sin fuente de nivel, el depósito no muestra nivel.",
+        "pl": "Dostarczony widok, obrazy i karty 1 do 7 odpowiadają bieżącemu stanowi. Każdy zawór od 1 do N potrzebuje wyjścia, w przeciwnym razie włączenie, konserwacja i naprawa pozostają wyłączone. Bez źródła poziomu zbiornik nie pokazuje poziomu.",
+        "uk": "Наданий вигляд, зображення і вкладки 1–7 відповідають поточному стану. Кожному вентилю від 1 до N потрібен вихід, інакше увімкнення, обслуговування і ремонт лишаються вимкненими. Без джерела рівня бак не показує рівень.",
+        "zh-cn": "随附的视图、图片和管理页 1 至 7 与当前设置一致。从 1 到 N 的每个阀门都需要一个输出，否则开启、维护和修理保持关闭。没有液位来源时，水箱不显示液位。"
+      },
       "0.2.32": {
         "en": "After installation the garden pump stays off in VIS (`Anzeigen.Gartenpumpe` = false) when night quiet is disabled.",
         "de": "Nach der Installation bleibt die Gartenpumpe im VIS ausgeschaltet (`Anzeigen.Gartenpumpe` = false).",
@@ -44,19 +70,6 @@
         "pl": "Dostarczony widok odczytuje instancję smart-watering.0.",
         "uk": "Наданий вид зчитує екземпляр smart-watering.0.",
         "zh-cn": "提供的视图读取实例 smart-watering.0。"
-      },
-      "0.2.30": {
-        "en": "The changelog lists the published npm version.",
-        "de": "Im Changelog ist die NPM-Version aufgeführt.",
-        "ru": "В журнале изменений указана опубликованная версия npm.",
-        "pt": "O changelog lista a versão npm publicada.",
-        "nl": "De changelog bevat de gepubliceerde npm-versie.",
-        "fr": "Le changelog répertorie la version publiée de npm.",
-        "it": "Il changelog elenca la versione pubblicata di npm.",
-        "es": "La lista de cambios muestra la versión npm publicada.",
-        "pl": "Dziennik zmian zawiera listę opublikowanej wersji npm.",
-        "uk": "У журналі змін перелічено опубліковану версію npm.",
-        "zh-cn": "变更日志列出了已发布的 npm 版本。"
       },
       "0.2.29": {
         "en": "The notes list only the current releases, and the local sources-dist.json is removed.",

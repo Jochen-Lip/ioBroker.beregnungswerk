@@ -7,7 +7,7 @@
 (function () {
     var STYLE_ID = 'smart-watering-admin-css';
     var BW_CSS_VER = '1493';
-    var BW_LAYOUT_VER = 1680;
+    var BW_LAYOUT_VER = 1685;
     var TAB2_ANALOG_CLOCK_URL = '/adapter/smart-watering/tab2-analog-clock.html?v=' + BW_CSS_VER;
     var TAB2_ASTRO_SETTINGS_URL = '/adapter/smart-watering/tab2-astro-settings.html?v=1495';
     var TAB2_ZEIT_HINT = 'HH:MM';
@@ -587,7 +587,7 @@
             return;
         }
         var link = doc.getElementById('smart-watering-tab-css');
-        var href = '/adapter/smart-watering/style.css?v=' + BW_CSS_VER; var href2 = '/adapter/smart-watering/style_v202.css?v=202';
+        var href = '/adapter/smart-watering/tab-layout.css?v=' + BW_CSS_VER; var href2 = '/adapter/smart-watering/style_v202.css?v=202';
         if (!link) {
             link = doc.createElement('link');
             link.id = 'smart-watering-tab-css';
@@ -658,7 +658,12 @@
             '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-nacht-invert .bw-vip-wartung-point{margin:0!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario select.bw-vip-input{box-sizing:border-box!important;width:200px!important;max-width:100%!important;height:' + BTN_SIZE + 'px!important;min-height:' + BTN_SIZE + 'px!important;padding:0 8px!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:' + BW_INLINE_BTN_BG + '!important;color:#1b4332!important;font-size:' + BW_TAB1_INPUT_FS + '!important;font-weight:700!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario .bw-vip-checks{display:flex!important;flex-wrap:wrap!important;gap:8px 22px!important;margin-top:8px!important}',
-            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-paar{display:grid!important;grid-template-columns:minmax(480px,1.7fr) minmax(250px,0.7fr)!important;gap:8px!important;align-items:stretch!important;margin-top:8px!important}',
+            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-paar{display:grid!important;grid-template-columns:minmax(280px,0.82fr) minmax(520px,1.28fr)!important;gap:8px!important;align-items:stretch!important;margin-top:8px!important}',
+            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-sicher{margin-top:0!important}',
+            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-sicher .bw-vip-wartung-point{margin:0!important}',
+            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-schwellen>.bw-vip-fields>.bw-pump-klein,.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-analog>.bw-vip-fields>.bw-pump-klein{flex:0 0 auto!important;min-width:max-content!important}',
+            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-schwellen>.bw-vip-fields>.bw-vip-field:not(.bw-pump-klein),.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-analog>.bw-vip-fields>.bw-vip-field:not(.bw-pump-klein){flex:1 1 0!important;min-width:0!important;max-width:none!important}',
+            '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-schwellen .bw-vip-oid-wrap,.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-analog .bw-vip-oid-wrap{width:100%!important;max-width:100%!important;min-width:0!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-paar.bw-pump-paar-gleich{grid-template-columns:minmax(280px,1fr) minmax(420px,1.2fr)!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-timer-paar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px 14px!important;align-items:start!important;margin-top:4px!important}',
             '.bw-ventil-inline-panel .bw-pump-szenario .bw-pump-timer-spalte .bw-vip-wartung-point{margin:0 0 4px!important}',
@@ -740,8 +745,8 @@
             '[data-bw-nacht-row="1"]{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important;width:auto!important;max-width:100%!important;margin:0 0 0 18px!important;padding:0!important;flex:0 0 auto!important;}',
             '[data-bw-nacht-toggle="1"]{cursor:pointer!important;}',
             '[data-bw-nacht-name="1"]{font-size:16px!important;font-weight:700!important;line-height:1.35!important;}',
-            '[data-bw-nacht-von="1"],[data-bw-nacht-bis="1"]{width:112px!important;min-width:112px!important;height:34px!important;border:1px solid #90caf9!important;border-radius:6px!important;padding:2px 6px!important;font-size:14px!important;font-weight:700!important;color:#1565c0!important;background:#fff!important;}',
-            '[data-bw-nacht-zeit="1"]{font-size:14px!important;font-weight:700!important;color:#1565c0!important;}',
+            '[data-bw-nacht-von="1"],[data-bw-nacht-bis="1"]{box-sizing:border-box!important;width:88px!important;min-width:88px!important;height:34px!important;border:1px solid #90caf9!important;border-radius:6px!important;padding:0 8px!important;font-size:15px!important;font-weight:700!important;color:#1565c0!important;background:#fff!important;cursor:pointer!important;text-align:center!important;font-variant-numeric:tabular-nums!important;font-family:inherit!important;}',
+            '[data-bw-nacht-zeit="1"]{display:none!important;}',
             '[data-bw-saison-toggle="1"]{cursor:pointer!important;}',
             '[data-bw-saison-name="1"]{font-weight:700!important;font-size:16px!important;color:#424242!important;}',
             '[data-bw-saison-zeit="1"]{font-size:14px!important;font-weight:700!important;color:#1565c0!important;}',
@@ -936,8 +941,8 @@
             '.bw-ventil-inline-panel .bw-vip-inline-col{min-width:0!important}',
             '.bw-ventil-inline-panel .bw-vip-stack-water{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:18px!important;flex-wrap:wrap!important}',
             '.bw-ventil-inline-panel .bw-vip-stack-water .bw-vip-field{flex:0 0 auto!important}',
-            '.bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack{flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:6px 10px!important}',
-            '.bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"] > .bw-vip-field:not(.bw-vip-field-pair),.bw-ventil-inline-panel [data-bw-vip-group="obj-temp"] > .bw-vip-field:not(.bw-vip-field-pair),.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"] > .bw-vip-field:not(.bw-vip-field-pair){flex:1 1 100%!important}',
+            '.bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack:not(.bw-vip-trocken-stack){flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:6px 10px!important}',
+            '.bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"] > .bw-vip-field:not(.bw-vip-field-pair),.bw-ventil-inline-panel [data-bw-vip-group="obj-temp"] > .bw-vip-field:not(.bw-vip-field-pair),.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"]:not(.bw-vip-trocken-stack) > .bw-vip-field:not(.bw-vip-field-pair){flex:1 1 100%!important}',
             '.bw-ventil-inline-panel .bw-vip-field-vergleich{align-self:stretch!important;padding-left:0!important}',
             '.bw-ventil-inline-panel .bw-vip-field-vergleich .bw-vip-compare-box{width:100%!important;background:#eef7f0!important;border:1px solid rgba(64,145,108,.35)!important;border-radius:8px!important;padding:8px 10px!important}',
             '.bw-ventil-inline-panel .bw-vip-field-pair{flex:1 1 42%!important;min-width:96px!important;max-width:50%!important}',
@@ -952,7 +957,7 @@
             '.bw-ventil-inline-panel .bw-vip-object-cols{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;gap:12px 20px!important;align-items:start!important;margin-top:4px!important;width:100%!important}',
             '.bw-ventil-inline-panel .bw-vip-obj-card{min-width:0!important;width:100%!important}',
             '.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-stack,.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-obj-stack{display:flex!important;flex-direction:column!important;gap:3px!important;width:100%!important;min-width:0!important}',
-            '.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack,.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack{flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:6px 10px!important}',
+            '.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-feucht"].bw-vip-obj-stack,.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-temp"].bw-vip-obj-stack,.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack:not(.bw-vip-trocken-stack),.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack:not(.bw-vip-trocken-stack){flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:6px 10px!important}',
             '.bw-ventil-inline-panel .bw-vip-obj-stack .bw-vip-field-check>.bw-vip-check-inline-head{min-height:auto!important;margin:0!important}',
             '.bw-ventil-inline-panel .bw-vip-obj-stack .bw-vip-field-threshold{padding-left:16px!important}',
             '.bw-ventil-inline-panel .bw-vip-obj-stack .bw-vip-field-threshold>.bw-vip-col-head{min-height:auto!important;display:block!important;margin:0 0 2px!important}',
@@ -1008,27 +1013,6 @@
             '.bw-ventil-inline-panel .bw-vip-card-pegel .bw-vip-threshold-head-line{white-space:normal!important}',
             '.bw-ventil-inline-panel .bw-vip-bew-row{margin:0!important}',
             '.bw-ventil-inline-panel .bw-vip-sensor-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}',
-            '.bw-ventil-inline-panel .bw-vip-sicher-spuel-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important;margin-top:8px!important;width:100%!important}',
-            '.bw-ventil-inline-panel .bw-vip-card-trockenlauf,.bw-ventil-inline-panel .bw-vip-card-spuel{flex:1 1 340px!important;min-width:0!important;overflow:visible!important;border:1px solid #90caf9!important;border-radius:10px!important;background:rgba(227,242,253,.72)!important;padding:10px 12px!important}',
-            '.bw-ventil-inline-panel .bw-vip-card-trockenlauf .bw-vip-card-title,.bw-ventil-inline-panel .bw-vip-card-spuel .bw-vip-card-title{color:#1565c0!important}',
-            '.bw-ventil-inline-panel .bw-vip-card-trockenlauf[hidden],.bw-ventil-inline-panel .bw-vip-card-spuel[hidden]{display:none!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack{max-height:none!important;overflow:visible!important;height:auto!important;display:grid!important;grid-template-columns:minmax(100px,120px) minmax(180px,1.6fr) minmax(110px,140px) minmax(70px,90px) minmax(130px,160px)!important;gap:10px 12px!important;align-items:start!important;flex-direction:unset!important;flex-wrap:unset!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field{flex:none!important;min-width:0!important;max-width:none!important;width:auto!important;padding-left:0!important;gap:4px!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field.bw-vip-field-threshold{padding-left:0!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-col-head{margin:0 0 4px!important;white-space:normal!important;line-height:1.2!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-check-inline-head{margin-top:18px!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Konfig.WasserArt"]{grid-column:1!important;grid-row:1!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Konfig.WasserSensor"]{grid-column:2!important;grid-row:1!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Konfig.WasserZustand"]{grid-column:3!important;grid-row:1!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserZeit"]{grid-column:4!important;grid-row:1!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{grid-column:5!important;grid-row:1!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserUnten"]{grid-column:3!important;grid-row:2!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserOben"]{grid-column:4!important;grid-row:2!important}',
-            '.bw-ventil-inline-panel .bw-vip-trocken-stack [data-bw-vip-path="Schwelle.WasserVergleich"]{grid-column:5!important;grid-row:2!important}',
-            '.bw-ventil-inline-panel .bw-vip-spuel-stack{max-height:none!important;overflow:visible!important;height:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px 18px!important;align-items:flex-end!important}',
-            '.bw-ventil-inline-panel .bw-vip-spuel-stack > .bw-vip-field{flex:0 0 auto!important;min-width:90px!important}',
-            '.bw-ventil-inline-panel .bw-vip-spuel-stack .bw-vip-input-with-unit{display:flex!important;align-items:center!important;gap:6px!important}',
-            '.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerung"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerungAus"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserSensor"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserArt"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserZustand"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeit"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{display:flex!important;visibility:visible!important;opacity:1!important;max-height:none!important;overflow:visible!important}',
             '.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-sensor"],.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-lage"],.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-zeit"]{display:flex!important}',
             '.bw-ventil-inline-panel .bw-vip-card{min-width:0!important;border:1px solid rgba(45,106,79,.22)!important;border-radius:8px!important;padding:8px 10px!important;background:rgba(255,255,255,.35)!important}',
             '.bw-ventil-inline-panel .bw-vip-card-bew{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:18px!important;flex-wrap:wrap!important;border:2px solid #1b4332!important;background:#fff8e1!important;background-color:#fff8e1!important;border-radius:10px!important;padding:10px 14px 12px!important;box-shadow:0 2px 0 rgba(27,67,50,.18)!important}',
@@ -1036,9 +1020,37 @@
             '.bw-ventil-inline-panel .bw-vip-alle-punkt input{width:22px!important;height:22px!important;margin:0 0 9px 2px!important;cursor:pointer!important}',
             '.bw-ventil-inline-panel .bw-vip-card-title{margin:0 0 6px!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;white-space:normal!important;color:#1b4332!important}',
             '.bw-ventil-inline-panel .bw-vip-card-note{margin:0 0 6px!important;font-size:12px!important;line-height:1.35!important;color:#546e7a!important}',
+            '.bw-ventil-inline-panel .bw-vip-sicher-spuel-grid{display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important;margin-top:10px!important;width:100%!important;max-width:100%!important}',
+            '.bw-ventil-inline-panel .bw-vip-sicher-spuel-grid:not(:has([data-bw-vip-block]:not([hidden]))){display:none!important}',
+            '.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-trockenlauf,.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-spuel{display:block!important;flex:none!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important;border:1px solid #90caf9!important;border-radius:8px!important;background:#e3f2fd!important;background-color:#e3f2fd!important;padding:10px 12px!important;margin:0!important;box-shadow:none!important}',
+            '.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-trockenlauf .bw-vip-card-title,.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-spuel .bw-vip-card-title{color:#1565c0!important;margin:0 0 4px!important}',
+            '.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-trockenlauf .bw-vip-card-note,.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-spuel .bw-vip-card-note{margin:0 0 10px!important;color:#546e7a!important}',
+            '.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-trockenlauf[hidden],.bw-ventil-inline-panel .bw-vip-card.bw-vip-card-spuel[hidden]{display:none!important}',
+            '.bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack.bw-vip-trocken-stack,.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack.bw-vip-trocken-stack,.m.adapter-smart-watering .bw-ventil-inline-panel [data-bw-vip-group="obj-wasser"].bw-vip-obj-stack.bw-vip-trocken-stack{display:grid!important;grid-template-columns:minmax(110px,140px) minmax(0,1fr) minmax(130px,160px) minmax(80px,100px) minmax(140px,160px)!important;grid-auto-flow:row!important;grid-auto-rows:auto!important;gap:10px 18px!important;row-gap:10px!important;column-gap:18px!important;align-items:start!important;justify-items:stretch!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;height:auto!important;flex:none!important;flex-direction:unset!important;flex-wrap:nowrap!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field,.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;align-self:start!important;flex:none!important;min-width:0!important;max-width:100%!important;width:auto!important;padding-left:0!important;gap:4px!important;margin:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field[hidden],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field[hidden]{display:none!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > .bw-vip-field.bw-vip-field-threshold{padding-left:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserArt"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserArt"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserArt"]{grid-column:1 / span 1!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserSensor"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserSensor"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserSensor"]{grid-column:2 / span 1!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserZustand"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserZustand"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Konfig.WasserZustand"]{grid-column:3 / span 1!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserZeit"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserZeit"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserZeit"]{grid-column:4 / span 1!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserZeitInvertieren"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserZeitInvertieren"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{grid-column:5 / span 1!important;grid-row:1!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserUnten"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserUnten"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserUnten"]{grid-column:3 / span 1!important;grid-row:2!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserOben"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserOben"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserOben"]{grid-column:4 / span 1!important;grid-row:2!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserVergleich"],.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserVergleich"],.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack > [data-bw-vip-path="Schwelle.WasserVergleich"]{grid-column:5 / span 1!important;grid-row:2!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-col-head,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-col-head,.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-col-head{display:block!important;margin:0 0 4px!important;padding:0!important;white-space:nowrap!important;line-height:1.25!important;min-height:1.25em!important;height:1.25em!important;overflow:visible!important;position:static!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-wahl,.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-input,.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-oid,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-wahl,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-input,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-oid{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-field-oid .bw-vip-oid-wrap,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-field-oid .bw-vip-oid-wrap,.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-field-oid .bw-vip-oid-wrap{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important;max-width:100%!important;min-width:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-field-oid .bw-vip-oid,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-field-oid .bw-vip-oid,.m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-field-oid .bw-vip-oid{flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important}',
+            '.bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-check-inline-head,.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack .bw-vip-check-inline-head{margin:1.25em 0 0!important;min-height:34px!important;align-items:center!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:12px 24px!important;width:100%!important;max-height:none!important;overflow:visible!important;height:auto!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack > .bw-vip-field{display:flex!important;flex-direction:column!important;flex:0 0 auto!important;min-width:110px!important;padding-left:0!important;gap:4px!important;margin:0!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack .bw-vip-col-head{display:block!important;margin:0 0 4px!important;white-space:nowrap!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack .bw-vip-input-with-unit{display:flex!important;align-items:center!important;gap:6px!important}',
+            '.bw-ventil-inline-panel .bw-vip-spuel-stack .bw-vip-input-num{width:88px!important;min-width:88px!important}',
+            '.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerung"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerungAus"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserSensor"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserArt"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserZustand"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeit"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{display:flex!important;visibility:visible!important;opacity:1!important;max-height:none!important;overflow:visible!important}',
             '.bw-ventil-inline-panel [data-bw-tank-darstellung="1"][hidden]{display:none!important}',
             '.bw-ventil-inline-panel .bw-vip-field[hidden]{display:none!important}',
-            '.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerung"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserVerzoegerungAus"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserSensor"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserArt"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Konfig.WasserZustand"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeit"],.bw-ventil-inline-panel .bw-vip-field[data-bw-vip-path="Schwelle.WasserZeitInvertieren"]{display:flex!important;visibility:visible!important;opacity:1!important}',
             '.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-sensor"]:not([hidden]),.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-lage"]:not([hidden]),.bw-ventil-inline-panel .bw-vip-live-row[data-bw-live-key="wasser-zeit"]:not([hidden]){display:flex!important}',
             '.bw-ventil-inline-panel .bw-vip-live-label{white-space:normal!important}',
             '.bw-ventil-inline-panel .bw-vip-live-val{font-weight:700!important;text-align:right!important}',
@@ -6188,9 +6200,9 @@
                 }
                 step(null);
             }
-            setMany([BW_ADAPTER_NS + BW_NACHT_VON, BW_ADAPTER_NS + '.Pumpen.Pumpe1.Konfig.NachtruheVon'], bwNacht.von || '22:00', function () {
-                setMany([BW_ADAPTER_NS + BW_NACHT_BIS, BW_ADAPTER_NS + '.Pumpen.Pumpe1.Konfig.NachtruheBis'], bwNacht.bis || '06:00', function () {
-                    setMany([BW_ADAPTER_NS + BW_NACHT_AKTIV, BW_ADAPTER_NS + '.Pumpen.Pumpe1.Konfig.NachtruheAktiv'], !!bwNacht.aktiv, function () {
+            setMany([BW_ADAPTER_NS + BW_NACHT_VON], bwNacht.von || '22:00', function () {
+                setMany([BW_ADAPTER_NS + BW_NACHT_BIS], bwNacht.bis || '06:00', function () {
+                    setMany([BW_ADAPTER_NS + BW_NACHT_AKTIV], !!bwNacht.aktiv, function () {
                         if (done) {
                             done(null);
                         }
@@ -6241,47 +6253,57 @@
             name.setAttribute('data-bw-nacht-name', '1');
             row.appendChild(name);
         }
-        name.textContent = 'Nachtruhe';
-        var von = row.querySelector('[data-bw-nacht-von="1"]');
-        if (!von) {
-            von = doc.createElement('input');
-            von.type = 'time';
-            von.setAttribute('data-bw-nacht-von', '1');
-            row.appendChild(von);
-            von.addEventListener('change', function () {
-                writeNacht(doc, { von: von.value }, function () {
-                    applyTab2Nachtruhe(doc, zeitRow);
+        name.textContent = 'Nachtruhe, alle Pumpen';
+        setTooltip(name, 'Eigene Zeit für alle Pumpen. Liegt über der Nachtruhe der einzelnen Pumpe in der Pumpensteuerung.');
+        function nachtZeitKnopf(attr, key, fallback) {
+            var feld = row.querySelector('[data-bw-nacht-' + attr + '="1"]');
+            if (!feld || feld.tagName !== 'BUTTON') {
+                var neu = doc.createElement('button');
+                neu.type = 'button';
+                neu.setAttribute('data-bw-nacht-' + attr, '1');
+                if (feld && feld.parentNode) {
+                    feld.parentNode.replaceChild(neu, feld);
+                } else {
+                    row.appendChild(neu);
+                }
+                feld = neu;
+            }
+            if (feld.getAttribute('data-bw-nacht-pick') !== '1') {
+                feld.setAttribute('data-bw-nacht-pick', '1');
+                feld.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var start = feld.getAttribute('data-bw-nacht-wert') || fallback;
+                    showTab2AnalogClockModal(doc, start, function (value, action) {
+                        if (action !== 'ok' || !String(value || '').trim().match(/^(\d{1,2}):(\d{2})/)) {
+                            return;
+                        }
+                        var werte = {};
+                        werte[key] = nachtruheNorm(value, fallback);
+                        writeNacht(doc, werte, function () {
+                            applyTab2Nachtruhe(doc, zeitRow);
+                        });
+                    }, true);
                 });
-            });
+            }
+            var gezeigt = nachtruheNorm(key === 'von' ? bwNacht.von : bwNacht.bis, fallback);
+            feld.textContent = gezeigt;
+            feld.setAttribute('data-bw-nacht-wert', gezeigt);
+            setTooltip(feld, 'Zeit wählen');
         }
-        var bis = row.querySelector('[data-bw-nacht-bis="1"]');
-        if (!bis) {
-            bis = doc.createElement('input');
-            bis.type = 'time';
-            bis.setAttribute('data-bw-nacht-bis', '1');
-            row.appendChild(bis);
-            bis.addEventListener('change', function () {
-                writeNacht(doc, { bis: bis.value }, function () {
-                    applyTab2Nachtruhe(doc, zeitRow);
-                });
-            });
+        nachtZeitKnopf('von', 'von', '22:00');
+        nachtZeitKnopf('bis', 'bis', '06:00');
+        var zeitAlt = row.querySelector('[data-bw-nacht-zeit="1"]');
+        if (zeitAlt) {
+            zeitAlt.remove();
         }
-        var zeit = row.querySelector('[data-bw-nacht-zeit="1"]');
-        if (!zeit) {
-            zeit = doc.createElement('span');
-            zeit.setAttribute('data-bw-nacht-zeit', '1');
-            row.appendChild(zeit);
-        }
-        von.value = nachtruheNorm(bwNacht.von, '22:00');
-        bis.value = nachtruheNorm(bwNacht.bis, '06:00');
-        zeit.textContent = von.value + '–' + bis.value;
         styleActiveToggle(btn);
         syncActiveKnobPosition(btn, !!bwNacht.aktiv);
         btn.setAttribute('data-bw-active', bwNacht.aktiv ? '1' : '0');
         btn.style.setProperty('background', bwNacht.aktiv ? '#1565c0' : BW_SWITCH_OFF, 'important');
         btn.style.setProperty('background-color', bwNacht.aktiv ? '#1565c0' : BW_SWITCH_OFF, 'important');
         btn.setAttribute('aria-checked', bwNacht.aktiv ? 'true' : 'false');
-        setTooltip(btn, bwNacht.aktiv ? 'Nachtruhe ausschalten' : 'Nachtruhe einschalten');
+        setTooltip(btn, bwNacht.aktiv ? 'Nachtruhe für alle Pumpen ausschalten' : 'Nachtruhe für alle Pumpen einschalten');
         name.style.setProperty('color', bwNacht.aktiv ? '#1565c0' : '#616161', 'important');
         if (!bwNacht.loading && (!bwNacht.loaded || Date.now() - bwNacht.at > 8000)) {
             loadNacht(doc, function () {
@@ -7401,7 +7423,13 @@
         function schreibeWartungDirekt(an, done) {
             function senden(oid) {
                 if (!oid) {
-                    setStateViaAdmin(socket, wartungTabStateId(nr), !!an, function (err) {
+                    if (an) {
+                        if (done) {
+                            done('kein Ausgang');
+                        }
+                        return;
+                    }
+                    setStateViaAdmin(socket, wartungTabStateId(nr), false, function (err) {
                         if (done) {
                             done(err || null);
                         }
@@ -7488,20 +7516,29 @@
         if (inWart) {
             inWart.addEventListener('change', function () {
                 var next = !!inWart.checked;
-                if (next) {
-                    bwWartungCache[nr] = false;
+                if (!next) {
+                    bwWartungTabCache[nr] = false;
+                    male();
+                    schreibeWartungDirekt(false, function (err) {
+                        if (err && String(err) !== 'kein Ausgang') {
+                            alertVentilErr(hostDoc, err);
+                        }
+                    });
+                    return;
                 }
-                bwWartungTabCache[nr] = next;
-                male();
-                if (next) {
-                    setStateViaAdmin(socket, wartungStateId(nr), false, function () {});
-                }
-                schreibeWartungDirekt(next, function (err) {
+                schreibeWartungDirekt(true, function (err) {
                     if (err) {
-                        alertVentilErr(hostDoc, err);
-                        bwWartungTabCache[nr] = !next;
+                        if (String(err) !== 'kein Ausgang') {
+                            alertVentilErr(hostDoc, err);
+                        }
+                        bwWartungTabCache[nr] = false;
                         male();
+                        return;
                     }
+                    bwWartungCache[nr] = false;
+                    bwWartungTabCache[nr] = true;
+                    male();
+                    setStateViaAdmin(socket, wartungStateId(nr), false, function () {});
                 });
             });
         }
@@ -9338,6 +9375,21 @@
             '<div class="bw-vip-parallel-pick-title">Ventile für den Parallelbetrieb</div>' +
             '<div class="bw-vip-parallel-list" data-bw-vip-parallel-list="1"></div>' +
             '</div>';
+        if (withActions) {
+            html +=
+                '<div class="bw-vip-sicher-spuel-grid">' +
+                '<section class="bw-vip-card bw-vip-card-trockenlauf" data-bw-vip-block="sicherheit" hidden>' +
+                '<h4 class="bw-vip-card-title">Sicherheit gegen Trockenlauf</h4>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Schalter: Ein sperrt.</p>' +
+                '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack bw-vip-trocken-stack"></div>' +
+                '</section>' +
+                '<section class="bw-vip-card bw-vip-card-spuel" data-bw-vip-block="spuel" hidden>' +
+                '<h4 class="bw-vip-card-title">Spülbetrieb, Takt</h4>' +
+                '<p class="bw-vip-card-note">Ein-Dauer auf, Aus-Dauer zu. In der Wartung taktet es, solange Wartung an ist. Bei Manuell und Automatik taktet es, solange das Ventil läuft.</p>' +
+                '<div data-bw-vip-group="obj-spuel" class="bw-vip-obj-stack bw-vip-spuel-stack"></div>' +
+                '</section>' +
+                '</div>';
+        }
         html +=
             '<div class="bw-vip-section bw-vip-modern"><div class="bw-vip-groups">' +
             (withActions ?
@@ -9364,18 +9416,6 @@
                 '<h4 class="bw-vip-card-title">Temperaturmesspunkt °C</h4>' +
                 '<p class="bw-vip-card-note" data-bw-grenze-note="temp">Oben: Wert darüber sperrt den Start. Bis Ende der Bewässerung ignoriert.</p>' +
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
-                '</section>' +
-                '</div>' +
-                '<div class="bw-vip-sicher-spuel-grid">' +
-                '<section class="bw-vip-card bw-vip-card-trockenlauf" data-bw-vip-block="sicherheit" hidden>' +
-                '<h4 class="bw-vip-card-title">Sicherheit gegen Trockenlauf</h4>' +
-                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Schalter: Ein sperrt.</p>' +
-                '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack bw-vip-trocken-stack"></div>' +
-                '</section>' +
-                '<section class="bw-vip-card bw-vip-card-spuel" data-bw-vip-block="spuel" hidden>' +
-                '<h4 class="bw-vip-card-title">Spülbetrieb, Takt</h4>' +
-                '<p class="bw-vip-card-note">Ein-Dauer auf, Aus-Dauer zu. In der Wartung taktet es, solange Wartung an ist. Bei Manuell und Automatik taktet es, solange das Ventil läuft.</p>' +
-                '<div data-bw-vip-group="obj-spuel" class="bw-vip-obj-stack bw-vip-spuel-stack"></div>' +
                 '</section>' +
                 '</div>' +
                 bwWetterSchwelleHtml() +
@@ -11167,7 +11207,7 @@
         bwZeitAnalogOpen = false;
     }
 
-    function showTab2AnalogClockModal(hostDoc, initialValue, callback) {
+    function showTab2AnalogClockModal(hostDoc, initialValue, callback, keepRaw) {
         if (bwZeitAnalogOpen) {
             return;
         }
@@ -11179,7 +11219,7 @@
         bwZeitAnalogOpen = true;
 
         var finished = false;
-        var initial = normalizeTab2ZeitValue(initialValue, 0);
+        var initial = keepRaw ? nachtruheNorm(initialValue, '22:00') : normalizeTab2ZeitValue(initialValue, 0);
 
         function finish(action, value) {
             if (finished) {
@@ -14417,6 +14457,14 @@
         if (!inp) {
             return;
         }
+        // Im Trockenlauf-Raster die Spalten nicht durch min-width quetschen.
+        if (inp.closest && inp.closest('.bw-vip-trocken-stack')) {
+            inp.style.width = 'auto';
+            inp.style.flex = '1 1 auto';
+            inp.style.minWidth = '0';
+            inp.style.maxWidth = '100%';
+            return;
+        }
         var len = String(inp.value || '').length;
         var chars = Math.max(22, len + 2);
         if (chars > 64) {
@@ -14770,10 +14818,14 @@
         var zustand = zustandSel ? String(zustandSel.value || 'ein') : 'ein';
         panel.querySelectorAll('[data-bw-wasser-nur]').forEach(function (el) {
             var nur = el.getAttribute('data-bw-wasser-nur');
-            el.hidden = nur !== art;
-            if (!el.hidden) {
+            var zeigen = nur === art;
+            el.hidden = !zeigen;
+            if (zeigen) {
                 el.removeAttribute('hidden');
                 el.style.removeProperty('display');
+            } else {
+                el.setAttribute('hidden', '');
+                el.style.setProperty('display', 'none', 'important');
             }
         });
         [
@@ -15851,31 +15903,9 @@
             '<div class="bw-vip-parallel-pick-title">Ventile für die Pumpe</div>' +
             '<div class="bw-vip-parallel-list" data-bw-pump-ventile-list="1"></div>' +
             '</div>' +
-            '<section class="bw-vip-card bw-pump-rest">' +
-            '<div class="bw-vip-checks">' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="TankPauseSchleife" checked><span>Schleife pausieren, bis die Befüllung stoppt</span></label>' +
-            '</div>' +
-            '<div class="bw-vip-checks" data-bw-pump-for="brunnen" hidden>' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiSchleife" checked><span>Bei Schleife</span></label>' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiWartung" checked><span>Bei Wartung</span></label>' +
-            '</div>' +
-            '<div class="bw-vip-fields" data-bw-pump-for="brunnen" hidden>' +
-            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Erholpause</span>' +
-            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="ErholSekunden" min="0" step="1" value="30"></div>' +
-            '</div>' +
-            '<div class="bw-vip-checks bw-pump-nacht-kopf">' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="NachtruheAktiv"><span>Nachtruhe, Pumpe bleibt aus</span></label>' +
-            '</div>' +
-            '<div class="bw-vip-fields bw-pump-nacht-zeiten">' +
-            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">von</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheVon" value="22:00"></div>' +
-            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">bis</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheBis" value="06:00"></div>' +
-            '</div>' +
-            '<div class="bw-vip-checks bw-pump-nacht-invert">' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="Invertieren"><span>Ein/Aus invertieren</span></label>' +
-            '</div></section>' +
             '<div data-bw-pump-zusatz="1" hidden>' +
             '<div class="bw-pump-paar">' +
-            '<section class="bw-vip-card bw-pump-spalte">' +
+            '<section class="bw-vip-card bw-pump-spalte bw-pump-schwellen">' +
             '<h4 class="bw-vip-card-title">Schwellen</h4>' +
             '<p class="bw-vip-card-note" data-bw-pump-schwelle-note="1">Obere Schwelle schaltet ein und aus. Schwelle invertieren nutzt die untere Schwelle.</p>' +
             '<div class="bw-vip-checks">' +
@@ -15893,7 +15923,7 @@
             '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Obere Schwelle</span>' +
             '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="TankSchwelleOben" step="0.1" value="90"></div>' +
             '</div></section>' +
-            '<section class="bw-vip-card bw-pump-spalte">' +
+            '<section class="bw-vip-card bw-pump-spalte bw-pump-analog">' +
             '<h4 class="bw-vip-card-title">Analoger Schalter</h4>' +
             '<p class="bw-vip-card-note">Trockenlauf-Kontakt: Ein gibt frei, Aus sperrt. Ein/Aus-Dauer in Sekunden.</p>' +
             '<div class="bw-vip-checks">' +
@@ -15948,7 +15978,30 @@
             '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="AusschaltMinuten" min="0" step="1" value="10"></div>' +
             '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Sekunden</span>' +
             '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="AusschaltSekunden" min="0" max="59" step="1" value="0"></div>' +
-            '</div></div></div></section></div></div></div></div>' +
+            '</div></div></div></section></div></div>' +
+            '<section class="bw-vip-card bw-pump-rest">' +
+            '<div class="bw-vip-checks">' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="TankPauseSchleife" checked><span>Schleife pausieren, bis die Befüllung stoppt</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-checks" data-bw-pump-for="brunnen" hidden>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiSchleife" checked><span>Bei Schleife</span></label>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="BeiWartung" checked><span>Bei Wartung</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-fields" data-bw-pump-for="brunnen" hidden>' +
+            '<div class="bw-vip-field bw-pump-klein"><span class="bw-vip-col-head">Erholpause</span>' +
+            '<input class="bw-vip-input bw-vip-input-num" type="number" data-bw-pump="ErholSekunden" min="0" step="1" value="30"></div>' +
+            '</div>' +
+            '<div class="bw-vip-checks bw-pump-nacht-kopf">' +
+            '<label class="bw-vip-wartung-point" data-bw-tooltip="Nur diese Pumpe. Die Nachtruhe in der Zeiteinstellung gilt für alle Pumpen und hat Vorrang."><input type="checkbox" data-bw-pump="NachtruheAktiv"><span>Nachtruhe, Pumpe bleibt aus</span></label>' +
+            '</div>' +
+            '<div class="bw-vip-fields bw-pump-nacht-zeiten">' +
+            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">von</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheVon" value="22:00"></div>' +
+            '<div class="bw-vip-field bw-pump-zeit"><span class="bw-vip-col-head">bis</span><input class="bw-vip-input" type="time" data-bw-pump="NachtruheBis" value="06:00"></div>' +
+            '</div>' +
+            '<div class="bw-vip-checks bw-pump-nacht-invert">' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-pump="Invertieren"><span>Ein/Aus invertieren</span></label>' +
+            '</div></section>' +
+            '</div></div>' +
             '<aside class="bw-vip-live-aside" data-bw-vip-live-panel="1" aria-label="Aktuelle Pumpeneinstellungen">' +
             '<div class="bw-vip-col-head bw-vip-live-head">Aktuell&nbsp;<span class="bw-vip-subgroup-meta">(live)</span></div>' +
             '<div class="bw-vip-live-list">' +
