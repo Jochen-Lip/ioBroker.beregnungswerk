@@ -1,4 +1,5 @@
 version: 2
+# Manual check 2026-12-03: a change to this file starts the next Dependabot run.
 updates:
   - package-ecosystem: npm
     directory: "/"
