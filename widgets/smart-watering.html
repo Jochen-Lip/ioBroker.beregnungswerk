@@ -465,10 +465,11 @@ vis.binds['smart-watering'].tank = function (el, data) {
     .uw-pfeil-bild.hoch.rechts { transform: rotate(-90deg); }
     .uw-pfeil-bild.runter.links { transform: rotate(-90deg); }
     .uw-pfeil-bild.runter.rechts { transform: rotate(90deg); }
+    /* gleich: PNGs zeigen von Haus aus nach außen → 180° = zur Uhr (innen). */
     .uw-pfeil-bild.gleich.links,
     .uw-pfeil-bild.mitte.links,
     .uw-pfeil-bild.gleich.rechts,
-    .uw-pfeil-bild.mitte.rechts { transform: none; }
+    .uw-pfeil-bild.mitte.rechts { transform: rotate(180deg); }
     .uw-tag, .uw-datum {
         font-family: Arial, Helvetica, sans-serif;
         font-weight: 700;
@@ -1504,7 +1505,7 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
             el.style.backgroundColor = '';
             return;
         }
-        var drehung = 'none';
+        var drehung = 'rotate(180deg)'; // gleich: zur Uhr (innen)
         if (tendenz === 'hoch') drehung = lage === 'links' ? 'rotate(90deg)' : 'rotate(-90deg)';
         else if (tendenz === 'runter') drehung = lage === 'links' ? 'rotate(-90deg)' : 'rotate(90deg)';
         var farbe = tendenz === 'hoch' ? '#3adf2a' : tendenz === 'runter' ? '#ff2a1a' : '#d0d0d0';
