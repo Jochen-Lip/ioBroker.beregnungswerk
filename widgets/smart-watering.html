@@ -428,13 +428,23 @@ vis.binds['smart-watering'].tank = function (el, data) {
         color: #d0d0d0;
         transform-origin: 50% 63%;
     }
+    /* Eigene PNGs (weiß auf Schwarz): Form per Luminanz-Maske, Farbe per background. */
     .uw-pfeil-bild {
         width: 100%;
-        height: auto;
+        aspect-ratio: 301 / 229;
         display: block;
-        object-fit: contain;
         transform-origin: 50% 50%;
-        background: transparent;
+        background-color: #d0d0d0;
+        -webkit-mask-image: var(--uw-pfeil);
+        mask-image: var(--uw-pfeil);
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-source-type: luminance;
+        mask-mode: luminance;
     }
     .uw-pfeil-schatten { fill: #050505; fill-rule: evenodd; }
     .uw-pfeil-koerper { fill: currentColor; fill-rule: evenodd; }
@@ -442,15 +452,23 @@ vis.binds['smart-watering'].tank = function (el, data) {
     .uw-pfeil-kante { fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.7; }
     .uw-pfeil.hoch { color: #3adf2a; transform: none; }
     .uw-pfeil.runter { color: #ff2a1a; transform: rotate(180deg); }
+    .uw-pfeil.gleich.links,
     .uw-pfeil.mitte.links { color: #d0d0d0; transform: rotate(90deg); }
+    .uw-pfeil.gleich.rechts,
     .uw-pfeil.mitte.rechts { color: #d0d0d0; transform: rotate(-90deg); }
-    /* Custom-Grafiken links.png/rechts.png zeigen horizontal; Tendenz per Seite drehen. */
-    .uw-pfeil-bild.hoch.links { transform: rotate(90deg); filter: brightness(0) saturate(100%) invert(64%) sepia(79%) saturate(482%) hue-rotate(63deg) brightness(98%) contrast(92%); }
-    .uw-pfeil-bild.hoch.rechts { transform: rotate(-90deg); filter: brightness(0) saturate(100%) invert(64%) sepia(79%) saturate(482%) hue-rotate(63deg) brightness(98%) contrast(92%); }
-    .uw-pfeil-bild.runter.links { transform: rotate(-90deg); filter: brightness(0) saturate(100%) invert(24%) sepia(98%) saturate(4000%) hue-rotate(353deg) brightness(102%) contrast(108%); }
-    .uw-pfeil-bild.runter.rechts { transform: rotate(90deg); filter: brightness(0) saturate(100%) invert(24%) sepia(98%) saturate(4000%) hue-rotate(353deg) brightness(102%) contrast(108%); }
-    .uw-pfeil-bild.mitte.links { transform: rotate(180deg); filter: brightness(0) saturate(100%) invert(88%); }
-    .uw-pfeil-bild.mitte.rechts { transform: rotate(180deg); filter: brightness(0) saturate(100%) invert(88%); }
+    /* Custom: links.png/rechts.png sind horizontal; Tendenz dreht und färbt. */
+    .uw-pfeil-bild.hoch { background-color: #3adf2a; }
+    .uw-pfeil-bild.runter { background-color: #ff2a1a; }
+    .uw-pfeil-bild.gleich,
+    .uw-pfeil-bild.mitte { background-color: #d0d0d0; }
+    .uw-pfeil-bild.hoch.links { transform: rotate(90deg); }
+    .uw-pfeil-bild.hoch.rechts { transform: rotate(-90deg); }
+    .uw-pfeil-bild.runter.links { transform: rotate(-90deg); }
+    .uw-pfeil-bild.runter.rechts { transform: rotate(90deg); }
+    .uw-pfeil-bild.gleich.links,
+    .uw-pfeil-bild.mitte.links,
+    .uw-pfeil-bild.gleich.rechts,
+    .uw-pfeil-bild.mitte.rechts { transform: none; }
     .uw-tag, .uw-datum {
         font-family: Arial, Helvetica, sans-serif;
         font-weight: 700;
@@ -821,7 +839,13 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
     }
 
     function pfeilSvg(idSuffix) {
-        return '<svg class="uw-pfeil mitte" data-uw="pfeil-' + idSuffix + '" viewBox="0 0 80 124" aria-hidden="true"><defs><linearGradient id="uw-pfeil-licht-' + idSuffix + '" x1="40" y1="4" x2="40" y2="116" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity="0.82"/><stop offset="0.38" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="1" stop-color="#000000" stop-opacity="0.42"/></linearGradient></defs><path class="uw-pfeil-schatten" transform="translate(0,6)" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><path class="uw-pfeil-koerper" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><path class="uw-pfeil-licht" fill="url(#uw-pfeil-licht-' + idSuffix + ')" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><polyline class="uw-pfeil-kante" points="12,110 40,12 68,110"/></svg>';
+        return '<svg class="uw-pfeil gleich" data-uw="pfeil-' + idSuffix + '" viewBox="0 0 80 124" aria-hidden="true"><defs><linearGradient id="uw-pfeil-licht-' + idSuffix + '" x1="40" y1="4" x2="40" y2="116" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity="0.82"/><stop offset="0.38" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="1" stop-color="#000000" stop-opacity="0.42"/></linearGradient></defs><path class="uw-pfeil-schatten" transform="translate(0,6)" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><path class="uw-pfeil-koerper" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><path class="uw-pfeil-licht" fill="url(#uw-pfeil-licht-' + idSuffix + ')" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><polyline class="uw-pfeil-kante" points="12,110 40,12 68,110"/></svg>';
+    }
+
+    function pfeilBildHtml(seite, src) {
+        var lage = seite === 'temp' ? 'links' : 'rechts';
+        var safe = String(src).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        return '<div class="uw-pfeil-bild gleich ' + lage + '" data-uw="pfeil-' + seite + '" data-uw-src="' + String(src).replace(/"/g, '&quot;') + '" style="--uw-pfeil:url(&quot;' + safe + '&quot;)"></div>';
     }
 
     function pfeilHtml(seite) {
@@ -835,7 +859,7 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
                     src = live ? normalisiereBildUrl(live) : '';
                 }
                 if (src) {
-                    return '<img class="uw-pfeil-bild mitte ' + (seite === 'temp' ? 'links' : 'rechts') + '" data-uw="pfeil-' + seite + '" alt="" src="' + src.replace(/"/g, '&quot;') + '">';
+                    return pfeilBildHtml(seite, src);
                 }
             }
         }
@@ -1288,6 +1312,8 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
             var pfeilPx = Math.round(breite * zahl('pfeil-groesse', 8, 3, 30) / 100);
             root.querySelectorAll('.uw-pfeilbox').forEach(function (box) {
                 box.style.width = pfeilPx + 'px';
+                var bild = box.querySelector('.uw-pfeil-bild');
+                if (bild) bild.style.height = Math.round(pfeilPx * 229 / 301) + 'px';
             });
             root.querySelectorAll('.uw-balken').forEach(function (balken) {
                 var istTemp = balken.classList.contains('uw-gruen');
@@ -1412,50 +1438,83 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
         return '<svg class="uw-vsvg" viewBox="0 0 64 64" aria-hidden="true">' + (pfad[art] || pfad.wolke) + '</svg>';
     }
 
+    var trendMemory = {};
+
     function trendSpeicher() {
-        try { return JSON.parse(localStorage.getItem('uw-trend-' + wid) || '{}'); }
-        catch (e) { return {}; }
+        try {
+            var roh = localStorage.getItem('uw-trend-' + wid);
+            if (roh) {
+                var gelesen = JSON.parse(roh);
+                if (gelesen && typeof gelesen === 'object') {
+                    trendMemory = gelesen;
+                    return gelesen;
+                }
+            }
+        } catch (e) {}
+        return trendMemory || {};
     }
 
     function trendSchreiben(speicher) {
-        try { localStorage.setItem('uw-trend-' + wid, JSON.stringify(speicher)); }
+        trendMemory = speicher || {};
+        try { localStorage.setItem('uw-trend-' + wid, JSON.stringify(trendMemory)); }
         catch (e) {}
     }
 
     function richtung(oid, key) {
         var roh = zustand(oid);
+        if (roh && typeof roh === 'object') {
+            roh = roh.val != null ? roh.val : (roh.value != null ? roh.value : roh);
+        }
         var text = roh == null ? '' : String(roh).trim();
         if (!text || text === 'Keine Daten' || text === 'null' || text === 'undefined') {
-            return (trendSpeicher()[key] || {}).richtung || 'mitte';
+            return (trendSpeicher()[key] || {}).richtung || 'gleich';
         }
         var wert = parseFloat(text.replace(',', '.'));
         var speicher = trendSpeicher();
         var eintrag = speicher[key] || {};
-        if (!isFinite(wert)) return eintrag.richtung || 'mitte';
+        if (eintrag.richtung === 'mitte') eintrag.richtung = 'gleich';
+        if (!isFinite(wert)) return eintrag.richtung || 'gleich';
         var jetztMs = Date.now();
         if (!eintrag.zeit || !isFinite(eintrag.wert)) {
-            speicher[key] = { wert: wert, zeit: jetztMs, richtung: 'mitte' };
+            speicher[key] = { wert: wert, zeit: jetztMs, richtung: 'gleich' };
             trendSchreiben(speicher);
-            return 'mitte';
+            return 'gleich';
         }
         if (jetztMs - eintrag.zeit >= 10 * 60 * 1000) {
-            var neu = 'mitte';
+            var neu = 'gleich';
             if (wert > eintrag.wert + 0.05) neu = 'hoch';
             else if (wert < eintrag.wert - 0.05) neu = 'runter';
             speicher[key] = { wert: wert, zeit: jetztMs, richtung: neu };
             trendSchreiben(speicher);
             return neu;
         }
-        return eintrag.richtung || 'mitte';
+        return eintrag.richtung || 'gleich';
     }
 
     function zeigePfeil(el, stand, seite) {
         if (!el) return;
-        var basis = el.tagName && el.tagName.toLowerCase() === 'img' ? 'uw-pfeil-bild' : 'uw-pfeil';
+        var istBild = el.classList.contains('uw-pfeil-bild') || (el.tagName && el.tagName.toLowerCase() === 'img');
+        var basis = istBild ? 'uw-pfeil-bild' : 'uw-pfeil';
         var lage = seite === 'rechts' ? 'rechts' : 'links';
-        var tendenz = stand === 'hoch' ? 'hoch' : stand === 'runter' ? 'runter' : 'mitte';
+        var tendenz = stand === 'hoch' ? 'hoch' : stand === 'runter' ? 'runter' : 'gleich';
         var klasse = basis + ' ' + tendenz + ' ' + lage;
         if (el.getAttribute('class') !== klasse) el.setAttribute('class', klasse);
+        if (!istBild) {
+            el.style.transform = '';
+            el.style.backgroundColor = '';
+            return;
+        }
+        var drehung = 'none';
+        if (tendenz === 'hoch') drehung = lage === 'links' ? 'rotate(90deg)' : 'rotate(-90deg)';
+        else if (tendenz === 'runter') drehung = lage === 'links' ? 'rotate(-90deg)' : 'rotate(90deg)';
+        var farbe = tendenz === 'hoch' ? '#3adf2a' : tendenz === 'runter' ? '#ff2a1a' : '#d0d0d0';
+        el.style.transform = drehung;
+        el.style.backgroundColor = farbe;
+        var src = el.getAttribute('data-uw-src') || el.getAttribute('src') || '';
+        if (src) {
+            var safe = String(src).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+            el.style.setProperty('--uw-pfeil', 'url("' + safe + '")');
+        }
     }
 
     function tick() {
@@ -1528,11 +1587,11 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
                 else if (istBildQuelle(normalisiereBildUrl(grafik))) src = normalisiereBildUrl(grafik);
             }
             if (src) {
-                if (!pfeilEl || pfeilEl.tagName.toLowerCase() !== 'img') {
-                    box.innerHTML = '<img class="uw-pfeil-bild mitte ' + cfg[3] + '" data-uw="' + cfg[0] + '" alt="" src="' + src.replace(/"/g, '&quot;') + '">';
+                var brauchtNeu = !pfeilEl || !pfeilEl.classList.contains('uw-pfeil-bild');
+                var altSrc = pfeilEl ? (pfeilEl.getAttribute('data-uw-src') || pfeilEl.getAttribute('src') || '') : '';
+                if (brauchtNeu || altSrc !== src) {
+                    box.innerHTML = pfeilBildHtml(cfg[2], src);
                     pfeilEl = box.querySelector('[data-uw="' + cfg[0] + '"]');
-                } else if (pfeilEl.getAttribute('src') !== src) {
-                    pfeilEl.setAttribute('src', src);
                 }
             } else if (!pfeilEl || pfeilEl.tagName.toLowerCase() !== 'svg') {
                 box.innerHTML = pfeilSvg(cfg[2]);
