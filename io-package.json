@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.2.34",
+    "version": "0.2.35",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -109,6 +109,19 @@
         "pl": "Nazwa adaptera to smart-watering. Nowe instancje nazywają się smart-watering.0.",
         "uk": "Назва адаптера — smart-watering. Нові екземпляри називаються smart-watering.0.",
         "zh-cn": "适配器名称是 smart-watering。新实例使用 smart-watering.0。"
+      },
+      "0.2.35": {
+        "en": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "de": "Registriert tplUhrWetter beim Adapterstart für klassisch vis und vis-2 (config.js, widgets.html, File-Store).",
+        "ru": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "pt": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "nl": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "fr": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "it": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "es": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "pl": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "uk": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store).",
+        "zh-cn": "Registers tplUhrWetter for classic vis and vis-2 on adapter start (config.js, widgets.html, file store)."
       }
     },
     "desc": {
@@ -169,7 +182,12 @@
           "de": "Vis-2 Editor"
         }
       }
-    }
+    },
+    "widgets": true,
+    "restartAdapters": [
+      "vis",
+      "vis-2"
+    ]
   },
   "native": {
     "javascriptInstance": "javascript.0",

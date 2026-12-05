@@ -35,6 +35,7 @@ const { sendToWithTimeout } = require('./lib/sendToTimeout');
 const { preferBuiltinEngineStartup } = require('./lib/startupEnv');
 const { publishAdapterCatalog, watchAdapterCatalog } = require('./lib/adapterCatalog');
 const { ensureVis2Project } = require('./lib/ensureVis2');
+const { ensureWidgets } = require('./lib/ensureWidgets');
 
 const SCRIPT_FILE = 'smart-watering.js';
 const JS_RELOAD_TIMEOUT_MS = 8000;
@@ -575,6 +576,7 @@ async function main() {
 		const { logicMode, jsInstance } = await startLogic(statesOk);
 
 		await ensureVis2Project(adapter).catch(e => adapter.log.warn(`Vis-2: ${e.message || e}`));
+		await ensureWidgets(adapter).catch(e => adapter.log.warn(`VIS-Widgets: ${e.message || e}`));
 
 		adapter.log.info(
 			`smart-watering bereit – ${stats.total} Definitionen, ` +
